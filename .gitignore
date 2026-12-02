@@ -1,0 +1,21 @@
+# Godot
+.godot/
+*.tmp
+export_credentials.cfg
+
+# .NET / IDE
+bin/
+obj/
+.vs/
+.vscode/
+.idea/
+*.user
+*.DotSettings.user
+
+# Exports
+builds/
+*.zip
+
+# OS
+Thumbs.db
+.DS_Store

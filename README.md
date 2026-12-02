@@ -1,0 +1,70 @@
+# The Forgotten Quest
+
+2D side-scrolling pixel-art action-adventure with light RPG elements.
+Exam project for **Agile Game Production** by Daniel Orlowski & Mikolaj Danicki.
+
+| | |
+|---|---|
+| Engine | **Godot 4.5.1 .NET** (C#), both devs on the exact same version |
+| Runtime | .NET SDK 8 or newer |
+| Platform | Windows PC, keyboard + mouse |
+| Resolution | 640 × 360 viewport, integer-scaled (1280 × 720 window) |
+| Renderer | Compatibility |
+
+## Getting started
+
+1. Install **Godot 4.5.1 .NET** ("Godot Engine - .NET" download, not the standard build) and the **.NET 8 SDK** or newer.
+2. Clone the repo:
+   ```bash
+   git clone https://github.com/OrlowskiDaniel/The-Forgotten-Quest.git
+   ```
+3. Open Godot → **Import** → select `project.godot`.
+4. Press **Build** (hammer icon, `Alt+B`) once, then **F5** to run.
+5. Set your IDE in *Editor → Editor Settings → Dotnet → Editor → External Editor* (Rider or VS Code).
+
+## Project layout
+
+```text
+assets/      raw imported files only (png, ogg, wav, ttf, gdshader)
+resources/   .tres game data (weapons, enemies, quests, dialogue, tilesets)
+scenes/      .tscn + their own .cs script side by side
+scripts/     C# not tied to one scene: autoloads, state machine, data classes, utils
+docs/        CREDITS.md (asset licences), build notes
+builds/      exported game (git-ignored)
+```
+
+Full explanation per folder lives in the design docs (Obsidian vault, `04 - Folder Structure`).
+
+## What is already set up
+
+- **Pixel-art settings:** nearest filtering, pixel snapping, viewport stretch, integer scale.
+- **Input map:** `move_left`, `move_right`, `jump`, `attack`, `interact`, `pause`, `weapon_1`–`weapon_9`, `weapon_next`, `weapon_prev` (+ E on `ui_accept`). Names in `scripts/utils/InputActions.cs`.
+- **Collision layers:** `world`, `player`, `enemies`, `player_hitbox`, `enemy_hitbox`, `player_hurtbox`, `enemy_hurtbox`, `interactables`. Bits in `scripts/utils/CollisionLayers.cs`.
+- **Autoloads:** `EventBus`, `GameState`, `QuestManager`, `AudioManager`, `SceneManager` (access via `X.Instance`).
+- **Audio buses:** `Master` → `Music`, `SFX`.
+- **Components** (`scenes/components/`): `HealthComponent`, `Hitbox`, `Hurtbox`, `Interactable`. All are `[GlobalClass]`, so they appear in *Add Node*.
+- **State machine** (`scripts/state_machine/`): `StateMachine` + `State` base class.
+- **Data resources** (`scripts/data/`): `WeaponData`, `EnemyData`, `QuestData`, `DialogueData`. Create them via *New Resource…*.
+- **Main scene** `scenes/main/main.tscn`: `LevelContainer` + `UI`. Set `Main.FirstLevel` to load a level on start.
+
+## Conventions
+
+- Folders & files `snake_case` (`dark_forest.tscn`). **C# files `PascalCase` and equal to the class name** (`HealthComponent.cs`).
+- Every class that extends a Godot type is `partial`. Rebuild after adding `[Export]` / `[Signal]` / new classes.
+- No magic numbers: use `[Export]` or a resource field. Starting values come from the balance sheet.
+- Private fields `_camelCase`, everything public `PascalCase`.
+
+## Git workflow
+
+- `main` must always open and run. Work on `feature/<name>` or `fix/<name>` branches, one Trello card = one branch.
+- Open a Pull Request; the other dev **runs the game** before approving.
+- **One person per scene file at a time.** Announce changes to `project.godot` and commit them on their own.
+- Don't hand-merge `.tscn` files: keep one side (`git checkout --ours/--theirs`) and redo the smaller change.
+- Always commit the `.uid` and `.import` files that belong to new files.
+- Tag each sprint review: `git tag sprint-1`, `sprint-2`, …
+- Log every asset in `docs/CREDITS.md` the moment you add it.
+
+## Building the .exe
+
+*Project → Export → Windows Desktop* → export to `builds/windows/TheForgottenQuest.exe`.
+A .NET export produces the `.exe` **plus** a `data_…` folder: zip the whole folder, and test it on a PC without Godot.
