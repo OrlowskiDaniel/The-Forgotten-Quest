@@ -47,6 +47,25 @@ Full explanation per folder lives in the design docs (Obsidian vault, `04 - Fold
 - **Data resources** (`scripts/data/`): `WeaponData`, `EnemyData`, `QuestData`, `DialogueData`. Create them via *New Resource…*.
 - **Main scene** `scenes/main/main.tscn`: `LevelContainer` + `UI`. Set `Main.FirstLevel` to load a level on start.
 
+## What is playable
+
+**Main menu** (New Game, Options, Controls, Quit) → **Grasslands**: wake-up monologue, tutorial signs, wooden stick pickup,
+the Mysterious Guide (gives the main quest *Rescue the Princess*), Blacksmith Bram, Sister Mira, a locked cottage,
+well/mailbox clues, stepping platforms, a campfire checkpoint and the Dark Forest sign at the end.
+
+| Piece | Where |
+|---|---|
+| Menus | `scenes/ui/menus/` (main, options, controls with key rebinding), `scenes/ui/pause_menu/` |
+| Settings (volume, fullscreen, keys) | `scripts/autoload/Settings.cs` → saved to `user://settings.cfg` |
+| Player + states | `scenes/actors/player/` (Idle, Run, Jump, Fall, Attack, Dash, Hurt, Dead; coyote time, jump buffer, variable jump, 3-hit sword combo, air attack). 64 px PixelLab hero, 15 animations |
+| Held items | `scenes/actors/player/visuals/`: `HeldItem` draws the selected weapon/tool in the fist from `resources/player/hand_poses.json`; `ArmorLayers` draws worn armour |
+| Inventory / hotbar | `scripts/inventory/` (36 slots, 9 on the hotbar, keys 1–9 / mouse wheel) + `scenes/ui/hotbar/`. Items are `.tres` in `resources/weapons`, `tools`, `armor`; generic pickup `scenes/objects/pickup/item_pickup.tscn` |
+| NPCs | `scenes/actors/npcs/` (`Npc.cs`: first dialogue + repeat dialogue, counts for Talk quests) |
+| Dialogue | `scenes/ui/dialogue_box/` + `resources/dialogue/*.tres`. `{jump}`, `{interact}`… in a line become the player's bound key |
+| Signs / doors / clues | `scenes/objects/dialogue_trigger/DialogueTrigger.cs` (an `Interactable` with a `DialogueData`) |
+| HUD | `scenes/ui/hud/` (hearts, current quest, popup messages) |
+| Level | `scenes/levels/grasslands/grasslands.tscn` (`Level.cs`: music, camera bounds, intro dialogue). Paint ground with the **Grass Ground** terrain in the TileMap panel |
+
 ## Conventions
 
 - Folders & files `snake_case` (`dark_forest.tscn`). **C# files `PascalCase` and equal to the class name** (`HealthComponent.cs`).
