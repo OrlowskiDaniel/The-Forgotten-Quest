@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cpjf6r4l1lf21"
+path="res://.godot/imported/refusal_8_meghan.wav-21579d93f56293d73e74ef90519155fa.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/5 - Refusal/Female/Meghan Christian/refusal_8_meghan.wav"
+dest_files=["res://.godot/imported/refusal_8_meghan.wav-21579d93f56293d73e74ef90519155fa.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

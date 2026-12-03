@@ -50,7 +50,7 @@ Design notes for these are in the Obsidian note `12 - Extra Features (Later)`.
 
 | Feature | Files | Notes |
 |---|---|---|
-| Player combat moves | `characters/player/extra/` | 128×80 strips, frame 0 = base pose: `combo_3hit` 13f, `spin_slash` 9f, `rising_slash` 9f, `plunge_attack` 9f, `heavy_charged_slash` 9f, `dash` 7f (character travels across the frame), `throw` 7f, `bow_shot` 9f, `cast_spell` 9f, `mine_pickaxe` 9f. Made with animate_image from `Idle.png` frame 0; clean up in Aseprite |
+| ~~Player combat moves~~ | ~~`characters/player/extra/`~~ | Removed 2026-12-03 together with the old Hero Knight art; replaced by the new hero below |
 | Combat VFX | `vfx/combat/` | `hit_spark`, `slash_frost`, `slash_fire`, `slash_arcane_big`, `death_poof`, `land_shockwave`, `pickup_sparkle`, `level_up_aura` (`.png` strip + `.gif`) |
 | Spell VFX | `vfx/spells/` | `orb_fire/frost/lightning/arcane` (48px loops), `explosion`, `lightning_strike`, `ice_spike_line`, `heal_pillar`, `shield_bubble`, `magic_circle`, `portal`. Made with the PixelLab VFX editor (saved in *My effects* as "FQ …") |
 | Mineable blocks | `tilesets/blocks/` | 16×16: soil, stone, 13 ore types, crystal, sand, ice, lava, obsidian, bedrock, etc. `_b` = variant. `crack_stage_1..3` overlays (drawn in code, transparent). Emerald/amethyst/life-crystal ores are composites (gem on stone) |
@@ -82,3 +82,51 @@ WAV 44.1 kHz 16-bit stereo for SFX; MP3 for music. Paths are relative to `assets
 | EXT SFX | `sfx/pixellab/extra/ext-*.wav`: pickaxe hit, block break, ore pickup, craft complete, bow release, arrow hit, spell fire/ice/lightning/heal, explosion, golem smash, skeleton rattle, dash whoosh, heavy slash, cave ambience (10 s) |
 
 Music is not a seamless loop yet. To loop it in Godot, enable loop on the import, or make a loop take with PixelLab `make_music_loop`. Audio credit line: *"Additional music and sound effects generated with PixelLab (pixellab.ai)"*.
+
+## Wave 3: Grasslands level kit + fonts, 2026-12-03
+
+| Use | Files | Notes |
+|---|---|---|
+| TIL-01 Grasslands ground | `tilesets/grasslands_ground/` | 16 corner (Wang) tiles, 16×16, `"lower"` corners = ground. Set up as terrain "Grass Ground" (Match Corners) in `resources/tilesets/grasslands_ground.tres` |
+| Village | `props/grasslands/village/` | `cottage_0..3` (128 px, `cottage_1` used), fence, well, barrel, crates, hay bale, hand cart, lamp post, bench, firewood, mailbox, flower pots, tall grass, direction sign, chicken coop, laundry line, vegetable patch |
+| Trees | `props/grasslands/trees/` | oak, birch, apple, pine (128 px) |
+| UI frames | `ui/generated/` | `panel_frame` (9-slice), `name_plate`, `inset_panel`, cut from `ui/menu_kit_full.png` |
+| Fonts | `assets/fonts/pixellab/` | `forgotten_quest_body.ttf` (12 px), `forgotten_quest_title.ttf` (32 px). Missing glyphs: `& # @ [ ] < > { } \|`, accents, `…` (use `...`) |
+
+## Wave 4: new hero (PLR-01..07), redone 2026-12-03
+
+The Hero Knight pack (sword baked into the frames) is removed, and so is the first PixelLab hero (chibi, brown hair, red scarf).
+The current hero follows the reference in Obsidian `01.1 - Main character`: slim young adventurer, spiky silver-white hair,
+navy t-shirt, leather wristbands, black trousers, boots, **empty fists** (weapons, tools and armour are separate layers).
+PixelLab character `ce98f588-320a-4a96-bdd7-7846ec006594` ("FQ Hero v3", sidescroller, east/west). v3 has a smaller head and
+realistic proportions (~56 px tall, head ~13 px) so he matches the NPCs; v2 (`3306fba5…`, big chibi head) is retired.
+
+| Files | Notes |
+|---|---|
+| `characters/player/hero_*.png` | Horizontal strips, **96×96** frames, facing east, feet on row 77, body centred on x = 48: `idle` 6, `run` 8, `jump` 4, `fall` 4, `land` 3, `attack_1` 6 (diagonal slash), `attack_2` 6 (rising cut), `attack_3` 8 (overhead chop), `attack_thrust` 6, `air_attack` 6 (sweep), `hurt` 4, `death` 8 (falls face down), `dash` 6, `interact` 6, `cast` 6 (free hand). `hero_rotation_east.png` = 64×64 base pose |
+
+How it was made: the reference sheet's front pose was cut out and converted with `image_to_pixelart` (faithful) at 64×64,
+cleaned of background bleed, its head shrunk with `edit_image_pro_flash` (v3), then turned into a sidescroller character with `create_character_pro_flash` (first frame
+reused). Animations: `animate_character` mode `skeleton-v3` with library moves (slash, rising_cut, chop, stab, run, idle,
+hit, fall_forward, pick_up, cast) plus hand-written poses (jump, fall, land, dash, air_attack), east only (the game flips
+for west). The near fist of every frame and the item angle are in `resources/player/hand_poses.json` (read off the frames,
+checked with a sword-in-hand preview). Design notes: Obsidian `13 - Player, Inventory & Equipment`.
+
+### Attack effects (2026-12-03)
+
+Every weapon and tool has its own folder with a `swing.wav` and a `hit.wav`, set as `SwingSound` / `HitSound` in its `.tres`:
+
+| Folder | Sound |
+|---|---|
+| `audio/sfx/weapons/wooden_stick/` | Soft airy swish, dull wooden thwack |
+| `audio/sfx/weapons/iron_sword/` | Crisp natural blade swish, meaty slice (also the Player's default sword sounds) |
+| `audio/sfx/weapons/heavy_axe/` | Thick low whoosh, woody thud (also the Player's default heavy swing) |
+| `audio/sfx/weapons/crimson_blade/` | Swish with a dark whisper, slice + life-drain suck |
+| `audio/sfx/weapons/crystal_sword/` | Glassy shimmer swish, crystal chime hit |
+| `audio/sfx/weapons/lightning_hammer/` | Crackling static swing, electric zap hit |
+| `audio/sfx/tools/pickaxe_wood/` … `pickaxe_crystal/`, `shovel_iron/`, `crafting_hammer/` | **Chill mining**: quiet soft swishes, mellow tok / clink / tink / chime taps. Low-passed (3.8 kHz) and levelled to ~-31 dB RMS, peaks under -6 dB, so mining stays relaxing |
+
+Generated with PixelLab `create_sound_effect` (prompts ask for natural, acoustic swings: no hum / lightsaber).
+Fallbacks on the Player (for an item without its own sounds): `swing_thrust.wav`, `swing_fist.wav` in `audio/sfx/pixellab/combat/`.
+Weapon trails are drawn in code (`WeaponTrail.cs`), the hit spark is `vfx/combat/hit_spark.png`; heavy and fist hits use
+the Kenney `impactPunch_*` sounds. Tool hits get a smaller spark, half the shake and half the hit-stop.

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bkxrvb8sy8jwe"
+path="res://.godot/imported/grunting_1_meghan.wav-050a586766b50564d5d8e3fe3eb4728e.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/9 - Grunting/Female/Meghan Christian/grunting_1_meghan.wav"
+dest_files=["res://.godot/imported/grunting_1_meghan.wav-050a586766b50564d5d8e3fe3eb4728e.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

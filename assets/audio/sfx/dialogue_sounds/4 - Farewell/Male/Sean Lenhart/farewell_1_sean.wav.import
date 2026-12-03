@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dv5xw0qxb6vty"
+path="res://.godot/imported/farewell_1_sean.wav-6fdf5b51064d9190e171f920b2e3b46a.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/4 - Farewell/Male/Sean Lenhart/farewell_1_sean.wav"
+dest_files=["res://.godot/imported/farewell_1_sean.wav-6fdf5b51064d9190e171f920b2e3b46a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

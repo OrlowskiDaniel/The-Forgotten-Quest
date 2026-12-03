@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bfbunlk8iqajt"
+path="res://.godot/imported/death_8_sean.wav-3386bde6801d3a0e65f32b3a18c58106.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/8 - Death/Male/Sean Lenhart/death_8_sean.wav"
+dest_files=["res://.godot/imported/death_8_sean.wav-3386bde6801d3a0e65f32b3a18c58106.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

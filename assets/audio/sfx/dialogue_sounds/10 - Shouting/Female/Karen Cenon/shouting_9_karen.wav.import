@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cfpw64s3ortxx"
+path="res://.godot/imported/shouting_9_karen.wav-ea8b75073e1c88edcfc74dddbd1c12dc.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/10 - Shouting/Female/Karen Cenon/shouting_9_karen.wav"
+dest_files=["res://.godot/imported/shouting_9_karen.wav-ea8b75073e1c88edcfc74dddbd1c12dc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

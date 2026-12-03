@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://daus11qej5c1l"
+path="res://.godot/imported/grunting_1_alex.wav-99e620e2d0ac363febfaca877c3f6135.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/9 - Grunting/Male/Alex Brodie/grunting_1_alex.wav"
+dest_files=["res://.godot/imported/grunting_1_alex.wav-99e620e2d0ac363febfaca877c3f6135.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

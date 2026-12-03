@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://divhh52iq8abu"
+path="res://.godot/imported/greeting_1_ian.wav-c15196375a49fb3ef813b4ba08486353.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/3 - Greeting/Male/Ian Lampert/greeting_1_ian.wav"
+dest_files=["res://.godot/imported/greeting_1_ian.wav-c15196375a49fb3ef813b4ba08486353.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b4ywfaexvk843"
+path="res://.godot/imported/miscellaneous_1_alex.wav-4775c77d930ee2016c56ba5b42a1e5b5.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/6 - Miscellaneous/Male/Alex Brodie/miscellaneous_1_alex.wav"
+dest_files=["res://.godot/imported/miscellaneous_1_alex.wav-4775c77d930ee2016c56ba5b42a1e5b5.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

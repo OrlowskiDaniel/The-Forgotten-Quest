@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxnm8pmg6nirb"
+path="res://.godot/imported/grunting_7_sean.wav-f583957cf12715694f86b905cf8c6feb.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/9 - Grunting/Male/Sean Lenhart/grunting_7_sean.wav"
+dest_files=["res://.godot/imported/grunting_7_sean.wav-f583957cf12715694f86b905cf8c6feb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c4w2w7imp4jml"
+path="res://.godot/imported/greeting_6_sean.wav-fcad27b57dd7f9ae045003bb26b34a86.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/3 - Greeting/Male/Sean Lenhart/greeting_6_sean.wav"
+dest_files=["res://.godot/imported/greeting_6_sean.wav-fcad27b57dd7f9ae045003bb26b34a86.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

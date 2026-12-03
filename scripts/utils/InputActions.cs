@@ -10,6 +10,7 @@ public static class InputActions
     public static readonly StringName Jump = "jump";
     public static readonly StringName Attack = "attack";
     public static readonly StringName Interact = "interact";
+    public static readonly StringName Dash = "dash";
     public static readonly StringName Pause = "pause";
     public static readonly StringName WeaponNext = "weapon_next";
     public static readonly StringName WeaponPrev = "weapon_prev";

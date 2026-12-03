@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://de1y2cb5dq0ub"
+path="res://.godot/imported/shouting_7_meghan.wav-efa2949352d6f5ab77b2e5d49e9387b6.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/10 - Shouting/Female/Meghan Christian/shouting_7_meghan.wav"
+dest_files=["res://.godot/imported/shouting_7_meghan.wav-efa2949352d6f5ab77b2e5d49e9387b6.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

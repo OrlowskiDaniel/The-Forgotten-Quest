@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://0df5bt3sgg5u"
+path="res://.godot/imported/death_2_karen.wav-dc51c360f665b064254cd4f7601335bb.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/8 - Death/Female/Karen Cenon/death_2_karen.wav"
+dest_files=["res://.godot/imported/death_2_karen.wav-dc51c360f665b064254cd4f7601335bb.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

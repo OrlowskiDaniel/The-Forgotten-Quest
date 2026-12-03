@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bgp1x2c3d3syw"
+path="res://.godot/imported/damage_1_sean.wav-a01afe1dbd5e716f22441af407a8e527.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/7 - Damage/Male/Sean Lenhart/damage_1_sean.wav"
+dest_files=["res://.godot/imported/damage_1_sean.wav-a01afe1dbd5e716f22441af407a8e527.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

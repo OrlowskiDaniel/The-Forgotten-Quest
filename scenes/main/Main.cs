@@ -1,22 +1,60 @@
 using Godot;
 using TheForgottenQuest.Autoload;
+using TheForgottenQuest.UI;
 
 namespace TheForgottenQuest;
 
-/// <summary>Entry scene. Owns the LevelContainer (swapped by SceneManager) and the UI layer.</summary>
+/// <summary>
+/// Entry scene. Shows the main menu, starts a new run in FirstLevel, and owns the UI layer
+/// (HUD, dialogue box, pause menu). SceneManager swaps levels inside LevelContainer.
+/// </summary>
 public partial class Main : Node
 {
-    /// <summary>Level loaded on start. Set this to the test level once it exists.</summary>
+    /// <summary>Level loaded by "New Game".</summary>
     [Export(PropertyHint.File, "*.tscn")] public string FirstLevel { get; set; } = "";
+    /// <summary>Marker2D (group spawn_points) in FirstLevel where a new game starts.</summary>
+    [Export] public string FirstSpawnPoint { get; set; } = "PlayerStart";
+
+    private MainMenu _mainMenu;
+    private PauseMenu _pauseMenu;
+    private Hud _hud;
+    private DialogueBox _dialogueBox;
 
     public override void _Ready()
     {
         SceneManager.Instance.LevelContainer = GetNode("LevelContainer");
+        _mainMenu = GetNode<MainMenu>("UI/MainMenu");
+        _pauseMenu = GetNode<PauseMenu>("UI/PauseMenu");
+        _hud = GetNode<Hud>("UI/Hud");
+        _dialogueBox = GetNode<DialogueBox>("UI/DialogueBox");
 
-        if (!string.IsNullOrEmpty(FirstLevel))
+        _mainMenu.NewGameRequested += StartNewGame;
+        _pauseMenu.MainMenuRequested += ReturnToMainMenu;
+        ShowMainMenu();
+    }
+
+    private void StartNewGame()
+    {
+        if (string.IsNullOrEmpty(FirstLevel) || SceneManager.Instance.IsChanging)
+            return;
+        GameState.Instance.ResetRun();
+        QuestManager.Instance.Reset();
+        SceneManager.Instance.ChangeLevel(FirstLevel, FirstSpawnPoint, () =>
         {
-            GetNode<CanvasItem>("UI/SetupLabel").Visible = false;
-            SceneManager.Instance.ChangeLevel(FirstLevel);
-        }
+            _mainMenu.Hide();
+            _hud.Show();
+            _hud.Refresh();
+            _pauseMenu.CanPause = true;
+        });
+    }
+
+    private void ReturnToMainMenu() => SceneManager.Instance.UnloadLevel(ShowMainMenu);
+
+    private void ShowMainMenu()
+    {
+        _pauseMenu.CanPause = false;
+        _hud.Hide();
+        _dialogueBox.Hide();
+        _mainMenu.Show();
     }
 }

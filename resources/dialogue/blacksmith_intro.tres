@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+
+[resource]
+script = ExtResource("1_DialogueData")
+SpeakerName = "Blacksmith Bram"
+Lines = PackedStringArray("Hm? A new face. Don't mind the noise.", "Off to save the princess with a stick? Bold. Very bold.", "Bring me some iron one day and I will forge you a real sword.", "Until then, swing hard and stay out of trouble.")

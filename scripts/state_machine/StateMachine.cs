@@ -15,7 +15,9 @@ public partial class StateMachine : Node
 
     private readonly Dictionary<StringName, State> _states = new();
 
-    public override void _Ready()
+    private bool _started;
+
+    public override async void _Ready()
     {
         foreach (Node child in GetChildren())
         {
@@ -29,12 +31,32 @@ public partial class StateMachine : Node
 
         if (InitialState != null)
             Current = InitialState;
+
+        // Children are ready before their parent, so the actor (Owner) hasn't cached its nodes yet.
+        // Wait for it before the first Enter(), otherwise states would use null references.
+        if (Owner != null && !Owner.IsNodeReady())
+            await ToSignal(Owner, Node.SignalName.Ready);
         Current?.Enter();
+        _started = true;
     }
 
-    public override void _Process(double delta) => Current?.Update(delta);
-    public override void _PhysicsProcess(double delta) => Current?.PhysicsUpdate(delta);
-    public override void _UnhandledInput(InputEvent @event) => Current?.HandleInput(@event);
+    public override void _Process(double delta)
+    {
+        if (_started)
+            Current?.Update(delta);
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_started)
+            Current?.PhysicsUpdate(delta);
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (_started)
+            Current?.HandleInput(@event);
+    }
 
     /// <summary>Switch to the child state with this node name.</summary>
     public void TransitionTo(StringName stateName)

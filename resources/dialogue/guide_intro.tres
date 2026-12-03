@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/portraits/guide_portrait.png" id="2_guide_portra"]
+[ext_resource type="Resource" path="res://resources/quests/main_rescue_princess.tres" id="3_main_rescue_"]
+
+[resource]
+script = ExtResource("1_DialogueData")
+SpeakerName = "Mysterious Guide"
+Lines = PackedStringArray("Ah, you are finally awake. I was starting to worry.", "You don't remember me? No matter. Names are not important here.", "Listen closely. A dark ruler has taken the princess to his castle, far beyond the Dark Forest.", "Many have tried to save her. None of them came back.", "But you... you have the look of a hero. Bring her home and you will be well rewarded.", "Go east through the village. Talk to the people, arm yourself, and be careful out there.")
+Portrait = ExtResource("2_guide_portra")
+GivesQuest = ExtResource("3_main_rescue_")

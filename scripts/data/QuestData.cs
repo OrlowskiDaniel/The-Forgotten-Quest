@@ -21,5 +21,5 @@ public partial class QuestData : Resource
     [Export] public StringName TargetId { get; set; } = "";
     [Export] public int RequiredAmount { get; set; } = 1;
     [Export] public int XpReward { get; set; }
-    [Export] public WeaponData ItemReward { get; set; }
+    [Export] public ItemData ItemReward { get; set; }
 }

@@ -1,0 +1,148 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/player/Player.cs" id="1_Player"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/player_frames.tres" id="2_player_frame"]
+[ext_resource type="Script" path="res://scripts/state_machine/StateMachine.cs" id="4_StateMachine"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerIdle.cs" id="5_PlayerIdle"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerRun.cs" id="6_PlayerRun"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerJump.cs" id="7_PlayerJump"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerFall.cs" id="8_PlayerFall"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerAttack.cs" id="9_PlayerAttack"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerHurt.cs" id="10_PlayerHurt"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerDead.cs" id="11_PlayerDead"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-15-player-death.wav" id="12_sfx-15-playe"]
+[ext_resource type="Script" path="res://scenes/components/HealthComponent.cs" id="13_HealthCompon"]
+[ext_resource type="Script" path="res://scenes/components/Hurtbox.cs" id="14_Hurtbox"]
+[ext_resource type="Script" path="res://scenes/components/Hitbox.cs" id="16_Hitbox"]
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerDash.cs" id="17_PlayerDash"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-dash-whoosh.wav" id="18_dash_whoosh"]
+[ext_resource type="Script" path="res://scenes/actors/player/visuals/HeldItem.cs" id="19_HeldItem"]
+[ext_resource type="Script" path="res://scenes/actors/player/visuals/ArmorLayers.cs" id="20_ArmorLayers"]
+[ext_resource type="Script" path="res://scenes/actors/player/visuals/WeaponTrail.cs" id="21_WeaponTrail"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/swing.wav" id="22_swing_sword"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/heavy_axe/swing.wav" id="23_swing_heavy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/combat/swing_thrust.wav" id="24_swing_thrust"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/combat/swing_fist.wav" id="25_swing_fist"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/hit.wav" id="26_hit_blade"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactPunch_heavy_000.ogg" id="27_hit_heavy"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactPunch_medium_000.ogg" id="28_hit_fist"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/combat/hit_spark.png" id="29_hit_spark"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(14, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_15"]
+size = Vector2(16, 44)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_17"]
+size = Vector2(40, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_18"]
+size = Vector2(56, 50)
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 4.0
+script = ExtResource("1_Player")
+SwingSwordSound = ExtResource("22_swing_sword")
+SwingHeavySound = ExtResource("23_swing_heavy")
+SwingThrustSound = ExtResource("24_swing_thrust")
+SwingFistSound = ExtResource("25_swing_fist")
+HitBladeSound = ExtResource("26_hit_blade")
+HitHeavySound = ExtResource("27_hit_heavy")
+HitFistSound = ExtResource("28_hit_fist")
+HitSparkTexture = ExtResource("29_hit_spark")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -29)
+sprite_frames = ExtResource("2_player_frame")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="ArmorLayers" type="Node2D" parent="." node_paths=PackedStringArray("Body")]
+script = ExtResource("20_ArmorLayers")
+Body = NodePath("../Sprite")
+
+[node name="HeldItem" type="Node2D" parent="." node_paths=PackedStringArray("Body", "Trail")]
+script = ExtResource("19_HeldItem")
+Body = NodePath("../Sprite")
+Trail = NodePath("../WeaponTrail")
+
+[node name="WeaponTrail" type="Node2D" parent="."]
+script = ExtResource("21_WeaponTrail")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_3")
+
+[node name="StateMachine" type="Node" parent="." node_paths=PackedStringArray("InitialState")]
+script = ExtResource("4_StateMachine")
+InitialState = NodePath("Idle")
+
+[node name="Idle" type="Node" parent="StateMachine"]
+script = ExtResource("5_PlayerIdle")
+
+[node name="Run" type="Node" parent="StateMachine"]
+script = ExtResource("6_PlayerRun")
+
+[node name="Jump" type="Node" parent="StateMachine"]
+script = ExtResource("7_PlayerJump")
+
+[node name="Fall" type="Node" parent="StateMachine"]
+script = ExtResource("8_PlayerFall")
+
+[node name="Attack" type="Node" parent="StateMachine"]
+script = ExtResource("9_PlayerAttack")
+
+[node name="Dash" type="Node" parent="StateMachine"]
+script = ExtResource("17_PlayerDash")
+DashSound = ExtResource("18_dash_whoosh")
+
+[node name="Hurt" type="Node" parent="StateMachine"]
+script = ExtResource("10_PlayerHurt")
+
+[node name="Dead" type="Node" parent="StateMachine"]
+script = ExtResource("11_PlayerDead")
+DeathSound = ExtResource("12_sfx-15-playe")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("13_HealthCompon")
+MaxHealth = 10
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("Health")]
+collision_layer = 32
+collision_mask = 0
+monitoring = false
+script = ExtResource("14_Hurtbox")
+Health = NodePath("../HealthComponent")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_15")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(30, -26)
+collision_layer = 8
+collision_mask = 64
+monitoring = false
+monitorable = false
+script = ExtResource("16_Hitbox")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("RectangleShape2D_17")
+
+[node name="InteractArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 128
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea"]
+position = Vector2(0, -25)
+shape = SubResource("RectangleShape2D_18")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(0, -40)
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0

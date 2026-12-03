@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cb1m1q06h2lf5"
+path="res://.godot/imported/damage_6_ian.wav-8485e75fb88c793926cc14e3df22bad3.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/7 - Damage/Male/Ian Lampert/damage_6_ian.wav"
+dest_files=["res://.godot/imported/damage_6_ian.wav-8485e75fb88c793926cc14e3df22bad3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

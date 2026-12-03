@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chsm4agahjywn"
+path="res://.godot/imported/completion_8_ian.wav-6a80542e66f42efd16f0b0ef3abf4745.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/1 - Completion/Male/Ian Lampert/completion_8_ian.wav"
+dest_files=["res://.godot/imported/completion_8_ian.wav-6a80542e66f42efd16f0b0ef3abf4745.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

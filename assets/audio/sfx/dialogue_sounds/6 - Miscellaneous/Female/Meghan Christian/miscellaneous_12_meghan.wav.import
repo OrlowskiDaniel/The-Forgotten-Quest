@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cscjh56nxt0rq"
+path="res://.godot/imported/miscellaneous_12_meghan.wav-51e4f7010efe5668b2a92c34b2cd4219.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/6 - Miscellaneous/Female/Meghan Christian/miscellaneous_12_meghan.wav"
+dest_files=["res://.godot/imported/miscellaneous_12_meghan.wav-51e4f7010efe5668b2a92c34b2cd4219.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

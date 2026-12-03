@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/weapons/game_weapons/wpn02_iron_sword.png" id="2_icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/swing.wav" id="snd_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/hit.wav" id="snd_hit"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"iron_sword"
+DisplayName = "Iron Sword"
+Description = "A plain, honest blade."
+Damage = 2
+Cooldown = 0.35
+Range = 18.0
+Knockback = 120.0
+Quirk = 0
+Style = 0
+Icon = ExtResource("2_icon")
+SwingSound = ExtResource("snd_swing")
+HitSound = ExtResource("snd_hit")

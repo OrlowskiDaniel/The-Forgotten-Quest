@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://rs8t77tc3okr"
+path="res://.godot/imported/refusal_3_alex.wav-db53ecdca78fc7168042af778cf2a29a.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/5 - Refusal/Male/Alex Brodie/refusal_3_alex.wav"
+dest_files=["res://.godot/imported/refusal_3_alex.wav-db53ecdca78fc7168042af778cf2a29a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
