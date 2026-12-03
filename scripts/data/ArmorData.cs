@@ -5,12 +5,12 @@ namespace TheForgottenQuest.Data;
 /// <summary>Equipment slots. Drawn on the player in this order, bottom to top.</summary>
 public enum ArmorSlot
 {
-    Feet,
-    Legs,
-    Body,
-    Hands,
-    Shoulders,
-    Head,
+	Feet,
+	Legs,
+	Body,
+	Hands,
+	Shoulders,
+	Head,
 }
 
 /// <summary>
@@ -21,8 +21,8 @@ public enum ArmorSlot
 [GlobalClass]
 public partial class ArmorData : ItemData
 {
-    [Export] public ArmorSlot Slot { get; set; } = ArmorSlot.Body;
-    /// <summary>Damage taken is reduced by the total defense of all worn pieces (a hit always does at least 1).</summary>
-    [Export] public int Defense { get; set; } = 1;
-    [Export] public SpriteFrames Frames { get; set; }
+	[Export] public ArmorSlot Slot { get; set; } = ArmorSlot.Body;
+	/// <summary>Damage taken is reduced by the total defense of all worn pieces (a hit always does at least 1).</summary>
+	[Export] public int Defense { get; set; } = 1;
+	[Export] public SpriteFrames Frames { get; set; }
 }

@@ -11,139 +11,139 @@ namespace TheForgottenQuest.Autoload;
 /// </summary>
 public partial class SceneManager : Node
 {
-    public static SceneManager Instance { get; private set; }
+	public static SceneManager Instance { get; private set; }
 
-    [Export] public float FadeSeconds { get; set; } = 0.3f;
+	[Export] public float FadeSeconds { get; set; } = 0.3f;
 
-    /// <summary>Set by Main on startup.</summary>
-    public Node LevelContainer { get; set; }
-    public Node CurrentLevel { get; private set; }
-    public bool IsChanging { get; private set; }
+	/// <summary>Set by Main on startup.</summary>
+	public Node LevelContainer { get; set; }
+	public Node CurrentLevel { get; private set; }
+	public bool IsChanging { get; private set; }
 
-    private ColorRect _fade;
+	private ColorRect _fade;
 
-    public override void _EnterTree() => Instance = this;
+	public override void _EnterTree() => Instance = this;
 
-    public override void _Ready()
-    {
-        ProcessMode = ProcessModeEnum.Always;
+	public override void _Ready()
+	{
+		ProcessMode = ProcessModeEnum.Always;
 
-        var layer = new CanvasLayer { Layer = 100 };
-        AddChild(layer);
-        _fade = new ColorRect
-        {
-            Color = Colors.Black,
-            Modulate = new Color(1, 1, 1, 0),
-            MouseFilter = Control.MouseFilterEnum.Ignore,
-        };
-        _fade.SetAnchorsPreset(Control.LayoutPreset.FullRect);
-        layer.AddChild(_fade);
-    }
+		var layer = new CanvasLayer { Layer = 100 };
+		AddChild(layer);
+		_fade = new ColorRect
+		{
+			Color = Colors.Black,
+			Modulate = new Color(1, 1, 1, 0),
+			MouseFilter = Control.MouseFilterEnum.Ignore,
+		};
+		_fade.SetAnchorsPreset(Control.LayoutPreset.FullRect);
+		layer.AddChild(_fade);
+	}
 
-    /// <summary>
-    /// Load a level scene and move the player to the named spawn point (if any).
-    /// onBlack runs while the screen is fully black (e.g. to hide the main menu).
-    /// </summary>
-    public async void ChangeLevel(string scenePath, string spawnPointName = "", Action onBlack = null)
-    {
-        if (IsChanging || LevelContainer == null)
-        {
-            if (LevelContainer == null)
-                GD.PushError("SceneManager.LevelContainer is not set (is main.tscn the main scene?).");
-            return;
-        }
-        IsChanging = true;
+	/// <summary>
+	/// Load a level scene and move the player to the named spawn point (if any).
+	/// onBlack runs while the screen is fully black (e.g. to hide the main menu).
+	/// </summary>
+	public async void ChangeLevel(string scenePath, string spawnPointName = "", Action onBlack = null)
+	{
+		if (IsChanging || LevelContainer == null)
+		{
+			if (LevelContainer == null)
+				GD.PushError("SceneManager.LevelContainer is not set (is main.tscn the main scene?).");
+			return;
+		}
+		IsChanging = true;
 
-        await Fade(1f);
-        LoadLevel(scenePath);
-        if (!string.IsNullOrEmpty(spawnPointName))
-            MovePlayerToSpawn(spawnPointName);
-        onBlack?.Invoke();
-        await Fade(0f);
+		await Fade(1f);
+		LoadLevel(scenePath);
+		if (!string.IsNullOrEmpty(spawnPointName))
+			MovePlayerToSpawn(spawnPointName);
+		onBlack?.Invoke();
+		await Fade(0f);
 
-        IsChanging = false;
-    }
+		IsChanging = false;
+	}
 
-    /// <summary>Reload the checkpoint level and put the player at the checkpoint with full health.</summary>
-    public async void RespawnAtCheckpoint()
-    {
-        GameState state = GameState.Instance;
-        if (IsChanging || string.IsNullOrEmpty(state.CheckpointScene))
-            return;
-        IsChanging = true;
+	/// <summary>Reload the checkpoint level and put the player at the checkpoint with full health.</summary>
+	public async void RespawnAtCheckpoint()
+	{
+		GameState state = GameState.Instance;
+		if (IsChanging || string.IsNullOrEmpty(state.CheckpointScene))
+			return;
+		IsChanging = true;
 
-        await Fade(1f);
-        // Restore health first: the new Player reads GameState.Health in its _Ready.
-        state.SetHealth(state.MaxHealth);
-        LoadLevel(state.CheckpointScene);
-        if (GetTree().GetFirstNodeInGroup(Groups.Player) is Node2D player)
-        {
-            player.GlobalPosition = state.CheckpointPosition;
-            player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
-        }
-        await Fade(0f);
+		await Fade(1f);
+		// Restore health first: the new Player reads GameState.Health in its _Ready.
+		state.SetHealth(state.MaxHealth);
+		LoadLevel(state.CheckpointScene);
+		if (GetTree().GetFirstNodeInGroup(Groups.Player) is Node2D player)
+		{
+			player.GlobalPosition = state.CheckpointPosition;
+			player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
+		}
+		await Fade(0f);
 
-        IsChanging = false;
-    }
+		IsChanging = false;
+	}
 
-    /// <summary>Fade out, remove the current level (back to the menu), run onBlack, fade in.</summary>
-    public async void UnloadLevel(Action onBlack = null)
-    {
-        if (IsChanging)
-            return;
-        IsChanging = true;
+	/// <summary>Fade out, remove the current level (back to the menu), run onBlack, fade in.</summary>
+	public async void UnloadLevel(Action onBlack = null)
+	{
+		if (IsChanging)
+			return;
+		IsChanging = true;
 
-        await Fade(1f);
-        if (CurrentLevel != null)
-        {
-            LevelContainer.RemoveChild(CurrentLevel);
-            CurrentLevel.QueueFree();
-            CurrentLevel = null;
-        }
-        onBlack?.Invoke();
-        await Fade(0f);
+		await Fade(1f);
+		if (CurrentLevel != null)
+		{
+			LevelContainer.RemoveChild(CurrentLevel);
+			CurrentLevel.QueueFree();
+			CurrentLevel = null;
+		}
+		onBlack?.Invoke();
+		await Fade(0f);
 
-        IsChanging = false;
-    }
+		IsChanging = false;
+	}
 
-    private void LoadLevel(string scenePath)
-    {
-        var packed = GD.Load<PackedScene>(scenePath);
-        if (packed == null)
-        {
-            GD.PushError($"SceneManager: could not load {scenePath}");
-            return;
-        }
+	private void LoadLevel(string scenePath)
+	{
+		var packed = GD.Load<PackedScene>(scenePath);
+		if (packed == null)
+		{
+			GD.PushError($"SceneManager: could not load {scenePath}");
+			return;
+		}
 
-        if (CurrentLevel != null)
-        {
-            LevelContainer.RemoveChild(CurrentLevel); // remove now so group lookups don't find the old level
-            CurrentLevel.QueueFree();
-        }
-        CurrentLevel = packed.Instantiate();
-        LevelContainer.AddChild(CurrentLevel);
-    }
+		if (CurrentLevel != null)
+		{
+			LevelContainer.RemoveChild(CurrentLevel); // remove now so group lookups don't find the old level
+			CurrentLevel.QueueFree();
+		}
+		CurrentLevel = packed.Instantiate();
+		LevelContainer.AddChild(CurrentLevel);
+	}
 
-    private void MovePlayerToSpawn(string spawnPointName)
-    {
-        if (GetTree().GetFirstNodeInGroup(Groups.Player) is not Node2D player)
-            return;
-        foreach (Node node in GetTree().GetNodesInGroup(Groups.SpawnPoints))
-        {
-            if (node is Node2D spawn && spawn.Name == spawnPointName)
-            {
-                player.GlobalPosition = spawn.GlobalPosition;
-                player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
-                return;
-            }
-        }
-        GD.PushWarning($"SceneManager: spawn point \"{spawnPointName}\" not found.");
-    }
+	private void MovePlayerToSpawn(string spawnPointName)
+	{
+		if (GetTree().GetFirstNodeInGroup(Groups.Player) is not Node2D player)
+			return;
+		foreach (Node node in GetTree().GetNodesInGroup(Groups.SpawnPoints))
+		{
+			if (node is Node2D spawn && spawn.Name == spawnPointName)
+			{
+				player.GlobalPosition = spawn.GlobalPosition;
+				player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
+				return;
+			}
+		}
+		GD.PushWarning($"SceneManager: spawn point \"{spawnPointName}\" not found.");
+	}
 
-    private async Task Fade(float targetAlpha)
-    {
-        Tween tween = CreateTween();
-        tween.TweenProperty(_fade, "modulate:a", targetAlpha, FadeSeconds);
-        await ToSignal(tween, Tween.SignalName.Finished);
-    }
+	private async Task Fade(float targetAlpha)
+	{
+		Tween tween = CreateTween();
+		tween.TweenProperty(_fade, "modulate:a", targetAlpha, FadeSeconds);
+		await ToSignal(tween, Tween.SignalName.Finished);
+	}
 }

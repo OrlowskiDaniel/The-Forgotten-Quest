@@ -7,53 +7,53 @@ namespace TheForgottenQuest.Items;
 /// <summary>Worn armour, one piece per ArmorSlot. Owned by GameState; announces EquipmentChanged.</summary>
 public sealed class PlayerEquipment
 {
-    private readonly Dictionary<ArmorSlot, ArmorData> _worn = new();
+	private readonly Dictionary<ArmorSlot, ArmorData> _worn = new();
 
-    public IReadOnlyDictionary<ArmorSlot, ArmorData> Worn => _worn;
+	public IReadOnlyDictionary<ArmorSlot, ArmorData> Worn => _worn;
 
-    public ArmorData Get(ArmorSlot slot) => _worn.GetValueOrDefault(slot);
+	public ArmorData Get(ArmorSlot slot) => _worn.GetValueOrDefault(slot);
 
-    public int TotalDefense
-    {
-        get
-        {
-            int total = 0;
-            foreach (ArmorData armor in _worn.Values)
-                total += armor.Defense;
-            return total;
-        }
-    }
+	public int TotalDefense
+	{
+		get
+		{
+			int total = 0;
+			foreach (ArmorData armor in _worn.Values)
+				total += armor.Defense;
+			return total;
+		}
+	}
 
-    /// <summary>Puts the armour on and returns the piece it replaced (or null).</summary>
-    public ArmorData Equip(ArmorData armor)
-    {
-        if (armor == null)
-            return null;
-        ArmorData old = Get(armor.Slot);
-        _worn[armor.Slot] = armor;
-        Changed(armor.Slot);
-        return old;
-    }
+	/// <summary>Puts the armour on and returns the piece it replaced (or null).</summary>
+	public ArmorData Equip(ArmorData armor)
+	{
+		if (armor == null)
+			return null;
+		ArmorData old = Get(armor.Slot);
+		_worn[armor.Slot] = armor;
+		Changed(armor.Slot);
+		return old;
+	}
 
-    public ArmorData Unequip(ArmorSlot slot)
-    {
-        if (!_worn.Remove(slot, out ArmorData old))
-            return null;
-        Changed(slot);
-        return old;
-    }
+	public ArmorData Unequip(ArmorSlot slot)
+	{
+		if (!_worn.Remove(slot, out ArmorData old))
+			return null;
+		Changed(slot);
+		return old;
+	}
 
-    public void Clear()
-    {
-        var slots = new List<ArmorSlot>(_worn.Keys);
-        _worn.Clear();
-        foreach (ArmorSlot slot in slots)
-            Changed(slot);
-    }
+	public void Clear()
+	{
+		var slots = new List<ArmorSlot>(_worn.Keys);
+		_worn.Clear();
+		foreach (ArmorSlot slot in slots)
+			Changed(slot);
+	}
 
-    /// <summary>Damage after armour. A hit always does at least 1.</summary>
-    public int Reduce(int damage) => damage <= 0 ? 0 : System.Math.Max(1, damage - TotalDefense);
+	/// <summary>Damage after armour. A hit always does at least 1.</summary>
+	public int Reduce(int damage) => damage <= 0 ? 0 : System.Math.Max(1, damage - TotalDefense);
 
-    private static void Changed(ArmorSlot slot) =>
-        EventBus.Instance?.EmitSignal(EventBus.SignalName.EquipmentChanged, (int)slot);
+	private static void Changed(ArmorSlot slot) =>
+		EventBus.Instance?.EmitSignal(EventBus.SignalName.EquipmentChanged, (int)slot);
 }

@@ -4,10 +4,10 @@ namespace TheForgottenQuest.Data;
 
 public enum ToolKind
 {
-    Pickaxe,
-    Axe,
-    Shovel,
-    Hammer,
+	Pickaxe,
+	Axe,
+	Shovel,
+	Hammer,
 }
 
 /// <summary>
@@ -17,9 +17,9 @@ public enum ToolKind
 [GlobalClass]
 public partial class ToolData : WeaponData
 {
-    [ExportGroup("Tool")]
-    [Export] public ToolKind Kind { get; set; } = ToolKind.Pickaxe;
-    [Export] public int Power { get; set; } = 1;
-    /// <summary>Seconds per hit on a block.</summary>
-    [Export] public float UseSpeed { get; set; } = 0.4f;
+	[ExportGroup("Tool")]
+	[Export] public ToolKind Kind { get; set; } = ToolKind.Pickaxe;
+	[Export] public int Power { get; set; } = 1;
+	/// <summary>Seconds per hit on a block.</summary>
+	[Export] public float UseSpeed { get; set; } = 0.4f;
 }

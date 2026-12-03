@@ -1,57 +1,35 @@
-[gd_resource type="Theme" format=3]
+[gd_resource type="Theme" load_steps=20 format=3 uid="uid://bat21un2cuggv"]
 
-[ext_resource type="FontFile" path="res://assets/fonts/pixellab/forgotten_quest_body.ttf" id="1_forgotten_qu"]
-[ext_resource type="FontFile" path="res://assets/fonts/pixellab/forgotten_quest_title.ttf" id="2_forgotten_qu"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/generated/panel_frame.png" id="3_panel_frame"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/generated/name_plate.png" id="4_name_plate"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/generated/inset_panel.png" id="5_inset_panel"]
+[ext_resource type="FontFile" uid="uid://c0kdki226mxqm" path="res://assets/fonts/pixellab/forgotten_quest_body.ttf" id="1_forgotten_qu"]
+[ext_resource type="FontFile" uid="uid://dmqqsorv68c03" path="res://assets/fonts/pixellab/forgotten_quest_title.ttf" id="2_forgotten_qu"]
+[ext_resource type="Texture2D" uid="uid://72ba77m17fmq" path="res://assets/art/ui/generated/panel_frame.png" id="3_panel_frame"]
+[ext_resource type="Texture2D" uid="uid://dtd4kqgj0702i" path="res://assets/art/ui/generated/name_plate.png" id="4_name_plate"]
+[ext_resource type="Texture2D" uid="uid://jh37ryci2u8f" path="res://assets/art/ui/generated/inset_panel.png" id="5_inset_panel"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
-content_margin_left = 18.0
-content_margin_top = 16.0
-content_margin_right = 18.0
-content_margin_bottom = 16.0
-texture = ExtResource("3_panel_frame")
-texture_margin_left = 22.0
-texture_margin_top = 22.0
-texture_margin_right = 22.0
-texture_margin_bottom = 22.0
-axis_stretch_horizontal = 1
-axis_stretch_vertical = 1
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
-content_margin_left = 10.0
-content_margin_top = 4.0
-content_margin_right = 10.0
-content_margin_bottom = 5.0
-texture = ExtResource("4_name_plate")
-texture_margin_left = 12.0
-texture_margin_top = 12.0
-texture_margin_right = 12.0
-texture_margin_bottom = 12.0
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
-content_margin_left = 8.0
-content_margin_top = 6.0
-content_margin_right = 8.0
-content_margin_bottom = 6.0
-texture = ExtResource("5_inset_panel")
-texture_margin_left = 14.0
-texture_margin_top = 14.0
-texture_margin_right = 14.0
-texture_margin_bottom = 14.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
 content_margin_left = 10.0
 content_margin_top = 3.0
 content_margin_right = 10.0
 content_margin_bottom = 4.0
-bg_color = Color(0.2431, 0.2078, 0.2745, 1)
+bg_color = Color(0.1804, 0.1333, 0.1843, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.3843, 0.3333, 0.3961, 1)
+border_color = Color(0.2431, 0.2078, 0.2745, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 4.0
+draw_center = false
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9765, 0.7608, 0.1686, 1)
 anti_aliasing = false
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_10"]
@@ -80,44 +58,20 @@ border_width_bottom = 2
 border_color = Color(0.9843, 0.7255, 0.3294, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_12"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_9"]
 content_margin_left = 10.0
 content_margin_top = 3.0
 content_margin_right = 10.0
 content_margin_bottom = 4.0
-bg_color = Color(0.1804, 0.1333, 0.1843, 1)
+bg_color = Color(0.2431, 0.2078, 0.2745, 1)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0.2431, 0.2078, 0.2745, 1)
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_13"]
-content_margin_left = 10.0
-content_margin_top = 3.0
-content_margin_right = 10.0
-content_margin_bottom = 4.0
-draw_center = false
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.9765, 0.7608, 0.1686, 1)
-anti_aliasing = false
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
-content_margin_left = 0.0
-content_margin_top = 3.0
-content_margin_right = 0.0
-content_margin_bottom = 3.0
-bg_color = Color(0.1804, 0.1333, 0.1843, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
 border_color = Color(0.3843, 0.3333, 0.3961, 1)
 anti_aliasing = false
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_19"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_15"]
 content_margin_left = 0.0
@@ -134,6 +88,54 @@ content_margin_right = 0.0
 content_margin_bottom = 3.0
 bg_color = Color(0.9843, 0.7255, 0.3294, 1)
 anti_aliasing = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_14"]
+content_margin_left = 0.0
+content_margin_top = 3.0
+content_margin_right = 0.0
+content_margin_bottom = 3.0
+bg_color = Color(0.1804, 0.1333, 0.1843, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.3843, 0.3333, 0.3961, 1)
+anti_aliasing = false
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8"]
+content_margin_left = 8.0
+content_margin_top = 6.0
+content_margin_right = 8.0
+content_margin_bottom = 6.0
+texture = ExtResource("5_inset_panel")
+texture_margin_left = 14.0
+texture_margin_top = 14.0
+texture_margin_right = 14.0
+texture_margin_bottom = 14.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7"]
+content_margin_left = 10.0
+content_margin_top = 4.0
+content_margin_right = 10.0
+content_margin_bottom = 5.0
+texture = ExtResource("4_name_plate")
+texture_margin_left = 12.0
+texture_margin_top = 12.0
+texture_margin_right = 12.0
+texture_margin_bottom = 12.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6"]
+content_margin_left = 18.0
+content_margin_top = 16.0
+content_margin_right = 18.0
+content_margin_bottom = 16.0
+texture = ExtResource("3_panel_frame")
+texture_margin_left = 22.0
+texture_margin_top = 22.0
+texture_margin_right = 22.0
+texture_margin_bottom = 22.0
+axis_stretch_horizontal = 1
+axis_stretch_vertical = 1
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_17"]
 content_margin_left = 3.0
@@ -161,43 +163,54 @@ border_width_bottom = 1
 border_color = Color(0.3843, 0.3333, 0.3961, 1)
 anti_aliasing = false
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_19"]
-
 [resource]
 default_font = ExtResource("1_forgotten_qu")
 default_font_size = 12
 Button/colors/font_color = Color(0.7804, 0.8627, 0.8157, 1)
-Button/colors/font_hover_color = Color(0.9765, 0.7608, 0.1686, 1)
+Button/colors/font_disabled_color = Color(0.3843, 0.3333, 0.3961, 1)
 Button/colors/font_focus_color = Color(0.9765, 0.7608, 0.1686, 1)
+Button/colors/font_hover_color = Color(0.9765, 0.7608, 0.1686, 1)
 Button/colors/font_hover_pressed_color = Color(0.9843, 0.7255, 0.3294, 1)
 Button/colors/font_pressed_color = Color(0.9843, 0.7255, 0.3294, 1)
-Button/colors/font_disabled_color = Color(0.3843, 0.3333, 0.3961, 1)
-Button/styles/normal = SubResource("StyleBoxFlat_9")
-Button/styles/hover = SubResource("StyleBoxFlat_10")
-Button/styles/pressed = SubResource("StyleBoxFlat_11")
-Button/styles/hover_pressed = SubResource("StyleBoxFlat_11")
 Button/styles/disabled = SubResource("StyleBoxFlat_12")
 Button/styles/focus = SubResource("StyleBoxFlat_13")
+Button/styles/hover = SubResource("StyleBoxFlat_10")
+Button/styles/hover_pressed = SubResource("StyleBoxFlat_11")
+Button/styles/normal = SubResource("StyleBoxFlat_9")
+Button/styles/pressed = SubResource("StyleBoxFlat_11")
 CheckButton/colors/font_color = Color(0.7804, 0.8627, 0.8157, 1)
 CheckButton/colors/font_focus_color = Color(0.9765, 0.7608, 0.1686, 1)
 CheckButton/colors/font_hover_color = Color(0.9765, 0.7608, 0.1686, 1)
-CheckButton/styles/normal = SubResource("StyleBoxEmpty_19")
-CheckButton/styles/hover = SubResource("StyleBoxEmpty_19")
-CheckButton/styles/pressed = SubResource("StyleBoxEmpty_19")
-CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_19")
 CheckButton/styles/focus = SubResource("StyleBoxFlat_13")
+CheckButton/styles/hover = SubResource("StyleBoxEmpty_19")
+CheckButton/styles/hover_pressed = SubResource("StyleBoxEmpty_19")
+CheckButton/styles/normal = SubResource("StyleBoxEmpty_19")
+CheckButton/styles/pressed = SubResource("StyleBoxEmpty_19")
+HSlider/styles/focus = SubResource("StyleBoxFlat_13")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_15")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_16")
+HSlider/styles/slider = SubResource("StyleBoxFlat_14")
+HeaderLabel/base_type = &"Label"
+HeaderLabel/colors/font_color = Color(0.9843, 0.7255, 0.3294, 1)
+HintLabel/base_type = &"Label"
+HintLabel/colors/font_color = Color(0.6078, 0.6706, 0.698, 1)
+InsetPanel/base_type = &"PanelContainer"
+InsetPanel/styles/panel = SubResource("StyleBoxTexture_8")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_shadow_color = Color(0.1804, 0.1333, 0.1843, 0.8)
 Label/constants/shadow_offset_x = 1
 Label/constants/shadow_offset_y = 1
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_6")
+NamePlate/base_type = &"PanelContainer"
+NamePlate/styles/panel = SubResource("StyleBoxTexture_7")
 Panel/styles/panel = SubResource("StyleBoxTexture_6")
-HSlider/styles/slider = SubResource("StyleBoxFlat_14")
-HSlider/styles/grabber_area = SubResource("StyleBoxFlat_15")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_16")
-HSlider/styles/focus = SubResource("StyleBoxFlat_13")
-HintLabel/base_type = &"Label"
-HintLabel/colors/font_color = Color(0.6078, 0.6706, 0.698, 1)
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_6")
+PromptLabel/base_type = &"Label"
+PromptLabel/colors/font_color = Color(1, 1, 1, 1)
+PromptLabel/constants/shadow_offset_x = 0
+PromptLabel/constants/shadow_offset_y = 0
+PromptLabel/styles/normal = SubResource("StyleBoxFlat_17")
+QuestPanel/base_type = &"PanelContainer"
+QuestPanel/styles/panel = SubResource("StyleBoxFlat_18")
 TitleLabel/base_type = &"Label"
 TitleLabel/colors/font_color = Color(0.9765, 0.7608, 0.1686, 1)
 TitleLabel/colors/font_shadow_color = Color(0.1804, 0.1333, 0.1843, 1)
@@ -205,16 +218,3 @@ TitleLabel/constants/shadow_offset_x = 2
 TitleLabel/constants/shadow_offset_y = 2
 TitleLabel/font_sizes/font_size = 32
 TitleLabel/fonts/font = ExtResource("2_forgotten_qu")
-HeaderLabel/base_type = &"Label"
-HeaderLabel/colors/font_color = Color(0.9843, 0.7255, 0.3294, 1)
-PromptLabel/base_type = &"Label"
-PromptLabel/colors/font_color = Color(1, 1, 1, 1)
-PromptLabel/constants/shadow_offset_x = 0
-PromptLabel/constants/shadow_offset_y = 0
-PromptLabel/styles/normal = SubResource("StyleBoxFlat_17")
-NamePlate/base_type = &"PanelContainer"
-NamePlate/styles/panel = SubResource("StyleBoxTexture_7")
-InsetPanel/base_type = &"PanelContainer"
-InsetPanel/styles/panel = SubResource("StyleBoxTexture_8")
-QuestPanel/base_type = &"PanelContainer"
-QuestPanel/styles/panel = SubResource("StyleBoxFlat_18")
