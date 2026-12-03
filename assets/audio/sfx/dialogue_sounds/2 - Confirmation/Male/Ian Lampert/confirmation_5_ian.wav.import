@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dactnr1yxbayx"
+path="res://.godot/imported/confirmation_5_ian.wav-df32c0c7323daeb8d88af375680cea00.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/2 - Confirmation/Male/Ian Lampert/confirmation_5_ian.wav"
+dest_files=["res://.godot/imported/confirmation_5_ian.wav-df32c0c7323daeb8d88af375680cea00.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

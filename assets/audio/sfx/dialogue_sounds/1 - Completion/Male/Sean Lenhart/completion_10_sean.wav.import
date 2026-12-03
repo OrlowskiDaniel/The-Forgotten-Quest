@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bgx5t3bxps1u"
+path="res://.godot/imported/completion_10_sean.wav-4b7766a1b94bfe1eeaceae771f0884c4.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/1 - Completion/Male/Sean Lenhart/completion_10_sean.wav"
+dest_files=["res://.godot/imported/completion_10_sean.wav-4b7766a1b94bfe1eeaceae771f0884c4.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

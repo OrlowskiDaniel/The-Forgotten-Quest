@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cl4grii7dkesl"
+path="res://.godot/imported/shouting_4_ian.wav-34a794021b4353bb3abe229058b026d3.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/10 - Shouting/Male/Ian Lampert/shouting_4_ian.wav"
+dest_files=["res://.godot/imported/shouting_4_ian.wav-34a794021b4353bb3abe229058b026d3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

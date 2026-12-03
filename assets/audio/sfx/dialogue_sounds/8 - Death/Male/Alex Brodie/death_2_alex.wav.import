@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://o45rjtsq2j4v"
+path="res://.godot/imported/death_2_alex.wav-436696a0df97f0be78fa8dd400e28488.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/8 - Death/Male/Alex Brodie/death_2_alex.wav"
+dest_files=["res://.godot/imported/death_2_alex.wav-436696a0df97f0be78fa8dd400e28488.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

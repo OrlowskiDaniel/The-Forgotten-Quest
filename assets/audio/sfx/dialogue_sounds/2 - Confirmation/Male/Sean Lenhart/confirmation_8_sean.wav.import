@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://c41e5mcg3qtn"
+path="res://.godot/imported/confirmation_8_sean.wav-3e4a6a2d242a848c52e6e48718c7bb4d.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/2 - Confirmation/Male/Sean Lenhart/confirmation_8_sean.wav"
+dest_files=["res://.godot/imported/confirmation_8_sean.wav-3e4a6a2d242a848c52e6e48718c7bb4d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

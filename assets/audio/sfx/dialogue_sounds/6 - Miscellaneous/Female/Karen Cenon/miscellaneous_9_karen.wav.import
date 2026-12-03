@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dkkguqrfgym1q"
+path="res://.godot/imported/miscellaneous_9_karen.wav-0e29214cc7059f51f861c21408abaf41.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/6 - Miscellaneous/Female/Karen Cenon/miscellaneous_9_karen.wav"
+dest_files=["res://.godot/imported/miscellaneous_9_karen.wav-0e29214cc7059f51f861c21408abaf41.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

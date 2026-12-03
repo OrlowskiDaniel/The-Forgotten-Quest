@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cxqjxdxg7rur8"
+path="res://.godot/imported/completion_9_meghan.wav-06d9d50a477fd1c26ac326aeac75333d.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/1 - Completion/Female/Meghan Christian/completion_9_meghan.wav"
+dest_files=["res://.godot/imported/completion_9_meghan.wav-06d9d50a477fd1c26ac326aeac75333d.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

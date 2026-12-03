@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://borv3vni7jkvq"
+path="res://.godot/imported/completion_4_alex.wav-0c49fbd46dc1781eefab347dee038cb1.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/1 - Completion/Male/Alex Brodie/completion_4_alex.wav"
+dest_files=["res://.godot/imported/completion_4_alex.wav-0c49fbd46dc1781eefab347dee038cb1.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

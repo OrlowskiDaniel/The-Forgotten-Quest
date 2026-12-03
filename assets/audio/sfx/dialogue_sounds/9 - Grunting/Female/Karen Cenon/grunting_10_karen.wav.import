@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://42o2k52b2kwt"
+path="res://.godot/imported/grunting_10_karen.wav-385687a14457299a6ac97300961a47b3.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/9 - Grunting/Female/Karen Cenon/grunting_10_karen.wav"
+dest_files=["res://.godot/imported/grunting_10_karen.wav-385687a14457299a6ac97300961a47b3.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

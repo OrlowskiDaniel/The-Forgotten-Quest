@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://sofwng6pl14f"
+path="res://.godot/imported/death_10_meghan.wav-4de68658b6f6c11171a6924064525666.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/8 - Death/Female/Meghan Christian/death_10_meghan.wav"
+dest_files=["res://.godot/imported/death_10_meghan.wav-4de68658b6f6c11171a6924064525666.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

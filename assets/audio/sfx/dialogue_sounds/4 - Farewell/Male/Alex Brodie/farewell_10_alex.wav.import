@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://cjgqio6djjj4x"
+path="res://.godot/imported/farewell_10_alex.wav-ec30373e42e859fc8747a6af400a5c7c.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/4 - Farewell/Male/Alex Brodie/farewell_10_alex.wav"
+dest_files=["res://.godot/imported/farewell_10_alex.wav-ec30373e42e859fc8747a6af400a5c7c.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://chqpk6nbh4s4n"
+path="res://.godot/imported/refusal_8_sean.wav-fd2ed223794b39b21d6f193a8bc210ff.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/5 - Refusal/Male/Sean Lenhart/refusal_8_sean.wav"
+dest_files=["res://.godot/imported/refusal_8_sean.wav-fd2ed223794b39b21d6f193a8bc210ff.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

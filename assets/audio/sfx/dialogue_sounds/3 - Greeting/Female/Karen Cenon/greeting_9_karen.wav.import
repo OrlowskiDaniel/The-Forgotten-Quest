@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://b23i1s8cxuncr"
+path="res://.godot/imported/greeting_9_karen.wav-36f7e1230f60cc5f2a46f9536faea02a.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/3 - Greeting/Female/Karen Cenon/greeting_9_karen.wav"
+dest_files=["res://.godot/imported/greeting_9_karen.wav-36f7e1230f60cc5f2a46f9536faea02a.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

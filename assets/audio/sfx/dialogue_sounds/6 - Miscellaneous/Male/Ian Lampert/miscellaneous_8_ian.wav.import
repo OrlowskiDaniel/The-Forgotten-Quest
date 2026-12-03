@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dn760gbalb1tk"
+path="res://.godot/imported/miscellaneous_8_ian.wav-ea89ce829890ae826e33ccd98009475f.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/6 - Miscellaneous/Male/Ian Lampert/miscellaneous_8_ian.wav"
+dest_files=["res://.godot/imported/miscellaneous_8_ian.wav-ea89ce829890ae826e33ccd98009475f.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

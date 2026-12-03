@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://drggc1v3hitsp"
+path="res://.godot/imported/greeting_5_alex.wav-2f55d7154fe713e73398ca3c604fc405.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/3 - Greeting/Male/Alex Brodie/greeting_5_alex.wav"
+dest_files=["res://.godot/imported/greeting_5_alex.wav-2f55d7154fe713e73398ca3c604fc405.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

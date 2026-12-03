@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://k5cdly5suakn"
+path="res://.godot/imported/confirmation_8_alex.wav-8a77b4e5440600dfb8a433cdb6bacfa7.sample"
+
+[deps]
+
+source_file="res://assets/audio/sfx/dialogue_sounds/2 - Confirmation/Male/Alex Brodie/confirmation_8_alex.wav"
+dest_files=["res://.godot/imported/confirmation_8_alex.wav-8a77b4e5440600dfb8a433cdb6bacfa7.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2
