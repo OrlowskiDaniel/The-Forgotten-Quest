@@ -1,0 +1,126 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/menus/OptionsMenu.cs" id="1_OptionsMenu"]
+
+[node name="OptionsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+process_mode = 3
+script = ExtResource("1_OptionsMenu")
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150
+offset_top = -95
+offset_right = 150
+offset_bottom = 95
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBox" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Panel/VBox"]
+layout_mode = 2
+text = "Options"
+theme_type_variation = &"HeaderLabel"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="Panel/VBox"]
+layout_mode = 2
+columns = 3
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+
+[node name="MasterLabel" type="Label" parent="Panel/VBox/Grid"]
+layout_mode = 2
+text = "Master volume"
+size_flags_horizontal = 3
+
+[node name="MasterSlider" type="HSlider" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 12)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="MasterValue" type="Label" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+custom_minimum_size = Vector2(34, 0)
+horizontal_alignment = 2
+
+[node name="MusicLabel" type="Label" parent="Panel/VBox/Grid"]
+layout_mode = 2
+text = "Music"
+size_flags_horizontal = 3
+
+[node name="MusicSlider" type="HSlider" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 12)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="MusicValue" type="Label" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+custom_minimum_size = Vector2(34, 0)
+horizontal_alignment = 2
+
+[node name="SfxLabel" type="Label" parent="Panel/VBox/Grid"]
+layout_mode = 2
+text = "Sound effects"
+size_flags_horizontal = 3
+
+[node name="SfxSlider" type="HSlider" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(110, 12)
+layout_mode = 2
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="SfxValue" type="Label" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "80%"
+custom_minimum_size = Vector2(34, 0)
+horizontal_alignment = 2
+
+[node name="FullscreenLabel" type="Label" parent="Panel/VBox/Grid"]
+layout_mode = 2
+text = "Fullscreen"
+
+[node name="FullscreenCheck" type="CheckButton" parent="Panel/VBox/Grid"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+
+[node name="Spacer" type="Control" parent="Panel/VBox"]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="BackButton" type="Button" parent="Panel/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+custom_minimum_size = Vector2(90, 0)
+text = "Back"
