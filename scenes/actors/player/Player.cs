@@ -1,0 +1,459 @@
+using Godot;
+using TheForgottenQuest.Autoload;
+using TheForgottenQuest.Components;
+using TheForgottenQuest.Data;
+using TheForgottenQuest.StateMachines;
+using TheForgottenQuest.Utils;
+using TheForgottenQuest.Vfx;
+
+namespace TheForgottenQuest.Actors;
+
+/// <summary>
+/// The player body. Holds movement tuning and helpers; the actual behaviour lives in the states
+/// (scenes/actors/player/states/). The node origin is at the player's feet.
+/// </summary>
+public partial class Player : CharacterBody2D
+{
+    // Starting values: see vault doc "07 - Balance & Tuning Sheet".
+    [ExportGroup("Movement")]
+    [Export] public float RunSpeed { get; set; } = 120f;
+    [Export] public float Acceleration { get; set; } = 900f;
+    [Export] public float Friction { get; set; } = 1200f;
+    [Export] public float AirControl { get; set; } = 0.8f;
+    [Export] public float MaxFallSpeed { get; set; } = 420f;
+
+    [ExportGroup("Jump")]
+    [Export] public float JumpVelocity { get; set; } = -300f;
+    [Export] public float JumpCutMultiplier { get; set; } = 0.5f;
+    [Export] public float CoyoteTime { get; set; } = 0.10f;
+    [Export] public float JumpBufferTime { get; set; } = 0.10f;
+
+    [ExportGroup("Dash")]
+    [Export] public float DashSpeed { get; set; } = 260f;
+    [Export] public float DashTime { get; set; } = 0.22f;
+    [Export] public float DashCooldown { get; set; } = 0.6f;
+
+    [ExportGroup("Combat")]
+    [Export] public float KnockbackTaken { get; set; } = 150f;
+    /// <summary>Used when no weapon is equipped (the player can't attack before finding the stick).</summary>
+    [Export] public float DefaultAttackCooldown { get; set; } = 0.35f;
+    /// <summary>Fallback when an attack animation has no "hit" frames in hand_poses.json.</summary>
+    [Export] public int AttackActiveFrame { get; set; } = 2;
+    [Export] public int AttackActiveFrames { get; set; } = 1;
+    /// <summary>Press attack again within this time after a swing to continue the 3-hit combo.</summary>
+    [Export] public float ComboWindow { get; set; } = 0.45f;
+    /// <summary>Per-frame hand positions of the sprite (weapon in hand, attack hit frames).</summary>
+    [Export(PropertyHint.File, "*.json")] public string HandPosesPath { get; set; } = "res://resources/player/hand_poses.json";
+    /// <summary>Input stays locked this long after a dialogue closes, so the closing key press doesn't also jump/re-talk.</summary>
+    [Export] public float DialogueUnlockDelay { get; set; } = 0.15f;
+
+    // Defaults used when the held WeaponData leaves SwingSound / HitSound empty.
+    [ExportGroup("Attack effects")]
+    [Export] public AudioStream SwingSwordSound { get; set; }
+    [Export] public AudioStream SwingHeavySound { get; set; }
+    [Export] public AudioStream SwingThrustSound { get; set; }
+    [Export] public AudioStream SwingFistSound { get; set; }
+    [Export] public AudioStream HitBladeSound { get; set; }
+    [Export] public AudioStream HitHeavySound { get; set; }
+    [Export] public AudioStream HitFistSound { get; set; }
+    /// <summary>Strip played where a hit lands (square frames).</summary>
+    [Export] public Texture2D HitSparkTexture { get; set; }
+    /// <summary>Game time nearly stops this long when a hit lands, so the hit reads as heavy.</summary>
+    [Export] public float HitStopTime { get; set; } = 0.06f;
+    /// <summary>Camera shake on a landed hit, in pixels (heavy weapons shake twice as much).</summary>
+    [Export] public float HitShake { get; set; } = 2f;
+
+    public static readonly StringName AnimIdle = "idle";
+    public static readonly StringName AnimRun = "run";
+    public static readonly StringName AnimJump = "jump";
+    public static readonly StringName AnimFall = "fall";
+    public static readonly StringName AnimLand = "land";
+    public static readonly StringName AnimAttack1 = "attack_1";
+    public static readonly StringName AnimAttack2 = "attack_2";
+    public static readonly StringName AnimAttack3 = "attack_3";
+    public static readonly StringName AnimAttackThrust = "attack_thrust";
+    public static readonly StringName AnimAirAttack = "air_attack";
+    public static readonly StringName AnimDash = "dash";
+    public static readonly StringName AnimInteract = "interact";
+    public static readonly StringName AnimCast = "cast";
+    public static readonly StringName AnimHurt = "hurt";
+    public static readonly StringName AnimDeath = "death";
+
+    public float Gravity { get; private set; }
+    /// <summary>1 = facing right, -1 = facing left.</summary>
+    public int Facing { get; private set; } = 1;
+    /// <summary>True while a dialogue (or cutscene) is running: input is ignored.</summary>
+    public bool InputLocked { get; set; }
+    public bool CanAttack => GameState.Instance.CurrentWeapon != null && _attackCooldownLeft <= 0;
+    public bool CanDash => _dashCooldownLeft <= 0;
+    /// <summary>Set by Fall when touching the ground; Idle plays the landing animation once.</summary>
+    public bool JustLanded { get; set; }
+    public HandPoses HandPoses { get; private set; }
+
+    public AnimatedSprite2D Sprite { get; private set; }
+    public StateMachine StateMachine { get; private set; }
+    public HealthComponent Health { get; private set; }
+    public Hurtbox Hurtbox { get; private set; }
+    public Hitbox AttackHitbox { get; private set; }
+    public HeldItem HeldItem { get; private set; }
+    /// <summary>The hitbox that hit us last; Hurt state uses it for the knockback direction.</summary>
+    public Hitbox LastHitBy { get; private set; }
+
+    private Area2D _interactArea;
+    private Interactable _focused;
+    private float _hitboxOffsetX;
+    private double _coyoteLeft;
+    private double _jumpBufferLeft;
+    private double _attackCooldownLeft;
+    private int _comboIndex;
+    private double _comboTimeLeft;
+    private double _dashCooldownLeft;
+    private double _unlockTimer;
+    private Camera2D _camera;
+    private float _shakeStrength;
+    private double _shakeLeft;
+    private double _shakeTime;
+    private static bool _hitStopRunning;
+
+    public override void _Ready()
+    {
+        AddToGroup(Groups.Player);
+        Gravity = (float)ProjectSettings.GetSetting("physics/2d/default_gravity");
+
+        Sprite = GetNode<AnimatedSprite2D>("Sprite");
+        StateMachine = GetNode<StateMachine>("StateMachine");
+        Health = GetNode<HealthComponent>("HealthComponent");
+        Hurtbox = GetNode<Hurtbox>("Hurtbox");
+        AttackHitbox = GetNode<Hitbox>("AttackHitbox");
+        _interactArea = GetNode<Area2D>("InteractArea");
+
+        HandPoses = HandPoses.Load(HandPosesPath);
+        HeldItem = GetNode<HeldItem>("HeldItem");
+        HeldItem.SetPoses(HandPoses);
+        _camera = GetNodeOrNull<Camera2D>("Camera2D");
+        AttackHitbox.HitLanded += OnHitLanded;
+        _hitboxOffsetX = AttackHitbox.Position.X;
+        SetAttackHitboxActive(false);
+
+        // Health lives in GameState so it survives level changes; the component mirrors it.
+        GameState state = GameState.Instance;
+        Health.Reset(state.MaxHealth);
+        Health.TakeDamage(state.MaxHealth - state.Health);
+        Health.HealthChanged += OnHealthChanged;
+        Health.Died += OnDied;
+        Hurtbox.Hurt += OnHurt;
+        Hurtbox.DamageModifier = GameState.Instance.Equipment.Reduce;
+
+        EventBus.Instance.DialogueStarted += OnDialogueStarted;
+        EventBus.Instance.DialogueEnded += OnDialogueEnded;
+    }
+
+    public override void _ExitTree()
+    {
+        EventBus.Instance.DialogueStarted -= OnDialogueStarted;
+        EventBus.Instance.DialogueEnded -= OnDialogueEnded;
+    }
+
+    public override void _PhysicsProcess(double delta)
+    {
+        if (_unlockTimer > 0)
+        {
+            _unlockTimer -= delta;
+            if (_unlockTimer <= 0)
+                InputLocked = false;
+        }
+
+        // Timers shared by all states. The states themselves run from the StateMachine node.
+        if (IsOnFloor())
+            _coyoteLeft = CoyoteTime;
+        else
+            _coyoteLeft -= delta;
+
+        _jumpBufferLeft -= delta;
+        if (!InputLocked && Input.IsActionJustPressed(InputActions.Jump))
+            _jumpBufferLeft = JumpBufferTime;
+
+        _attackCooldownLeft -= delta;
+        _comboTimeLeft -= delta;
+        _dashCooldownLeft -= delta;
+
+        UpdateShake(delta);
+        UpdateInteractFocus();
+        if (!InputLocked && Input.IsActionJustPressed(InputActions.Interact) && _focused != null && IsOnFloor())
+            _focused.Interact();
+    }
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (InputLocked)
+            return;
+        var inventory = GameState.Instance.Inventory;
+        for (int i = 0; i < InputActions.WeaponSlots.Length; i++)
+        {
+            if (@event.IsActionPressed(InputActions.WeaponSlots[i]))
+            {
+                inventory.Select(i);
+                GetViewport().SetInputAsHandled();
+                return;
+            }
+        }
+        // Armour in the hand is worn instead of swung: attack puts it on.
+        if (@event.IsActionPressed(InputActions.Attack) && inventory.SelectedItem is ArmorData)
+        {
+            WearSelectedArmor();
+            GetViewport().SetInputAsHandled();
+            return;
+        }
+        if (@event.IsActionPressed(InputActions.WeaponNext))
+            inventory.Cycle(1);
+        else if (@event.IsActionPressed(InputActions.WeaponPrev))
+            inventory.Cycle(-1);
+    }
+
+    // ---------- Helpers used by the states ----------
+
+    /// <summary>-1, 0 or 1 from the move keys (0 while input is locked).</summary>
+    public float GetMoveInput() =>
+        InputLocked ? 0f : Input.GetAxis(InputActions.MoveLeft, InputActions.MoveRight);
+
+    public void ApplyGravity(double delta)
+    {
+        Vector2 v = Velocity;
+        v.Y = Mathf.Min(v.Y + Gravity * (float)delta, MaxFallSpeed);
+        Velocity = v;
+    }
+
+    /// <summary>Accelerate towards the input direction, or slow down with friction.</summary>
+    public void ApplyHorizontalMovement(double delta, float controlMultiplier = 1f)
+    {
+        float direction = GetMoveInput();
+        Vector2 v = Velocity;
+        if (direction != 0f)
+        {
+            v.X = Mathf.MoveToward(v.X, direction * RunSpeed, Acceleration * controlMultiplier * (float)delta);
+            SetFacing(direction > 0 ? 1 : -1);
+        }
+        else
+        {
+            v.X = Mathf.MoveToward(v.X, 0f, Friction * controlMultiplier * (float)delta);
+        }
+        Velocity = v;
+    }
+
+    public void SetFacing(int direction)
+    {
+        if (direction == 0 || direction == Facing)
+            return;
+        Facing = direction;
+        Sprite.FlipH = direction < 0;
+        AttackHitbox.Position = new Vector2(_hitboxOffsetX * direction, AttackHitbox.Position.Y);
+    }
+
+    /// <summary>True (once) if jump was pressed recently and we are on the floor or just left it.</summary>
+    public bool TryConsumeJump()
+    {
+        if (_jumpBufferLeft <= 0 || _coyoteLeft <= 0)
+            return false;
+        _jumpBufferLeft = 0;
+        _coyoteLeft = 0;
+        Velocity = new Vector2(Velocity.X, JumpVelocity);
+        return true;
+    }
+
+    public bool WantsAttack() => !InputLocked && Input.IsActionJustPressed(InputActions.Attack) && CanAttack
+        && GameState.Instance.Inventory.SelectedItem is not ArmorData;
+
+    /// <summary>Wears the armour in the selected hotbar slot; the piece it replaces goes into that slot.</summary>
+    public void WearSelectedArmor()
+    {
+        GameState state = GameState.Instance;
+        int slot = state.Inventory.SelectedSlot;
+        if (state.Inventory.TakeSlot(slot)?.Item is not ArmorData armor)
+            return;
+        ArmorData old = state.Equipment.Equip(armor);
+        if (old != null)
+            state.Inventory.Add(old);
+        EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested,
+            $"Wearing {armor.DisplayName} (defence {state.Equipment.TotalDefense})");
+    }
+
+    public bool WantsDash() => !InputLocked && Input.IsActionJustPressed(InputActions.Dash) && CanDash;
+
+    public void StartDashCooldown() => _dashCooldownLeft = DashCooldown;
+
+    /// <summary>
+    /// Picks the attack animation for the held item: in the air a spin slash; swords chain a 3-hit
+    /// combo (slash, back-slash, overhead finisher); axes/hammers/pickaxes chop; daggers/spears thrust.
+    /// </summary>
+    public StringName StartAttack()
+    {
+        WeaponData weapon = GameState.Instance.CurrentWeapon;
+        _attackCooldownLeft = weapon?.Cooldown ?? DefaultAttackCooldown;
+        AttackHitbox.ApplyWeapon(weapon);
+
+        if (!IsOnFloor())
+            return AnimAirAttack;
+        switch (weapon?.Style ?? AttackStyle.Swing)
+        {
+            case AttackStyle.Chop:
+                return AnimAttack3;
+            case AttackStyle.Thrust:
+                return AnimAttackThrust;
+        }
+
+        _comboIndex = _comboTimeLeft > 0 ? (_comboIndex + 1) % 3 : 0;
+        return _comboIndex switch { 0 => AnimAttack1, 1 => AnimAttack2, _ => AnimAttack3 };
+    }
+
+    /// <summary>Swing whoosh for the held item (its own sound, else the default for its Style).</summary>
+    public void PlaySwingSound()
+    {
+        WeaponData weapon = GameState.Instance.CurrentWeapon;
+        AudioStream sound = weapon?.SwingSound ?? (weapon?.Style switch
+        {
+            null => SwingFistSound,
+            AttackStyle.Chop => SwingHeavySound,
+            AttackStyle.Thrust => SwingThrustSound,
+            _ => SwingSwordSound,
+        });
+        AudioManager.Instance.PlaySfx(sound);
+    }
+
+    /// <summary>Called when a swing ends: the next attack within ComboWindow continues the combo.</summary>
+    public void OpenComboWindow() => _comboTimeLeft = ComboWindow;
+
+    /// <summary>Is the attack hitbox on during this frame of this animation?</summary>
+    public bool IsHitFrame(StringName animation, int frame)
+    {
+        Vector2I hit = HandPoses.GetHitFrames(animation);
+        if (hit.X < 0)
+            hit = new Vector2I(AttackActiveFrame, AttackActiveFrame + AttackActiveFrames - 1);
+        return frame >= hit.X && frame <= hit.Y;
+    }
+
+    public void SetAttackHitboxActive(bool active) => AttackHitbox.SetDeferred(Area2D.PropertyName.Monitoring, active);
+
+    public void Play(StringName animation)
+    {
+        if (Sprite.Animation != animation || !Sprite.IsPlaying())
+            Sprite.Play(animation);
+    }
+
+    // ---------- Interaction ----------
+
+    private void UpdateInteractFocus()
+    {
+        Interactable nearest = null;
+        float best = float.MaxValue;
+        if (!InputLocked)
+        {
+            foreach (Area2D area in _interactArea.GetOverlappingAreas())
+            {
+                if (area is not Interactable { Enabled: true } interactable)
+                    continue;
+                float distance = GlobalPosition.DistanceSquaredTo(interactable.GlobalPosition);
+                if (distance < best)
+                {
+                    best = distance;
+                    nearest = interactable;
+                }
+            }
+        }
+
+        if (nearest == _focused)
+            return;
+        if (IsInstanceValid(_focused))
+            _focused.SetFocused(false);
+        _focused = nearest;
+        _focused?.SetFocused(true);
+    }
+
+    // ---------- Signal handlers ----------
+
+    private void OnDialogueStarted()
+    {
+        _unlockTimer = 0;
+        InputLocked = true;
+        Velocity = new Vector2(0, Velocity.Y);
+    }
+
+    private void OnDialogueEnded() => _unlockTimer = DialogueUnlockDelay;
+
+    private void OnHealthChanged(int current, int max) => GameState.Instance.SetHealth(current);
+
+    public override void _Notification(int what)
+    {
+        if (what == NotificationPredelete && Hurtbox != null)
+            Hurtbox.DamageModifier = null;
+    }
+
+    private void OnHurt(Hitbox hitbox)
+    {
+        LastHitBy = hitbox;
+        if (!Health.IsDead)
+            StateMachine.TransitionTo("Hurt");
+    }
+
+    private void OnDied() => StateMachine.TransitionTo("Dead");
+
+    // ---------- Hit feedback ----------
+
+    private void OnHitLanded(Hurtbox hurtbox)
+    {
+        WeaponData weapon = GameState.Instance.CurrentWeapon;
+        // Tools (pickaxes, shovels…) are for calm mining: small spark, soft shake, barely any freeze.
+        bool tool = weapon is ToolData;
+        bool heavy = weapon?.Style == AttackStyle.Chop && !tool;
+
+        AudioStream sound = weapon?.HitSound ?? (weapon == null ? HitFistSound : heavy ? HitHeavySound : HitBladeSound);
+        AudioManager.Instance.PlaySfx(sound);
+
+        // Spark halfway between the swing and the target's body, tinted like the weapon's trail.
+        Vector2 target = hurtbox.GlobalPosition;
+        if (hurtbox.GetChildCount() > 0 && hurtbox.GetChild(0) is Node2D shape)
+            target = shape.GlobalPosition;
+        Vector2 at = AttackHitbox.GlobalPosition.Lerp(target, 0.6f);
+        Color tint = weapon == null ? Colors.White : weapon.TrailColor with { A = 1f };
+        OneShotEffect.Spawn(this, HitSparkTexture, at, 30f, Facing < 0, heavy ? 0.8f : tool ? 0.45f : 0.6f,
+            Colors.White.Lerp(tint, 0.5f), (float)GD.RandRange(-0.3, 0.3));
+
+        Shake(heavy ? HitShake * 2f : tool ? HitShake * 0.5f : HitShake, 0.15f);
+        HitStop(heavy ? HitStopTime * 1.5f : tool ? HitStopTime * 0.5f : HitStopTime);
+    }
+
+    /// <summary>Shakes the player camera for a moment (strength in pixels).</summary>
+    public void Shake(float strength, float seconds)
+    {
+        if (strength < _shakeStrength * (float)(_shakeLeft / Mathf.Max(_shakeTime, 0.001)))
+            return;
+        _shakeStrength = strength;
+        _shakeLeft = _shakeTime = seconds;
+    }
+
+    private void UpdateShake(double delta)
+    {
+        if (_camera == null)
+            return;
+        if (_shakeLeft <= 0)
+        {
+            _camera.Offset = Vector2.Zero;
+            return;
+        }
+        _shakeLeft -= delta;
+        float strength = _shakeStrength * (float)Mathf.Max(_shakeLeft / _shakeTime, 0);
+        _camera.Offset = new Vector2((float)GD.RandRange(-1.0, 1.0), (float)GD.RandRange(-1.0, 1.0)) * strength;
+    }
+
+    /// <summary>Freezes the game for a few frames (real time), the classic "hit pause".</summary>
+    private async void HitStop(float seconds)
+    {
+        if (_hitStopRunning || seconds <= 0)
+            return;
+        _hitStopRunning = true;
+        Engine.TimeScale = 0.05;
+        SceneTreeTimer timer = GetTree().CreateTimer(seconds, true, false, true);
+        await ToSignal(timer, SceneTreeTimer.SignalName.Timeout);
+        Engine.TimeScale = 1.0;
+        _hitStopRunning = false;
+    }
+}
