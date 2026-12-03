@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ToolData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ToolData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/tools/mining/pickaxe_wood.png" id="2_icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tools/pickaxe_wood/swing.wav" id="snd_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/tools/pickaxe_wood/hit.wav" id="snd_hit"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"pickaxe_wood"
+DisplayName = "Wooden Pickaxe"
+Description = "A tool. Also a weapon, in a pinch."
+Damage = 1
+Cooldown = 0.45
+Style = 1
+Kind = 0
+Power = 1
+Icon = ExtResource("2_icon")
+TrailColor = Color(1, 1, 1, 0.55)
+SwingSound = ExtResource("snd_swing")
+HitSound = ExtResource("snd_hit")

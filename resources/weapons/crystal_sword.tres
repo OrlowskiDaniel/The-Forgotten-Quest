@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/weapons/game_weapons/wpn05_crystal_wand_sword.png" id="2_icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/crystal_sword/swing.wav" id="snd_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/crystal_sword/hit.wav" id="snd_hit"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"crystal_sword"
+DisplayName = "Crystal Wand-Sword"
+Description = "Fires a shard of light when swung."
+Damage = 2
+Cooldown = 0.45
+Range = 18.0
+Knockback = 120.0
+Quirk = 3
+Style = 0
+Icon = ExtResource("2_icon")
+TrailColor = Color(0.45, 0.9, 1, 0.85)
+SwingSound = ExtResource("snd_swing")
+HitSound = ExtResource("snd_hit")

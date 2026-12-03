@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/weapons/game_weapons/wpn04_crimson_lifesteal.png" id="2_icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/crimson_blade/swing.wav" id="snd_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/crimson_blade/hit.wav" id="snd_hit"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"crimson_blade"
+DisplayName = "Crimson Blade"
+Description = "Drinks a little life with every hit."
+Damage = 2
+Cooldown = 0.4
+Range = 18.0
+Knockback = 120.0
+Quirk = 2
+Style = 0
+Icon = ExtResource("2_icon")
+TrailColor = Color(1, 0.25, 0.3, 0.85)
+SwingSound = ExtResource("snd_swing")
+HitSound = ExtResource("snd_hit")

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_WeaponData"]
+[ext_resource type="Texture2D" path="res://assets/art/items/weapons/game_weapons/wpn01_wooden_stick.png" id="2_wpn01_wooden"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/wooden_stick/swing.wav" id="snd_swing"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/wooden_stick/hit.wav" id="snd_hit"]
+
+[resource]
+script = ExtResource("1_WeaponData")
+DisplayName = "Wooden Stick"
+Icon = ExtResource("2_wpn01_wooden")
+Damage = 1
+Cooldown = 0.35
+Range = 16.0
+Knockback = 100.0
+Quirk = 0
+TrailColor = Color(0.95, 0.85, 0.65, 0.5)
+SwingSound = ExtResource("snd_swing")
+HitSound = ExtResource("snd_hit")
