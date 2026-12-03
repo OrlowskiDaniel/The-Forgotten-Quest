@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_QuestData"]
+
+[resource]
+script = ExtResource("1_QuestData")
+Id = &"main_rescue_princess"
+Title = "Rescue the Princess"
+Description = "The guide says a dark ruler holds the princess in his castle beyond the Dark Forest. Head east."
+Type = 2
+TargetId = &"princess"
+RequiredAmount = 1
+XpReward = 50

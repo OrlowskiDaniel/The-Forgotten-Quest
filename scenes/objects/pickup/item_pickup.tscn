@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/pickup/Pickup.cs" id="1_Pickup"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-07-item-pickup.wav" id="2_pickup_sfx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(16, 20)
+
+[node name="ItemPickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_Pickup")
+PickupSound = ExtResource("2_pickup_sfx")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+offset = Vector2(0, -14)
+scale = Vector2(0.75, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_1")

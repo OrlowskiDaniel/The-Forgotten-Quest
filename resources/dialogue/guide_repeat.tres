@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+[ext_resource type="Texture2D" path="res://assets/art/characters/portraits/guide_portrait.png" id="2_guide_portra"]
+
+[resource]
+script = ExtResource("1_DialogueData")
+SpeakerName = "Mysterious Guide"
+Lines = PackedStringArray("The castle lies beyond the Dark Forest, to the east.", "Time to wake up and get moving, hero.", "...Why do you look at me like that? It is just a saying.")
+Portrait = ExtResource("2_guide_portra")

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+
+[resource]
+script = ExtResource("1_DialogueData")
+SpeakerName = "Old Signpost"
+Lines = PackedStringArray("Welcome to Meadowbrook!", "Walk with {move_left} and {move_right}. Press {jump} to jump. Hold it to jump higher.", "Read signs and talk to people with {interact}.")

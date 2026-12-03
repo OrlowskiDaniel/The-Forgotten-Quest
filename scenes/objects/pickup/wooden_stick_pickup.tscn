@@ -1,0 +1,26 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/pickup/Pickup.cs" id="1_Pickup"]
+[ext_resource type="Resource" path="res://resources/weapons/wooden_stick.tres" id="2_wooden_stick"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-07-item-pickup.wav" id="3_sfx-07-item-"]
+[ext_resource type="Texture2D" path="res://assets/art/items/weapons/game_weapons/wpn01_wooden_stick.png" id="4_wpn01_wooden"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5"]
+size = Vector2(16, 20)
+
+[node name="WoodenStickPickup" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_Pickup")
+Item = ExtResource("2_wooden_stick")
+PickupSound = ExtResource("3_sfx-07-item-")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("4_wpn01_wooden")
+offset = Vector2(0, -14)
+scale = Vector2(0.75, 0.75)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -10)
+shape = SubResource("RectangleShape2D_5")

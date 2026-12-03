@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+
+[resource]
+script = ExtResource("1_DialogueData")
+SpeakerName = "Blacksmith Bram"
+Lines = PackedStringArray("Clang, clang! Busy, busy. Come back when you have iron.")

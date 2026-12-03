@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+
+[resource]
+script = ExtResource("1_DialogueData")
+SpeakerName = ""
+Lines = PackedStringArray("There is a letter inside.", "Do not forget your appointment tomorrow at 9:00.", "Odd. It is addressed to... you?")
