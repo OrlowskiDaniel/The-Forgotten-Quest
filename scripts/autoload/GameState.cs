@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using Godot;
 using TheForgottenQuest.Data;
+using TheForgottenQuest.Items;
 
 namespace TheForgottenQuest.Autoload;
 
@@ -20,10 +21,14 @@ public partial class GameState : Node
     public int Level { get; private set; } = 1;
     public int XpToNextLevel => BaseXpToLevel * Level;
 
-    public List<WeaponData> Weapons { get; } = new();
-    public int CurrentWeaponIndex { get; private set; }
-    public WeaponData CurrentWeapon => Weapons.Count > 0 ? Weapons[CurrentWeaponIndex] : null;
+    /// <summary>Hotbar (slots 0-8) + backpack. See scripts/inventory/Inventory.cs.</summary>
+    public PlayerInventory Inventory { get; } = new();
+    /// <summary>Worn armour. See scripts/inventory/Equipment.cs.</summary>
+    public PlayerEquipment Equipment { get; } = new();
+    /// <summary>The weapon or tool in the player's hand (selected hotbar slot), or null.</summary>
+    public WeaponData CurrentWeapon => Inventory.SelectedWeapon;
 
+    /// <summary>Quest keys and story items that don't take an inventory slot (castle key, clues).</summary>
     public HashSet<StringName> Items { get; } = new();
     public HashSet<StringName> StoryFlags { get; } = new();
 
@@ -41,8 +46,8 @@ public partial class GameState : Node
         Health = MaxHealth;
         Xp = 0;
         Level = 1;
-        Weapons.Clear();
-        CurrentWeaponIndex = 0;
+        Inventory.Clear();
+        Equipment.Clear();
         Items.Clear();
         StoryFlags.Clear();
         CheckpointScene = "";
@@ -70,22 +75,6 @@ public partial class GameState : Node
             EventBus.Instance.EmitSignal(EventBus.SignalName.PlayerHealthChanged, Health, MaxHealth);
         }
         EventBus.Instance.EmitSignal(EventBus.SignalName.XpChanged, Xp, XpToNextLevel);
-    }
-
-    public void AddWeapon(WeaponData weapon)
-    {
-        if (weapon == null || Weapons.Contains(weapon))
-            return;
-        Weapons.Add(weapon);
-        EventBus.Instance.EmitSignal(EventBus.SignalName.ItemPicked, weapon.DisplayName);
-    }
-
-    public void SelectWeapon(int index)
-    {
-        if (index < 0 || index >= Weapons.Count || index == CurrentWeaponIndex)
-            return;
-        CurrentWeaponIndex = index;
-        EventBus.Instance.EmitSignal(EventBus.SignalName.WeaponChanged, index);
     }
 
     public void AddItem(StringName itemId)

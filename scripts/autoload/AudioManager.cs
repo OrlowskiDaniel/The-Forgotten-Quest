@@ -41,6 +41,7 @@ public partial class AudioManager : Node
             return;
         if (fadeSeconds < 0f)
             fadeSeconds = DefaultCrossfade;
+        MakeLooping(track);
 
         AudioStreamPlayer from = _currentMusic;
         AudioStreamPlayer to = _currentMusic == _musicA ? _musicB : _musicA;
@@ -80,6 +81,25 @@ public partial class AudioManager : Node
         int index = AudioServer.GetBusIndex(bus);
         if (index >= 0)
             AudioServer.SetBusVolumeDb(index, Mathf.LinearToDb(Mathf.Clamp(linear, 0f, 1f)));
+    }
+
+    /// <summary>Music files are imported without loop by default; turn looping on so tracks repeat.</summary>
+    private static void MakeLooping(AudioStream track)
+    {
+        switch (track)
+        {
+            case AudioStreamMP3 mp3:
+                mp3.Loop = true;
+                break;
+            case AudioStreamOggVorbis ogg:
+                ogg.Loop = true;
+                break;
+            case AudioStreamWav wav when wav.LoopMode == AudioStreamWav.LoopModeEnum.Disabled:
+                wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
+                wav.LoopBegin = 0;
+                wav.LoopEnd = (int)(wav.GetLength() * wav.MixRate);
+                break;
+        }
     }
 
     private AudioStreamPlayer CreatePlayer(StringName bus)

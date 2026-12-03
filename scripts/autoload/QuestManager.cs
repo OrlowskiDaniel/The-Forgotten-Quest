@@ -50,7 +50,7 @@ public partial class QuestManager : Node
         _completed.Add(quest.Id);
         if (quest.XpReward > 0)
             GameState.Instance.AddXp(quest.XpReward);
-        GameState.Instance.AddWeapon(quest.ItemReward);
+        GameState.Instance.Inventory.Add(quest.ItemReward);
         EventBus.Instance.EmitSignal(EventBus.SignalName.QuestCompleted, quest.Id);
     }
 

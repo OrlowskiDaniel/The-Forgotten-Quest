@@ -1,3 +1,4 @@
+using System;
 using System.Threading.Tasks;
 using Godot;
 using TheForgottenQuest.Utils;
@@ -39,8 +40,11 @@ public partial class SceneManager : Node
         layer.AddChild(_fade);
     }
 
-    /// <summary>Load a level scene and move the player to the named spawn point (if any).</summary>
-    public async void ChangeLevel(string scenePath, string spawnPointName = "")
+    /// <summary>
+    /// Load a level scene and move the player to the named spawn point (if any).
+    /// onBlack runs while the screen is fully black (e.g. to hide the main menu).
+    /// </summary>
+    public async void ChangeLevel(string scenePath, string spawnPointName = "", Action onBlack = null)
     {
         if (IsChanging || LevelContainer == null)
         {
@@ -54,6 +58,7 @@ public partial class SceneManager : Node
         LoadLevel(scenePath);
         if (!string.IsNullOrEmpty(spawnPointName))
             MovePlayerToSpawn(spawnPointName);
+        onBlack?.Invoke();
         await Fade(0f);
 
         IsChanging = false;
@@ -68,10 +73,34 @@ public partial class SceneManager : Node
         IsChanging = true;
 
         await Fade(1f);
+        // Restore health first: the new Player reads GameState.Health in its _Ready.
+        state.SetHealth(state.MaxHealth);
         LoadLevel(state.CheckpointScene);
         if (GetTree().GetFirstNodeInGroup(Groups.Player) is Node2D player)
+        {
             player.GlobalPosition = state.CheckpointPosition;
-        state.SetHealth(state.MaxHealth);
+            player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
+        }
+        await Fade(0f);
+
+        IsChanging = false;
+    }
+
+    /// <summary>Fade out, remove the current level (back to the menu), run onBlack, fade in.</summary>
+    public async void UnloadLevel(Action onBlack = null)
+    {
+        if (IsChanging)
+            return;
+        IsChanging = true;
+
+        await Fade(1f);
+        if (CurrentLevel != null)
+        {
+            LevelContainer.RemoveChild(CurrentLevel);
+            CurrentLevel.QueueFree();
+            CurrentLevel = null;
+        }
+        onBlack?.Invoke();
         await Fade(0f);
 
         IsChanging = false;
@@ -104,6 +133,7 @@ public partial class SceneManager : Node
             if (node is Node2D spawn && spawn.Name == spawnPointName)
             {
                 player.GlobalPosition = spawn.GlobalPosition;
+                player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
                 return;
             }
         }

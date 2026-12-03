@@ -17,6 +17,9 @@ public partial class Hurtbox : Area2D
 
     public bool IsInvulnerable => _invulnerableLeft > 0;
 
+    /// <summary>Optional: changes incoming damage (the player's armour sets this to reduce hits).</summary>
+    public System.Func<int, int> DamageModifier { get; set; }
+
     private double _invulnerableLeft;
 
     public override void _PhysicsProcess(double delta)
@@ -30,7 +33,7 @@ public partial class Hurtbox : Area2D
     {
         if (IsInvulnerable || Health == null || Health.IsDead)
             return false;
-        Health.TakeDamage(hitbox.Damage);
+        Health.TakeDamage(DamageModifier?.Invoke(hitbox.Damage) ?? hitbox.Damage);
         _invulnerableLeft = InvulnerabilityTime;
         EmitSignal(SignalName.Hurt, hitbox);
         return true;
