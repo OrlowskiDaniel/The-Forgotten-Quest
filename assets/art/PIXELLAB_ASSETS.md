@@ -27,6 +27,7 @@ strips is the base pose.
 | TIL-02 Dark Forest | `tilesets/dark_forest/dark_forest_ground*` | 16×16; `_godot` = Godot 3×3 terrain layout, `_wang` = Wang layout, `.json` = tile metadata |
 | TIL-04 Bedroom floor | `tilesets/bedroom/bedroom_floor*` | 16×16, same layouts |
 | PRP-01 Grasslands | `props/grasslands/` | flowers, rocks, bushes |
+| PRP-06 Tree stump (2026-12-04) | `props/grasslands/trees/tree_stump.png` (48×32) | left behind by a felled ChoppableTree |
 | PRP-02 Dark Forest | `props/dark_forest/` | twisted dead tree, lone door frame (strange object), glowing mushrooms, fog strip |
 | PRP-03 Castle | `props/castle/` | broken pillar, banner, boss throne |
 | PRP-04 Castle door | `props/castle/castle_door_closed.png`, `castle_door_open.png` | |
@@ -78,6 +79,9 @@ WAV 44.1 kHz 16-bit stereo for SFX; MP3 for music. Paths are relative to `assets
 | MUS-03 Castle | `music/pixellab/mus-03-castle.mp3`, `mus-03-castle-take-2.mp3` (~2 min, 100 BPM) |
 | MUS-06 Title | `music/pixellab/mus-06-title-menu.mp3`, `mus-06-title-menu-take-2.mp3` (~90 s) |
 | EXT cave music | `music/pixellab/ext-cave-theme.mp3`, `ext-cave-theme-take-2.mp3` (~2 min) |
+| Night theme (2026-12-04) | `music/pixellab/mus-night.mp3` (~90 s, 72 BPM): MusicDirector night track |
+| Fight theme (2026-12-04) | `music/pixellab/mus-fight.mp3` (~75 s, 150 BPM): MusicDirector combat track |
+| Campfire theme (2026-12-04) | `music/pixellab/mus-campfire.mp3` (~90 s, 80 BPM): campfire MusicZone |
 | SFX-01..17 | `sfx/pixellab/sfx-NN-*.wav`: jump, land, enemy defeated, item pickup, xp gain, level up, quest update/complete, door open/locked, boss roar/telegraph, dialogue blip, checkpoint, player death, world glitch, footsteps grass/stone |
 | EXT SFX | `sfx/pixellab/extra/ext-*.wav`: pickaxe hit, block break, ore pickup, craft complete, bow release, arrow hit, spell fire/ice/lightning/heal, explosion, golem smash, skeleton rattle, dash whoosh, heavy slash, cave ambience (10 s) |
 

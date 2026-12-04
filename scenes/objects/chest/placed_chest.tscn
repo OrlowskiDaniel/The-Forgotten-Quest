@@ -1,0 +1,46 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/chest/Chest.cs" id="1_Chest"]
+[ext_resource type="Texture2D" path="res://assets/art/props/common/chest_small.png" id="2_chest"]
+[ext_resource type="Script" path="res://scenes/components/Interactable.cs" id="3_Interactable"]
+[ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="4_InteractPrompt"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-10a-door-open.wav" id="5_open"]
+[ext_resource type="Resource" path="res://resources/items/chest.tres" id="6_item"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(26, 22)
+
+[node name="Chest" type="Node2D"]
+script = ExtResource("1_Chest")
+Item = ExtResource("6_item")
+OpenSound = ExtResource("5_open")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_chest")
+centered = false
+offset = Vector2(-16, -28)
+
+[node name="Interactable" type="Area2D" parent="." node_paths=PackedStringArray("Prompt")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_Interactable")
+Prompt = NodePath("../Prompt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -11)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 5
+offset_left = -14.0
+offset_top = -40.0
+offset_right = 14.0
+offset_bottom = -28.0
+theme_type_variation = &"PromptLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_InteractPrompt")

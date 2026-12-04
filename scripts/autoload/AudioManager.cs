@@ -7,6 +7,9 @@ public partial class AudioManager : Node
 {
 	public static AudioManager Instance { get; private set; }
 
+	/// <summary>A track played with loop = false reached its end (MusicDirector picks the next one).</summary>
+	[Signal] public delegate void MusicFinishedEventHandler();
+
 	public static readonly StringName MusicBus = "Music";
 	public static readonly StringName SfxBus = "SFX";
 
@@ -17,6 +20,9 @@ public partial class AudioManager : Node
 	private AudioStreamPlayer _musicA;
 	private AudioStreamPlayer _musicB;
 	private AudioStreamPlayer _currentMusic;
+	// The running crossfade: killed when the music changes again before it ends, otherwise its
+	// "stop the old player" step would stop the player that is now fading in.
+	private Tween _musicTween;
 	private AudioStreamPlayer[] _sfxPool;
 	private int _nextSfx;
 
@@ -28,6 +34,8 @@ public partial class AudioManager : Node
 
 		_musicA = CreatePlayer(MusicBus);
 		_musicB = CreatePlayer(MusicBus);
+		_musicA.Finished += () => OnMusicFinished(_musicA);
+		_musicB.Finished += () => OnMusicFinished(_musicB);
 		_currentMusic = _musicA;
 
 		_sfxPool = new AudioStreamPlayer[SfxPoolSize];
@@ -35,13 +43,17 @@ public partial class AudioManager : Node
 			_sfxPool[i] = CreatePlayer(SfxBus);
 	}
 
-	public void PlayMusic(AudioStream track, float fadeSeconds = -1f)
+	/// <summary>The track playing (or fading in) right now.</summary>
+	public AudioStream CurrentMusic => _currentMusic.Playing ? _currentMusic.Stream : null;
+
+	/// <summary>Crossfades to a track. loop = false plays it once and then emits MusicFinished.</summary>
+	public void PlayMusic(AudioStream track, float fadeSeconds = -1f, bool loop = true)
 	{
 		if (track == null || _currentMusic.Stream == track && _currentMusic.Playing)
 			return;
 		if (fadeSeconds < 0f)
 			fadeSeconds = DefaultCrossfade;
-		MakeLooping(track);
+		SetLooping(track, loop);
 
 		AudioStreamPlayer from = _currentMusic;
 		AudioStreamPlayer to = _currentMusic == _musicA ? _musicB : _musicA;
@@ -49,19 +61,22 @@ public partial class AudioManager : Node
 		to.VolumeDb = -80f;
 		to.Play();
 
-		Tween tween = CreateTween().SetParallel();
-		tween.TweenProperty(to, "volume_db", 0f, fadeSeconds);
-		tween.TweenProperty(from, "volume_db", -80f, fadeSeconds);
-		tween.Chain().TweenCallback(Callable.From(from.Stop));
+		_musicTween?.Kill();
+		_musicTween = CreateTween().SetParallel();
+		_musicTween.TweenProperty(to, "volume_db", 0f, fadeSeconds);
+		_musicTween.TweenProperty(from, "volume_db", -80f, fadeSeconds);
+		_musicTween.Chain().TweenCallback(Callable.From(from.Stop));
 		_currentMusic = to;
 	}
 
 	public void StopMusic(float fadeSeconds = 0.5f)
 	{
 		AudioStreamPlayer player = _currentMusic;
-		Tween tween = CreateTween();
-		tween.TweenProperty(player, "volume_db", -80f, fadeSeconds);
-		tween.TweenCallback(Callable.From(player.Stop));
+		_musicTween?.Kill();
+		(player == _musicA ? _musicB : _musicA).Stop(); // a crossfade may have been halfway
+		_musicTween = CreateTween();
+		_musicTween.TweenProperty(player, "volume_db", -80f, fadeSeconds);
+		_musicTween.TweenCallback(Callable.From(player.Stop));
 	}
 
 	public void PlaySfx(AudioStream sound, bool randomPitch = true)
@@ -83,16 +98,20 @@ public partial class AudioManager : Node
 			AudioServer.SetBusVolumeDb(index, Mathf.LinearToDb(Mathf.Clamp(linear, 0f, 1f)));
 	}
 
-	/// <summary>Music files are imported without loop by default; turn looping on so tracks repeat.</summary>
-	private static void MakeLooping(AudioStream track)
+	/// <summary>Music files are imported without loop by default; turn looping on so tracks repeat
+	/// (or off, for playlist tracks that should end).</summary>
+	private static void SetLooping(AudioStream track, bool loop)
 	{
 		switch (track)
 		{
 			case AudioStreamMP3 mp3:
-				mp3.Loop = true;
+				mp3.Loop = loop;
 				break;
 			case AudioStreamOggVorbis ogg:
-				ogg.Loop = true;
+				ogg.Loop = loop;
+				break;
+			case AudioStreamWav wav when !loop:
+				wav.LoopMode = AudioStreamWav.LoopModeEnum.Disabled;
 				break;
 			case AudioStreamWav wav when wav.LoopMode == AudioStreamWav.LoopModeEnum.Disabled:
 				wav.LoopMode = AudioStreamWav.LoopModeEnum.Forward;
@@ -100,6 +119,12 @@ public partial class AudioManager : Node
 				wav.LoopEnd = (int)(wav.GetLength() * wav.MixRate);
 				break;
 		}
+	}
+
+	private void OnMusicFinished(AudioStreamPlayer player)
+	{
+		if (player == _currentMusic)
+			EmitSignal(SignalName.MusicFinished);
 	}
 
 	private AudioStreamPlayer CreatePlayer(StringName bus)

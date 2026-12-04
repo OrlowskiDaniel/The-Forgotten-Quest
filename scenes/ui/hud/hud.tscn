@@ -2,8 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/ui/hud/Hud.cs" id="1_Hud"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/icons/heart_full.png" id="2_heart_full"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/icons/heart_half.png" id="3_heart_half"]
-[ext_resource type="Texture2D" path="res://assets/art/ui/icons/heart_empty.png" id="4_heart_empty"]
+[ext_resource type="Script" path="res://scenes/ui/hud/StatBar.cs" id="3_StatBar"]
 [ext_resource type="Texture2D" path="res://assets/art/ui/icons/quest_scroll.png" id="5_quest_scroll"]
 [ext_resource type="Script" path="res://scenes/ui/hotbar/Hotbar.cs" id="6_Hotbar"]
 
@@ -16,18 +15,69 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_Hud")
-HeartFull = ExtResource("2_heart_full")
-HeartHalf = ExtResource("3_heart_half")
-HeartEmpty = ExtResource("4_heart_empty")
+HeartIcon = ExtResource("2_heart_full")
 
-[node name="Hearts" type="HBoxContainer" parent="."]
-unique_name_in_owner = true
+[node name="Status" type="VBoxContainer" parent="."]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 8.0
-offset_right = 120.0
-offset_bottom = 24.0
-theme_override_constants/separation = 1
+offset_left = 6.0
+offset_top = 6.0
+offset_right = 136.0
+offset_bottom = 56.0
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="HealthRow" type="HBoxContainer" parent="Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="HeartIcon" type="TextureRect" parent="Status/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(14, 14)
+layout_mode = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="HealthBar" type="Control" parent="Status/HealthRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 14)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("3_StatBar")
+LowFraction = 0.3
+
+[node name="XpRow" type="HBoxContainer" parent="Status"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 3
+
+[node name="LevelLabel" type="Label" parent="Status/XpRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(28, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Lv 1"
+
+[node name="XpBar" type="Control" parent="Status/XpRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 10)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("3_StatBar")
+FillColor = Color(0.1176, 0.7372, 0.4509, 1)
+HighlightColor = Color(0.5686, 0.8588, 0.4117, 1)
+LossColor = Color(0.9765, 0.7608, 0.1686, 1)
+
+[node name="ClockLabel" type="Label" parent="Status"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Day 1 - Day"
 
 [node name="QuestPanel" type="PanelContainer" parent="."]
 unique_name_in_owner = true
@@ -40,6 +90,7 @@ offset_top = 6.0
 offset_right = -6.0
 offset_bottom = 30.0
 grow_horizontal = 0
+mouse_filter = 2
 theme_type_variation = &"QuestPanel"
 
 [node name="HBox" type="HBoxContainer" parent="QuestPanel"]
@@ -60,13 +111,19 @@ layout_mode = 2
 text = "Quest"
 theme_type_variation = &"HeaderLabel"
 
+[node name="QuestProgress" type="Label" parent="QuestPanel/HBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+text = "0 / 1"
+
 [node name="Notification" type="Label" parent="."]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 48.0
-offset_bottom = 62.0
+offset_top = 64.0
+offset_bottom = 78.0
 grow_horizontal = 2
 text = "Notification"
 horizontal_alignment = 1

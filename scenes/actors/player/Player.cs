@@ -2,6 +2,7 @@ using Godot;
 using TheForgottenQuest.Autoload;
 using TheForgottenQuest.Components;
 using TheForgottenQuest.Data;
+using TheForgottenQuest.Levels;
 using TheForgottenQuest.StateMachines;
 using TheForgottenQuest.Utils;
 using TheForgottenQuest.Vfx;
@@ -63,6 +64,19 @@ public partial class Player : CharacterBody2D
     /// <summary>Camera shake on a landed hit, in pixels (heavy weapons shake twice as much).</summary>
     [Export] public float HitShake { get; set; } = 2f;
 
+    [ExportGroup("Items & levelling")]
+    /// <summary>Strip played around the player when eating/drinking (tinted with the item's EffectColor).</summary>
+    [Export] public Texture2D UseItemEffect { get; set; }
+    [Export] public int UseItemEffectFrames { get; set; } = 12;
+    [Export] public AudioStream EatSound { get; set; }
+    [Export] public AudioStream CannotSound { get; set; }
+    [Export] public Texture2D LevelUpEffect { get; set; }
+    /// <summary>Frames in the LevelUpEffect strip (its frames aren't square).</summary>
+    [Export] public int LevelUpEffectFrames { get; set; } = 8;
+    [Export] public AudioStream LevelUpSound { get; set; }
+    /// <summary>Seconds between two uses of food (so holding the key doesn't eat the whole stack).</summary>
+    [Export] public float UseItemCooldown { get; set; } = 0.4f;
+
     public static readonly StringName AnimIdle = "idle";
     public static readonly StringName AnimRun = "run";
     public static readonly StringName AnimJump = "jump";
@@ -109,6 +123,8 @@ public partial class Player : CharacterBody2D
     private double _comboTimeLeft;
     private double _dashCooldownLeft;
     private double _unlockTimer;
+    private double _useCooldownLeft;
+    private ulong _lastLevelUpFrame;
     private Camera2D _camera;
     private float _shakeStrength;
     private double _shakeLeft;
@@ -146,12 +162,14 @@ public partial class Player : CharacterBody2D
 
         EventBus.Instance.DialogueStarted += OnDialogueStarted;
         EventBus.Instance.DialogueEnded += OnDialogueEnded;
+        EventBus.Instance.LevelUp += OnLevelUp;
     }
 
     public override void _ExitTree()
     {
         EventBus.Instance.DialogueStarted -= OnDialogueStarted;
         EventBus.Instance.DialogueEnded -= OnDialogueEnded;
+        EventBus.Instance.LevelUp -= OnLevelUp;
     }
 
     public override void _PhysicsProcess(double delta)
@@ -176,11 +194,14 @@ public partial class Player : CharacterBody2D
         _attackCooldownLeft -= delta;
         _comboTimeLeft -= delta;
         _dashCooldownLeft -= delta;
+        _useCooldownLeft -= delta;
 
         UpdateShake(delta);
         UpdateInteractFocus();
         if (!InputLocked && Input.IsActionJustPressed(InputActions.Interact) && _focused != null && IsOnFloor())
             _focused.Interact();
+        if (!InputLocked && Input.IsActionPressed(InputActions.Use) && _useCooldownLeft <= 0)
+            TryUseSelectedItem();
     }
 
     public override void _UnhandledInput(InputEvent @event)
@@ -279,6 +300,72 @@ public partial class Player : CharacterBody2D
 
     public bool WantsDash() => !InputLocked && Input.IsActionJustPressed(InputActions.Dash) && CanDash;
 
+    /// <summary>Use held with a tool in hand while standing: keep chopping / mining (ToolUse state).</summary>
+    public bool WantsToolUse() => !InputLocked && Input.IsActionPressed(InputActions.Use) && IsOnFloor()
+        && GameState.Instance.CurrentWeapon is ToolData;
+
+    /// <summary>True while Use is still held and the hand still holds a tool (ToolUse keeps looping).</summary>
+    public bool KeepsToolUse() => !InputLocked && Input.IsActionPressed(InputActions.Use)
+        && GameState.Instance.CurrentWeapon is ToolData;
+
+    // ---------- Using items (right mouse) ----------
+
+    /// <summary>Eats food or places a placeable from the selected hotbar slot. Tools are handled by the states.</summary>
+    private void TryUseSelectedItem()
+    {
+        switch (GameState.Instance.Inventory.SelectedItem)
+        {
+            case ConsumableData food:
+                _useCooldownLeft = UseItemCooldown;
+                Eat(food);
+                break;
+            case PlaceableData placeable when Input.IsActionJustPressed(InputActions.Use):
+                _useCooldownLeft = UseItemCooldown;
+                Place(placeable);
+                break;
+        }
+    }
+
+    private void Eat(ConsumableData food)
+    {
+        if (food.HealAmount > 0 && Health.Current >= Health.MaxHealth)
+        {
+            if (Input.IsActionJustPressed(InputActions.Use))
+            {
+                AudioManager.Instance.PlaySfx(CannotSound);
+                EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "You're already at full health");
+            }
+            return;
+        }
+        GameState.Instance.Inventory.ConsumeSelected();
+        Health.Heal(food.HealAmount);
+        AudioManager.Instance.PlaySfx(food.UseSound ?? EatSound);
+        OneShotEffect heal = OneShotEffect.Spawn(this, UseItemEffect, GlobalPosition + new Vector2(0, -28), 24f, false, 0.5f,
+            Colors.White.Lerp(food.EffectColor, 0.5f), 0f, UseItemEffectFrames);
+        if (heal != null)
+            heal.ZIndex = ZIndex - 1; // behind the player, so the player stays visible
+        Tween flash = CreateTween();
+        Sprite.SelfModulate = food.EffectColor;
+        flash.TweenProperty(Sprite, "self_modulate", Colors.White, 0.35);
+    }
+
+    private void Place(PlaceableData placeable)
+    {
+        if (!IsOnFloor() || SceneManager.Instance.CurrentLevel is not Level level
+            || ResourceLoader.Load<PackedScene>(placeable.ScenePath) is not { } scene)
+            return;
+        Vector2 target = GlobalPosition + new Vector2(Facing * placeable.PlaceDistance, 0);
+        if (!level.TryFindPlacement(this, target, placeable.Footprint, out Vector2 spot))
+        {
+            AudioManager.Instance.PlaySfx(CannotSound);
+            EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "Can't place that here");
+            return;
+        }
+        GameState.Instance.Inventory.ConsumeSelected();
+        level.Place(scene, spot);
+        AudioManager.Instance.PlaySfx(placeable.PlaceSound);
+    }
+
     public void StartDashCooldown() => _dashCooldownLeft = DashCooldown;
 
     /// <summary>
@@ -290,6 +377,7 @@ public partial class Player : CharacterBody2D
         WeaponData weapon = GameState.Instance.CurrentWeapon;
         _attackCooldownLeft = weapon?.Cooldown ?? DefaultAttackCooldown;
         AttackHitbox.ApplyWeapon(weapon);
+        AttackHitbox.Damage += GameState.Instance.DamageBonus;
 
         if (!IsOnFloor())
             return AnimAirAttack;
@@ -303,6 +391,15 @@ public partial class Player : CharacterBody2D
 
         _comboIndex = _comboTimeLeft > 0 ? (_comboIndex + 1) % 3 : 0;
         return _comboIndex switch { 0 => AnimAttack1, 1 => AnimAttack2, _ => AnimAttack3 };
+    }
+
+    /// <summary>Prepares one swing of the held tool (ToolUse state): damage + level bonus, the chop animation.</summary>
+    public StringName StartToolSwing()
+    {
+        WeaponData tool = GameState.Instance.CurrentWeapon;
+        AttackHitbox.ApplyWeapon(tool);
+        AttackHitbox.Damage += GameState.Instance.DamageBonus;
+        return AnimAttack3;
     }
 
     /// <summary>Swing whoosh for the held item (its own sound, else the default for its Style).</summary>
@@ -387,9 +484,28 @@ public partial class Player : CharacterBody2D
             Hurtbox.DamageModifier = null;
     }
 
+    private void OnLevelUp(int level)
+    {
+        // GameState raised max health and refilled it; the component must follow.
+        Health.Reset(GameState.Instance.MaxHealth);
+        // Several levels from one big XP reward: one effect and sound is enough.
+        if (_lastLevelUpFrame != Engine.GetProcessFrames())
+        {
+            _lastLevelUpFrame = Engine.GetProcessFrames();
+            AudioManager.Instance.PlaySfx(LevelUpSound, false);
+            OneShotEffect aura = OneShotEffect.Spawn(this, LevelUpEffect, GlobalPosition + new Vector2(0, -40), 16f, false, 0.7f,
+                null, 0f, LevelUpEffectFrames);
+            if (aura != null)
+                aura.ZIndex = ZIndex - 1;
+        }
+        EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested,
+            $"Level up! Level {level}: max health {GameState.Instance.MaxHealth}");
+    }
+
     private void OnHurt(Hitbox hitbox)
     {
         LastHitBy = hitbox;
+        MusicDirector.ReportCombatIfAny();
         if (!Health.IsDead)
             StateMachine.TransitionTo("Hurt");
     }

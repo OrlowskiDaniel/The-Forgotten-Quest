@@ -5,6 +5,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box/dialogue_box.tscn" id="3_dialogue_box"]
 [ext_resource type="PackedScene" path="res://scenes/ui/menus/main_menu.tscn" id="4_main_menu"]
 [ext_resource type="PackedScene" path="res://scenes/ui/pause_menu/pause_menu.tscn" id="5_pause_menu"]
+[ext_resource type="PackedScene" path="res://scenes/ui/inventory/inventory_screen.tscn" id="6_inventory"]
+[ext_resource type="PackedScene" path="res://scenes/ui/quest_log/quest_log.tscn" id="7_quest_log"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_Main")
@@ -23,3 +25,7 @@ visible = false
 [node name="MainMenu" parent="UI" instance=ExtResource("4_main_menu")]
 
 [node name="PauseMenu" parent="UI" instance=ExtResource("5_pause_menu")]
+
+[node name="InventoryScreen" parent="UI" instance=ExtResource("6_inventory")]
+
+[node name="QuestLog" parent="UI" instance=ExtResource("7_quest_log")]

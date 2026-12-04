@@ -15,6 +15,86 @@ public sealed class ItemStack
 		Item = item;
 		Count = count;
 	}
+
+	public bool CanStackWith(ItemStack other) => other != null && other.Item.Key == Item.Key;
+	public int SpaceLeft => Item.MaxStack - Count;
+}
+
+/// <summary>Anything with item slots the inventory screen can show: the player's inventory, a chest.</summary>
+public interface ISlotContainer
+{
+	int SlotCount { get; }
+	ItemStack GetSlot(int index);
+	/// <summary>Puts a stack (or null) into a slot and announces the change.</summary>
+	void SetSlot(int index, ItemStack stack);
+}
+
+/// <summary>
+/// Shared stacking rules for any slot container: top up matching stacks first, then fill empty slots.
+/// </summary>
+public static class SlotRules
+{
+	/// <summary>Adds count items into the slots [from, to). Returns how many did NOT fit. Doesn't announce.</summary>
+	public static int AddInto(ItemStack[] slots, ItemData item, int count, int from, int to)
+	{
+		for (int i = from; i < to && count > 0; i++)
+		{
+			ItemStack stack = slots[i];
+			if (stack == null || stack.Item.Key != item.Key || stack.Count >= item.MaxStack)
+				continue;
+			int moved = Mathf.Min(count, item.MaxStack - stack.Count);
+			stack.Count += moved;
+			count -= moved;
+		}
+		for (int i = from; i < to && count > 0; i++)
+		{
+			if (slots[i] != null)
+				continue;
+			int moved = Mathf.Min(count, item.MaxStack);
+			slots[i] = new ItemStack(item, moved);
+			count -= moved;
+		}
+		return count;
+	}
+}
+
+/// <summary>Contents of one placed chest. Lives in GameState so it survives level reloads.</summary>
+public sealed class ChestStorage : ISlotContainer
+{
+	public const int Size = 27;
+
+	private readonly ItemStack[] _slots = new ItemStack[Size];
+
+	public int SlotCount => Size;
+	public ItemStack GetSlot(int index) => index >= 0 && index < Size ? _slots[index] : null;
+	public void SetSlot(int index, ItemStack stack)
+	{
+		if (index < 0 || index >= Size)
+			return;
+		_slots[index] = stack is { Count: > 0 } ? stack : null;
+		EventBus.Instance?.EmitSignal(EventBus.SignalName.InventoryChanged);
+	}
+
+	/// <summary>Returns how many did NOT fit.</summary>
+	public int Add(ItemData item, int count)
+	{
+		if (item == null || count <= 0)
+			return 0;
+		int left = SlotRules.AddInto(_slots, item, count, 0, Size);
+		EventBus.Instance?.EmitSignal(EventBus.SignalName.InventoryChanged);
+		return left;
+	}
+
+	public bool IsEmpty
+	{
+		get
+		{
+			foreach (ItemStack stack in _slots)
+				if (stack != null)
+					return false;
+			return true;
+		}
+	}
 }
 
 /// <summary>
@@ -22,7 +102,7 @@ public sealed class ItemStack
 /// Owned by GameState so it survives level changes. Changes are announced on the EventBus
 /// (InventoryChanged, HotbarSelectionChanged).
 /// </summary>
-public sealed class PlayerInventory
+public sealed class PlayerInventory : ISlotContainer
 {
 	public const int HotbarSize = 9;
 	public const int BackpackSize = 27;
@@ -36,7 +116,45 @@ public sealed class PlayerInventory
 	/// <summary>The selected item if it can attack (weapons and tools), else null.</summary>
 	public WeaponData SelectedWeapon => SelectedItem as WeaponData;
 
+	public int SlotCount => Size;
 	public ItemStack GetSlot(int index) => index >= 0 && index < Size ? _slots[index] : null;
+
+	public void SetSlot(int index, ItemStack stack)
+	{
+		if (index < 0 || index >= Size)
+			return;
+		_slots[index] = stack is { Count: > 0 } ? stack : null;
+		Changed();
+		if (index == SelectedSlot)
+			SelectionChanged();
+	}
+
+	/// <summary>Adds into one part only: the hotbar (0-8) or the backpack (9-35). For shift-click moves.
+	/// Returns how many did NOT fit.</summary>
+	public int AddInto(ItemData item, int count, bool hotbar)
+	{
+		if (item == null || count <= 0)
+			return 0;
+		int left = hotbar
+			? SlotRules.AddInto(_slots, item, count, 0, HotbarSize)
+			: SlotRules.AddInto(_slots, item, count, HotbarSize, Size);
+		Changed();
+		SelectionChanged();
+		return left;
+	}
+
+	/// <summary>Uses up items from the selected hotbar slot (eating, placing).</summary>
+	public void ConsumeSelected(int count = 1)
+	{
+		ItemStack stack = Selected;
+		if (stack == null)
+			return;
+		stack.Count -= count;
+		if (stack.Count <= 0)
+			_slots[SelectedSlot] = null;
+		Changed();
+		SelectionChanged();
+	}
 
 	/// <summary>Adds items: tops up existing stacks first, then the first empty slot (hotbar before backpack).
 	/// Returns how many did NOT fit.</summary>
@@ -46,23 +164,7 @@ public sealed class PlayerInventory
 			return 0;
 		bool selectedWasEmpty = Selected == null;
 
-		for (int i = 0; i < Size && count > 0; i++)
-		{
-			ItemStack stack = _slots[i];
-			if (stack == null || stack.Item.Key != item.Key || stack.Count >= item.MaxStack)
-				continue;
-			int moved = Mathf.Min(count, item.MaxStack - stack.Count);
-			stack.Count += moved;
-			count -= moved;
-		}
-		for (int i = 0; i < Size && count > 0; i++)
-		{
-			if (_slots[i] != null)
-				continue;
-			int moved = Mathf.Min(count, item.MaxStack);
-			_slots[i] = new ItemStack(item, moved);
-			count -= moved;
-		}
+		count = SlotRules.AddInto(_slots, item, count, 0, Size);
 
 		Changed();
 		// Picking up your first weapon while holding nothing puts it straight in your hand.

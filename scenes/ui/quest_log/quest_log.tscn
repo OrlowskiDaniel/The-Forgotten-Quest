@@ -1,0 +1,18 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/quest_log/QuestLog.cs" id="1_QuestLog"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icons/quest_scroll.png" id="2_quest"]
+[ext_resource type="Texture2D" path="res://assets/art/ui/icons/crown.png" id="3_done"]
+
+[node name="QuestLog" type="Control"]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_QuestLog")
+QuestIcon = ExtResource("2_quest")
+DoneIcon = ExtResource("3_done")
