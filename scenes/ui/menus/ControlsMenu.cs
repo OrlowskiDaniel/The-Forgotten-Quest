@@ -19,8 +19,11 @@ public partial class ControlsMenu : Control
         ["move_right"] = "Move right",
         ["jump"] = "Jump",
         ["attack"] = "Attack",
+        ["use"] = "Use item / tool",
         ["dash"] = "Dash",
         ["interact"] = "Talk / Interact",
+        ["inventory"] = "Inventory",
+        ["quest_log"] = "Quest journal",
         ["pause"] = "Pause",
     };
 

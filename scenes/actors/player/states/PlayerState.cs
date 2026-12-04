@@ -23,6 +23,11 @@ public partial class PlayerState : State
             Machine.TransitionTo("Fall");
             return true;
         }
+        if (Player.WantsToolUse())
+        {
+            Machine.TransitionTo("ToolUse");
+            return true;
+        }
         if (Player.WantsAttack())
         {
             Machine.TransitionTo("Attack");

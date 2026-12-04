@@ -29,6 +29,14 @@ public partial class EventBus : Node
 	[Signal] public delegate void DialogueStartedEventHandler();
 	[Signal] public delegate void DialogueEndedEventHandler();
 	[Signal] public delegate void BossDefeatedEventHandler();
+	/// <summary>Morning came (day = the new day number). Felled trees grow back.</summary>
+	[Signal] public delegate void DayStartedEventHandler(int day);
+	/// <summary>Evening ended: monsters spawn more until morning.</summary>
+	[Signal] public delegate void NightStartedEventHandler();
+	/// <summary>A full-screen menu (inventory, chest, quest journal) opened or closed.</summary>
+	[Signal] public delegate void MenuToggledEventHandler(bool open);
+	/// <summary>A chest (Objects.Chest) was opened: the inventory screen shows its slots.</summary>
+	[Signal] public delegate void ChestOpenedEventHandler(Node2D chest);
 	/// <summary>Short message popup in the HUD ("New quest: …", "Got Wooden Stick").</summary>
 	[Signal] public delegate void NotificationRequestedEventHandler(string text);
 

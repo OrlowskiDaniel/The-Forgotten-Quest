@@ -28,6 +28,12 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactPunch_medium_000.ogg" id="28_hit_fist"]
 [ext_resource type="Texture2D" path="res://assets/art/vfx/combat/hit_spark.png" id="29_hit_spark"]
 
+[ext_resource type="Script" path="res://scenes/actors/player/states/PlayerToolUse.cs" id="30_PlayerToolUse"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/combat/land_shockwave.png" id="31_dust"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/spells/heal_pillar.png" id="32_sparkle"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-10b-door-locked.wav" id="33_cannot"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/combat/level_up_aura.png" id="34_level_up"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-08b-level-up.wav" id="35_level_up_sfx"]
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
 size = Vector2(14, 44)
 
@@ -53,6 +59,10 @@ HitBladeSound = ExtResource("26_hit_blade")
 HitHeavySound = ExtResource("27_hit_heavy")
 HitFistSound = ExtResource("28_hit_fist")
 HitSparkTexture = ExtResource("29_hit_spark")
+UseItemEffect = ExtResource("32_sparkle")
+CannotSound = ExtResource("33_cannot")
+LevelUpEffect = ExtResource("34_level_up")
+LevelUpSound = ExtResource("35_level_up_sfx")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1
@@ -99,6 +109,10 @@ script = ExtResource("9_PlayerAttack")
 [node name="Dash" type="Node" parent="StateMachine"]
 script = ExtResource("17_PlayerDash")
 DashSound = ExtResource("18_dash_whoosh")
+DustTexture = ExtResource("31_dust")
+
+[node name="ToolUse" type="Node" parent="StateMachine"]
+script = ExtResource("30_PlayerToolUse")
 
 [node name="Hurt" type="Node" parent="StateMachine"]
 script = ExtResource("10_PlayerHurt")

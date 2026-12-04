@@ -5,6 +5,9 @@ using TheForgottenQuest.Items;
 
 namespace TheForgottenQuest.Autoload;
 
+/// <summary>Something the player put down in a level (a chest). Recreated when the level loads again.</summary>
+public sealed record PlacedObject(string Id, string LevelPath, string ScenePath, Vector2 Position);
+
 /// <summary>Run data that survives level changes: health, XP, inventory, checkpoint and story flags.</summary>
 public partial class GameState : Node
 {
@@ -14,12 +17,29 @@ public partial class GameState : Node
 	[Export] public int StartMaxHealth { get; set; } = 10;
 	[Export] public int BaseXpToLevel { get; set; } = 20;
 	[Export] public int MaxHealthPerLevel { get; set; } = 2;
+	/// <summary>Every this many levels the player hits 1 harder.</summary>
+	[Export] public int LevelsPerDamageBonus { get; set; } = 3;
+	/// <summary>Time of day a new run starts at (0 = midnight, 0.5 = noon). See DayNight.</summary>
+	[Export] public float StartTimeOfDay { get; set; } = 0.3f;
 
 	public int MaxHealth { get; private set; }
 	public int Health { get; private set; }
 	public int Xp { get; private set; }
 	public int Level { get; private set; } = 1;
 	public int XpToNextLevel => BaseXpToLevel * Level;
+	/// <summary>Extra damage on every hit from levelling up.</summary>
+	public int DamageBonus => (Level - 1) / Mathf.Max(1, LevelsPerDamageBonus);
+
+	/// <summary>Day counter (starts at 1) and time of day 0..1. Driven by the DayNight autoload.</summary>
+	public int Day { get; set; } = 1;
+	public float TimeOfDay { get; set; }
+
+	/// <summary>Trees cut down: tree id → day it was felled (it grows back the next morning).</summary>
+	public Dictionary<StringName, int> FelledTrees { get; } = new();
+	/// <summary>Chests (and other placeables) the player put down, in every level.</summary>
+	public List<PlacedObject> PlacedObjects { get; } = new();
+	/// <summary>Chest contents by PlacedObject.Id.</summary>
+	public Dictionary<string, ChestStorage> Chests { get; } = new();
 
 	/// <summary>Hotbar (slots 0-8) + backpack. See scripts/inventory/Inventory.cs.</summary>
 	public PlayerInventory Inventory { get; } = new();
@@ -52,6 +72,19 @@ public partial class GameState : Node
 		StoryFlags.Clear();
 		CheckpointScene = "";
 		CheckpointPosition = Vector2.Zero;
+		Day = 1;
+		TimeOfDay = StartTimeOfDay;
+		FelledTrees.Clear();
+		PlacedObjects.Clear();
+		Chests.Clear();
+		EventBus.Instance?.EmitSignal(EventBus.SignalName.XpChanged, Xp, XpToNextLevel);
+	}
+
+	public ChestStorage GetChest(string id)
+	{
+		if (!Chests.TryGetValue(id, out ChestStorage chest))
+			Chests[id] = chest = new ChestStorage();
+		return chest;
 	}
 
 	public void SetHealth(int value)
@@ -64,6 +97,8 @@ public partial class GameState : Node
 
 	public void AddXp(int amount)
 	{
+		if (amount <= 0)
+			return;
 		Xp += amount;
 		while (Xp >= XpToNextLevel)
 		{

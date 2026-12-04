@@ -19,6 +19,8 @@ public partial class Main : Node
     private PauseMenu _pauseMenu;
     private Hud _hud;
     private DialogueBox _dialogueBox;
+    private InventoryScreen _inventory;
+    private QuestLog _questLog;
 
     public override void _Ready()
     {
@@ -27,6 +29,8 @@ public partial class Main : Node
         _pauseMenu = GetNode<PauseMenu>("UI/PauseMenu");
         _hud = GetNode<Hud>("UI/Hud");
         _dialogueBox = GetNode<DialogueBox>("UI/DialogueBox");
+        _inventory = GetNode<InventoryScreen>("UI/InventoryScreen");
+        _questLog = GetNode<QuestLog>("UI/QuestLog");
 
         _mainMenu.NewGameRequested += StartNewGame;
         _pauseMenu.MainMenuRequested += ReturnToMainMenu;
@@ -39,20 +43,32 @@ public partial class Main : Node
             return;
         GameState.Instance.ResetRun();
         QuestManager.Instance.Reset();
+        DayNight.Instance.Refresh();
         SceneManager.Instance.ChangeLevel(FirstLevel, FirstSpawnPoint, () =>
         {
             _mainMenu.Hide();
             _hud.Show();
             _hud.Refresh();
             _pauseMenu.CanPause = true;
+            _inventory.CanOpen = true;
+            _questLog.CanOpen = true;
         });
     }
 
-    private void ReturnToMainMenu() => SceneManager.Instance.UnloadLevel(ShowMainMenu);
+    private void ReturnToMainMenu()
+    {
+        _inventory.CanOpen = false;
+        _questLog.CanOpen = false;
+        SceneManager.Instance.UnloadLevel(ShowMainMenu);
+    }
 
     private void ShowMainMenu()
     {
         _pauseMenu.CanPause = false;
+        _inventory.CanOpen = false;
+        _questLog.CanOpen = false;
+        _inventory.ForceClose();
+        _questLog.ForceClose();
         _hud.Hide();
         _dialogueBox.Hide();
         _mainMenu.Show();

@@ -27,7 +27,8 @@ public partial class Settings : Node
     public static readonly StringName[] RebindableActions =
     {
         InputActions.MoveLeft, InputActions.MoveRight, InputActions.Jump,
-        InputActions.Attack, InputActions.Dash, InputActions.Interact, InputActions.Pause,
+        InputActions.Attack, InputActions.Use, InputActions.Dash, InputActions.Interact,
+        InputActions.Inventory, InputActions.QuestLog, InputActions.Pause,
     };
 
     public float MasterVolume { get; private set; } = 0.8f;

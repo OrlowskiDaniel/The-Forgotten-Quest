@@ -12,8 +12,11 @@ public partial class QuestManager : Node
 	private readonly Dictionary<StringName, QuestData> _active = new();
 	private readonly Dictionary<StringName, int> _progress = new();
 	private readonly HashSet<StringName> _completed = new();
+	// Completed quests in the order they were finished, for the quest journal.
+	private readonly List<QuestData> _completedList = new();
 
 	public IEnumerable<QuestData> ActiveQuests => _active.Values;
+	public IReadOnlyList<QuestData> CompletedQuests => _completedList;
 
 	public override void _EnterTree() => Instance = this;
 
@@ -48,6 +51,7 @@ public partial class QuestManager : Node
 		if (quest == null || !_active.Remove(quest.Id))
 			return;
 		_completed.Add(quest.Id);
+		_completedList.Add(quest);
 		if (quest.XpReward > 0)
 			GameState.Instance.AddXp(quest.XpReward);
 		GameState.Instance.Inventory.Add(quest.ItemReward);
@@ -63,5 +67,6 @@ public partial class QuestManager : Node
 		_active.Clear();
 		_progress.Clear();
 		_completed.Clear();
+		_completedList.Clear();
 	}
 }

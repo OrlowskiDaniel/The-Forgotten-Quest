@@ -12,6 +12,10 @@ public static class InputActions
     public static readonly StringName Interact = "interact";
     public static readonly StringName Dash = "dash";
     public static readonly StringName Pause = "pause";
+    /// <summary>Right mouse / K: use the held item (hold with a tool to keep working, eat food, place a chest).</summary>
+    public static readonly StringName Use = "use";
+    public static readonly StringName Inventory = "inventory";
+    public static readonly StringName QuestLog = "quest_log";
     public static readonly StringName WeaponNext = "weapon_next";
     public static readonly StringName WeaponPrev = "weapon_prev";
     public static readonly StringName UiAccept = "ui_accept";

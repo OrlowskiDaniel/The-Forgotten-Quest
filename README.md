@@ -38,9 +38,9 @@ Full explanation per folder lives in the design docs (Obsidian vault, `04 - Fold
 ## What is already set up
 
 - **Pixel-art settings:** nearest filtering, pixel snapping, viewport stretch, integer scale.
-- **Input map:** `move_left`, `move_right`, `jump`, `attack`, `interact`, `pause`, `weapon_1`–`weapon_9`, `weapon_next`, `weapon_prev` (+ E on `ui_accept`). Names in `scripts/utils/InputActions.cs`.
+- **Input map:** `move_left`, `move_right`, `jump`, `attack`, `use` (right mouse / K), `dash` (Shift / L), `interact`, `inventory` (Tab / I), `quest_log` (Q), `pause`, `weapon_1`–`weapon_9`, `weapon_next`, `weapon_prev` (+ E on `ui_accept`). Names in `scripts/utils/InputActions.cs`.
 - **Collision layers:** `world`, `player`, `enemies`, `player_hitbox`, `enemy_hitbox`, `player_hurtbox`, `enemy_hurtbox`, `interactables`. Bits in `scripts/utils/CollisionLayers.cs`.
-- **Autoloads:** `EventBus`, `GameState`, `QuestManager`, `AudioManager`, `SceneManager` (access via `X.Instance`).
+- **Autoloads:** `EventBus`, `GameState`, `QuestManager`, `AudioManager`, `SceneManager`, `DayNight` (access via `X.Instance`).
 - **Audio buses:** `Master` → `Music`, `SFX`.
 - **Components** (`scenes/components/`): `HealthComponent`, `Hitbox`, `Hurtbox`, `Interactable`. All are `[GlobalClass]`, so they appear in *Add Node*.
 - **State machine** (`scripts/state_machine/`): `StateMachine` + `State` base class.
@@ -63,8 +63,17 @@ well/mailbox clues, stepping platforms, a campfire checkpoint and the Dark Fores
 | NPCs | `scenes/actors/npcs/` (`Npc.cs`: first dialogue + repeat dialogue, counts for Talk quests) |
 | Dialogue | `scenes/ui/dialogue_box/` + `resources/dialogue/*.tres`. `{jump}`, `{interact}`… in a line become the player's bound key |
 | Signs / doors / clues | `scenes/objects/dialogue_trigger/DialogueTrigger.cs` (an `Interactable` with a `DialogueData`) |
-| HUD | `scenes/ui/hud/` (hearts, current quest, popup messages) |
-| Level | `scenes/levels/grasslands/grasslands.tscn` (`Level.cs`: music, camera bounds, intro dialogue). Paint ground with the **Grass Ground** terrain in the TileMap panel |
+| Level | `scenes/levels/grasslands/grasslands.tscn` (`Level.cs`: music, camera bounds, intro dialogue, day/night tint, placed chests). Paint ground with the **Grass Ground** terrain in the TileMap panel |
+| Tools | Hold **right mouse** with a tool: `PlayerToolUse` loops the chop swing (speed from `ToolData.UseSpeed`). Woodcutter's Axe: `resources/tools/axe_wood.tres` |
+| Trees | `scenes/objects/tree/` (`ChoppableTree`): chop with an axe, drops planks (apple trees also apples), leaves a stump, grows back next morning |
+| Items | `resources/items/`: planks, apple (`ConsumableData`: right mouse eats, heals 3), chest (`PlaceableData`: right mouse places it) |
+| Chests | `scenes/objects/chest/`: 27 slots, contents saved in `GameState.Chests`, can be picked up again when empty |
+| Inventory screen | `scenes/ui/inventory/` (Tab / I): Minecraft-style click / right-click / shift-click, armour slots, stats, drop by clicking outside |
+| Quest journal | `scenes/ui/quest_log/` (Q): active + completed quests, objective progress, rewards |
+| HUD | `scenes/ui/hud/`: health bar + XP bar (`StatBar`), level, day counter, tracked quest progress |
+| Levelling | `GameState.AddXp`: XP from quests and felled trees; each level +2 max health, every 3 levels +1 damage |
+| Day / night | `scripts/autoload/DayNight.cs` (10 min per day). `NightLight` lamps glow at night; `EnemySpawner` spawns 2.5× as often at night |
+| Music | `scenes/levels/music/MusicDirector.cs`: random day playlist, night track, fight track (`MusicDirector.ReportCombatIfAny()`), `MusicZone` areas (house, campfire) |
 
 ## Conventions
 
