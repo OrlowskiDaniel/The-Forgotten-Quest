@@ -21,6 +21,8 @@ public partial class Main : Node
     private DialogueBox _dialogueBox;
     private InventoryScreen _inventory;
     private QuestLog _questLog;
+    private CraftingScreen _crafting;
+    private ChoiceMenu _choiceMenu;
 
     public override void _Ready()
     {
@@ -31,6 +33,8 @@ public partial class Main : Node
         _dialogueBox = GetNode<DialogueBox>("UI/DialogueBox");
         _inventory = GetNode<InventoryScreen>("UI/InventoryScreen");
         _questLog = GetNode<QuestLog>("UI/QuestLog");
+        _crafting = GetNode<CraftingScreen>("UI/CraftingScreen");
+        _choiceMenu = GetNode<ChoiceMenu>("UI/ChoiceMenu");
 
         _mainMenu.NewGameRequested += StartNewGame;
         _pauseMenu.MainMenuRequested += ReturnToMainMenu;
@@ -52,6 +56,7 @@ public partial class Main : Node
             _pauseMenu.CanPause = true;
             _inventory.CanOpen = true;
             _questLog.CanOpen = true;
+            _crafting.CanOpen = true;
         });
     }
 
@@ -59,6 +64,7 @@ public partial class Main : Node
     {
         _inventory.CanOpen = false;
         _questLog.CanOpen = false;
+        _crafting.CanOpen = false;
         SceneManager.Instance.UnloadLevel(ShowMainMenu);
     }
 
@@ -69,6 +75,9 @@ public partial class Main : Node
         _questLog.CanOpen = false;
         _inventory.ForceClose();
         _questLog.ForceClose();
+        _crafting.CanOpen = false;
+        _crafting.ForceClose();
+        _choiceMenu.Hide();
         _hud.Hide();
         _dialogueBox.Hide();
         _mainMenu.Show();

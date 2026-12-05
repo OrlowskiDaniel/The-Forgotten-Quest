@@ -16,7 +16,7 @@ public partial class Checkpoint : Area2D
         get
         {
             GameState state = GameState.Instance;
-            return state.CheckpointScene == Owner?.SceneFilePath && state.CheckpointPosition.IsEqualApprox(GlobalPosition);
+            return state.CheckpointScene == SceneManager.Instance.LevelPathOf(this) && state.CheckpointPosition.IsEqualApprox(GlobalPosition);
         }
     }
 
@@ -37,7 +37,7 @@ public partial class Checkpoint : Area2D
             return;
 
         GameState state = GameState.Instance;
-        state.CheckpointScene = Owner.SceneFilePath;
+        state.CheckpointScene = SceneManager.Instance.LevelPathOf(this);
         state.CheckpointPosition = GlobalPosition;
         _sprite.Play("lit");
         AudioManager.Instance.PlaySfx(ActivateSound, false);

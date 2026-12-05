@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/materials/mushroom_glow.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"glow_mushroom"
+DisplayName = "Glowing Mushroom"
+Description = "It glows faintly in the dark. Smells like magic."
+Icon = ExtResource("2_icon")
+MaxStack = 32

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
 
 [resource]
-script = ExtResource("1_DialogueData")
+script = ExtResource("1_script")
 SpeakerName = "Blacksmith Bram"
-Lines = PackedStringArray("Hm? A new face. Don't mind the noise.", "Off to save the princess with a stick? Bold. Very bold.", "Bring me some iron one day and I will forge you a real sword.", "Until then, swing hard and stay out of trouble.")
+Lines = PackedStringArray("Hm? A new face. Don't mind the noise.", "Off to save the princess with a stick? Bold. Very bold.", "Bring me planks and I can build you things. Six planks make a sturdy chest, for instance.", "Monster bits are useful too. Slime gel, hides... I don't ask where you got them.", "Dog-rat hide makes decent leather armour. Find me some iron and I'll forge you the real stuff.")

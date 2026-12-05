@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Widow Elsa"
+Lines = PackedStringArray("The wild fields are east of the inn, near Tobias' old house. Please mind the dog-rats.")

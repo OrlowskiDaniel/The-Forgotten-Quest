@@ -6,6 +6,8 @@
 [ext_resource type="SpriteFrames" path="res://resources/sprite_frames/nun_frames.tres" id="4_nun_frames"]
 [ext_resource type="Script" path="res://scenes/components/Interactable.cs" id="5_Interactable"]
 [ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="7_InteractProm"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-spell-heal.wav" id="8_heal"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/spells/heal_pillar.png" id="9_pillar"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
 size = Vector2(28, 48)
@@ -17,6 +19,10 @@ FirstDialogue = ExtResource("2_nun_intro")
 RepeatDialogue = ExtResource("3_nun_repeat")
 SpriteFacesRight = true
 TurnTowardsPlayer = true
+DisplayName = "Sister Mira"
+OffersHealing = true
+HealSound = ExtResource("8_heal")
+HealEffect = ExtResource("9_pillar")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 position = Vector2(0, -32)

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.cs" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactPunch_medium_000.ogg" id="2_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-06-enemy-defeated.wav" id="3_death"]
+[ext_resource type="Resource" path="res://resources/items/glow_mushroom.tres" id="4_drop"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"mushroom"
+DisplayName = "Shroomling"
+MaxHealth = 5
+ContactDamage = 1
+AttackDamage = 2
+MoveSpeed = 35.0
+DetectRange = 110.0
+AttackRange = 30.0
+AttackCooldown = 1.8
+AttackHitFrames = Vector2i(4, 7)
+KnockbackTaken = 0.8
+XpReward = 8
+HurtSound = ExtResource("2_hurt")
+DeathSound = ExtResource("3_death")
+Drop = ExtResource("4_drop")
+DropChance = 0.7
+DropAmount = Vector2i(1, 1)

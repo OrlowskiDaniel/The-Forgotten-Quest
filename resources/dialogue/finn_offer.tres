@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_finn_satchel.tres" id="3_gives"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Peddler Finn"
+Lines = PackedStringArray("Welcome to the village square, friend! Finn's the name, trading's the game. Well... it was.", "Dog-rats jumped me on the hill in the wild fields and I dropped my satchel. All my good stuff was in it!", "Bring it back and I'll give you my spare backpack. You look like you could use more pockets.")
+GivesQuest = ExtResource("3_gives")

@@ -1,0 +1,57 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/npcs/Npc.cs" id="1_Npc"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/npcs/old_tobias_frames.tres" id="2_frames"]
+[ext_resource type="Script" path="res://scenes/components/Interactable.cs" id="3_Interactable"]
+[ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="4_Prompt"]
+[ext_resource type="Resource" path="res://resources/quests/sq_tobias_house.tres" id="5_quest"]
+[ext_resource type="Resource" path="res://resources/dialogue/tobias_offer.tres" id="6_offer"]
+[ext_resource type="Resource" path="res://resources/dialogue/tobias_active.tres" id="7_active"]
+[ext_resource type="Resource" path="res://resources/dialogue/tobias_turnin.tres" id="8_turnin"]
+[ext_resource type="Resource" path="res://resources/dialogue/tobias_done.tres" id="9_done"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(30, 44)
+
+[node name="OldTobias" type="Node2D"]
+script = ExtResource("1_Npc")
+NpcId = &"old_tobias"
+FirstDialogue = ExtResource("9_done")
+SpriteFacesRight = true
+TurnTowardsPlayer = true
+Quest = ExtResource("5_quest")
+QuestOffer = ExtResource("6_offer")
+QuestActive = ExtResource("7_active")
+QuestTurnIn = ExtResource("8_turnin")
+QuestDone = ExtResource("9_done")
+
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -21)
+sprite_frames = ExtResource("2_frames")
+autoplay = "default"
+
+[node name="Interactable" type="Area2D" parent="." node_paths=PackedStringArray("Prompt")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("3_Interactable")
+Prompt = NodePath("../Prompt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 5
+offset_left = -14.0
+offset_top = -62.0
+offset_right = 14.0
+offset_bottom = -50.0
+theme_type_variation = &"PromptLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("4_Prompt")

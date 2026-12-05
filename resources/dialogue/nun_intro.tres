@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
 
 [resource]
-script = ExtResource("1_DialogueData")
+script = ExtResource("1_script")
 SpeakerName = "Sister Mira"
-Lines = PackedStringArray("Bless you, child. You look lost.", "Strange dreams have troubled this land lately.", "Some say this whole world is only a dream... but that is just village talk.", "If you are hurt, rest by the campfire to the east. Its light protects travellers.")
+Lines = PackedStringArray("Bless you, child. Welcome to our little chapel.", "Strange dreams have troubled this land lately. Some say this whole world is only a dream... but that is just village talk.", "If you are ever hurt, come to me. I will heal you, always and freely.")

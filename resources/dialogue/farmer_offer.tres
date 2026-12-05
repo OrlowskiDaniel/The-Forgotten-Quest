@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_farmer_slimes.tres" id="3_gives"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Farmer Hugo"
+Lines = PackedStringArray("Oi, stranger! You there, with the... is that a stick?", "Slimes! The meadow east of here is crawling with them, and they keep sliding into my cabbage patch.", "Squash five of them for me and I'll give you my old iron sword. Better than a stick, eh?")
+GivesQuest = ExtResource("3_gives")

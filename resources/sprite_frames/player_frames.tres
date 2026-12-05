@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=103 format=3 uid="uid://c7wjgsajdhdwo"]
+[gd_resource type="SpriteFrames" load_steps=104 format=3 uid="uid://c7wjgsajdhdwo"]
 
 [ext_resource type="Texture2D" uid="uid://cyjws7iqwctl5" path="res://assets/art/characters/player/hero_idle.png" id="1_idle"]
 [ext_resource type="Texture2D" uid="uid://bj7r67wy7xrpu" path="res://assets/art/characters/player/hero_run.png" id="2_run"]
@@ -191,6 +191,10 @@ region = Rect2(384, 0, 96, 96)
 [sub_resource type="AtlasTexture" id="AtlasTexture_dash_5"]
 atlas = ExtResource("13_dash")
 region = Rect2(480, 0, 96, 96)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dash_6"]
+atlas = ExtResource("13_dash")
+region = Rect2(576, 0, 96, 96)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_death_0"]
 atlas = ExtResource("12_death")
@@ -528,6 +532,9 @@ animations = [{
 }, {
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dash_5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dash_6")
 }],
 "loop": false,
 "name": &"dash",

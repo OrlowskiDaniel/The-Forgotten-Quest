@@ -41,6 +41,7 @@ collision_layer = 64
 collision_mask = 0
 monitoring = false
 script = ExtResource("4_Hurtbox")
+IgnoresProjectiles = true
 Health = NodePath("../HealthComponent")
 InvulnerabilityTime = 0.15
 

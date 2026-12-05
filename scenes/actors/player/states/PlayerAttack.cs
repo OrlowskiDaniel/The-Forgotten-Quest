@@ -1,22 +1,34 @@
 using Godot;
+using TheForgottenQuest.Autoload;
+using TheForgottenQuest.Data;
+
 namespace TheForgottenQuest.Actors.PlayerStates;
 
-/// <summary>One sword swing. The hitbox is only on during the active frames of the animation.</summary>
+/// <summary>
+/// One sword swing (the hitbox is only on during the active frames of the animation), or with a
+/// staff in hand one spell cast: the projectile leaves the hand on the staff's ReleaseFrame.
+/// </summary>
 public partial class PlayerAttack : PlayerState
 {
     /// <summary>Movement while swinging, so attacks feel committed but not frozen.</summary>
     [Godot.Export] public float MoveMultiplier { get; set; } = 0.3f;
 
     private StringName _animation;
+    private StaffData _staff;
+    private bool _released;
 
     public override void Enter()
     {
+        _staff = GameState.Instance.CurrentWeapon as StaffData;
+        _released = false;
         _animation = Player.StartAttack();
+        if (_staff != null)
+            Player.FaceAim(); // cast towards the cursor
         Player.Sprite.Play(_animation);
         Player.Sprite.Frame = 0;
         Player.Sprite.FrameChanged += OnFrameChanged;
         Player.Sprite.AnimationFinished += OnAnimationFinished;
-        Player.HeldItem.Swinging = true;
+        Player.HeldItem.Swinging = _staff == null;
         Player.PlaySwingSound();
     }
 
@@ -35,7 +47,19 @@ public partial class PlayerAttack : PlayerState
         Player.MoveAndSlide();
     }
 
-    private void OnFrameChanged() => Player.SetAttackHitboxActive(Player.IsHitFrame(_animation, Player.Sprite.Frame));
+    private void OnFrameChanged()
+    {
+        if (_staff == null)
+        {
+            Player.SetAttackHitboxActive(Player.IsHitFrame(_animation, Player.Sprite.Frame));
+            return;
+        }
+        if (!_released && Player.Sprite.Frame >= _staff.ReleaseFrame)
+        {
+            _released = true;
+            Player.CastSpell(_staff);
+        }
+    }
 
     private void OnAnimationFinished()
     {

@@ -51,7 +51,7 @@ Full explanation per folder lives in the design docs (Obsidian vault, `04 - Fold
 
 **Main menu** (New Game, Options, Controls, Quit) → **Grasslands**: wake-up monologue, tutorial signs, wooden stick pickup,
 the Mysterious Guide (gives the main quest *Rescue the Princess*), Blacksmith Bram, Sister Mira, a locked cottage,
-well/mailbox clues, stepping platforms, a campfire checkpoint and the Dark Forest sign at the end.
+well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, the lantern-lit village square with the inn (safe at night), the wild fields and old Tobias' abandoned house (walk inside), and the Dark Forest sign at the end. Four side quests: Farmer Hugo (slimes → Iron Sword), Widow Elsa (necklace → Heavy Axe), Peddler Finn (satchel → backpack), Old Tobias (clear the house → Ember Staff).
 
 | Piece | Where |
 |---|---|
@@ -67,12 +67,19 @@ well/mailbox clues, stepping platforms, a campfire checkpoint and the Dark Fores
 | Tools | Hold **right mouse** with a tool: `PlayerToolUse` loops the chop swing (speed from `ToolData.UseSpeed`). Woodcutter's Axe: `resources/tools/axe_wood.tres` |
 | Trees | `scenes/objects/tree/` (`ChoppableTree`): chop with an axe, drops planks (apple trees also apples), leaves a stump, grows back next morning |
 | Items | `resources/items/`: planks, apple (`ConsumableData`: right mouse eats, heals 3), chest (`PlaceableData`: right mouse places it) |
-| Chests | `scenes/objects/chest/`: 27 slots, contents saved in `GameState.Chests`, can be picked up again when empty |
+| Chests | `scenes/objects/chest/`: 27 slots, contents saved in `GameState.Chests`, can be picked up again when empty. With a chest open, **right click** moves a whole stack between chest and inventory |
 | Inventory screen | `scenes/ui/inventory/` (Tab / I): Minecraft-style click / right-click / shift-click, armour slots, stats, drop by clicking outside |
 | Quest journal | `scenes/ui/quest_log/` (Q): active + completed quests, objective progress, rewards |
 | HUD | `scenes/ui/hud/`: health bar + XP bar (`StatBar`), level, day counter, tracked quest progress |
 | Levelling | `GameState.AddXp`: XP from quests and felled trees; each level +2 max health, every 3 levels +1 damage |
 | Day / night | `scripts/autoload/DayNight.cs` (10 min per day). `NightLight` lamps glow at night; `EnemySpawner` spawns 2.5× as often at night |
+| Enemies | `scenes/actors/enemies/` – generic `Enemy.cs` (patrol / chase / attack / hurt / death, drops loot, never enters a `SafeZone`) + `slime`, `dograt`, `mushroom` scenes; stats in `resources/enemies/*.tres`. `EnemySpawner` places them, `Persistent` enemies stay dead |
+| Side quests | `resources/quests/sq_*.tres` + `resources/dialogue/<npc>_offer/active/turnin/done.tres`. An `Npc` with a `Quest` shows a ! / ? marker; quests with a `TurnInNpc` are handed in by talking to that NPC |
+| Armour crafting | Bram's Forge: 12 armour recipes (leather set from dog-rat hide, bark/planked armour, iron set from iron ingots found in Tobias' house). Recipes in `resources/recipes/`, armour in `resources/armor/` |
+| NPC services | `Npc.OffersHealing` (Sister Mira: Talk / Ask for healing / Leave) and `Npc.OffersCrafting` + `Recipes` (Blacksmith Bram → `scenes/ui/crafting/`, recipes in `resources/recipes/`) via `scenes/ui/choice_menu/` |
+| Ranged weapon | `StaffData` (`resources/weapons/fire_staff.tres`): attacking casts one spell towards the **mouse cursor**; the bolt arcs down (`ProjectileGravity`). `scenes/weapons/projectile/Projectile.cs`; the dotted aim line is `scenes/actors/player/visuals/AimGuide.cs`. Hurtboxes with `IgnoresProjectiles` (trees) let bolts fly through |
+| Backpack | Only the 9 hotbar slots work until the story flag `has_backpack` is set (Finn's quest); nothing is drawn on the character |
+| Doors / rest | `scenes/objects/door/LevelDoor.cs` (level change, can require a quest), `scenes/objects/rest_spot/RestSpot.cs` (inn: sleep until morning at night), `scenes/objects/safe_zone/` |
 | Music | `scenes/levels/music/MusicDirector.cs`: random day playlist, night track, fight track (`MusicDirector.ReportCombatIfAny()`), `MusicZone` areas (house, campfire) |
 
 ## Conventions

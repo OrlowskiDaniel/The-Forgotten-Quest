@@ -28,6 +28,11 @@ strips is the base pose.
 | TIL-04 Bedroom floor | `tilesets/bedroom/bedroom_floor*` | 16×16, same layouts |
 | PRP-01 Grasslands | `props/grasslands/` | flowers, rocks, bushes |
 | PRP-06 Tree stump (2026-12-04) | `props/grasslands/trees/tree_stump.png` (48×32) | left behind by a felled ChoppableTree |
+| PRP-07 Village buildings (2026-12-05) | `props/grasslands/village/church.png` (160², feet row 133), `inn.png` (160², row 126), `abandoned_cottage.png` (128², row 113), `lantern_string.png` (128×48) | Chapel of Sister Mira, the Sleeping Fox inn in the village square, Tobias' house; styled from the existing cottage |
+| BG-05 Abandoned house interior (2026-12-05) | `backgrounds/abandoned_house/bg_abandoned_house.png` (344×192, drawn at 2×) | Inside level of the "Empty House" quest. Floor `tilesets/abandoned_house/floor_planks.png` is a darkened crop of the oak planks |
+| NPC-05 Side-quest villagers (2026-12-05) | `characters/npcs/farmer_hugo/`, `widow_elsa/`, `peddler_finn/`, `old_tobias/` | `idle_east` 5×64 (feet row 53) + `rotation_east` still |
+| ENM-01 Dog-rat v2 (2026-12-05) | `characters/enemies/grasslands_enemy/dograt/` | PixelLab quadruped `48f1c448-3cc7-4ddf-ba94-e5127bb1f253`, facing east. `idle_east` 8×64, `run_east` 6×64, `attack_east` 7×88, `hurt_east` 5×88, `death_east` 9×88. Replaces the deleted "Small Dograt" pack |
+| ITM-07 Armour icons (2026-12-05) | `items/armor/cap_leather`, `gloves_leather`, `boots_leather`, `trousers_leather`, `pauldrons_bark`, `armor_planked`, `gauntlets_iron`, `greaves_iron` | 32×32, styled from `armor_leather.png` |
 | PRP-02 Dark Forest | `props/dark_forest/` | twisted dead tree, lone door frame (strange object), glowing mushrooms, fog strip |
 | PRP-03 Castle | `props/castle/` | broken pillar, banner, boss throne |
 | PRP-04 Castle door | `props/castle/castle_door_closed.png`, `castle_door_open.png` | |
@@ -107,7 +112,7 @@ realistic proportions (~56 px tall, head ~13 px) so he matches the NPCs; v2 (`33
 
 | Files | Notes |
 |---|---|
-| `characters/player/hero_*.png` | Horizontal strips, **96×96** frames, facing east, feet on row 77, body centred on x = 48: `idle` 6, `run` 8, `jump` 4, `fall` 4, `land` 3, `attack_1` 6 (diagonal slash), `attack_2` 6 (rising cut), `attack_3` 8 (overhead chop), `attack_thrust` 6, `air_attack` 6 (sweep), `hurt` 4, `death` 8 (falls face down), `dash` 6, `interact` 6, `cast` 6 (free hand). `hero_rotation_east.png` = 64×64 base pose |
+| `characters/player/hero_*.png` | Horizontal strips, **96×96** frames, facing east, feet on row 77, body centred on x = 48: `idle` 6, `run` 8, `jump` 4, `fall` 4, `land` 3, `attack_1` 6 (diagonal slash), `attack_2` 6 (rising cut), `attack_3` 8 (overhead chop), `attack_thrust` 6, `air_attack` 6 (sweep), `hurt` 4, `death` 8 (falls face down), `dash` 7 (2026-12-05: wind dash, pixminimax, leaning flat with arms swept back; frame 0 has speed lines, frame 6 recovers), `interact` 6, `cast` 6 (free hand). `hero_rotation_east.png` = 64×64 base pose |
 
 How it was made: the reference sheet's front pose was cut out and converted with `image_to_pixelart` (faithful) at 64×64,
 cleaned of background bleed, its head shrunk with `edit_image_pro_flash` (v3), then turned into a sidescroller character with `create_character_pro_flash` (first frame
@@ -128,6 +133,7 @@ Every weapon and tool has its own folder with a `swing.wav` and a `hit.wav`, set
 | `audio/sfx/weapons/crimson_blade/` | Swish with a dark whisper, slice + life-drain suck |
 | `audio/sfx/weapons/crystal_sword/` | Glassy shimmer swish, crystal chime hit |
 | `audio/sfx/weapons/lightning_hammer/` | Crackling static swing, electric zap hit |
+| `audio/sfx/weapons/fire_staff/` | Ember Staff `cast.wav` / `impact.wav` (2026-12-05): made from `ext-spell-fire` / `ext-explosion` with ffmpeg: pitched up, bass cut (high-pass 450/600 Hz), shortened to ~0.5 s and quieter, so a small fireball sounds light rather than like a bomb |
 | `audio/sfx/tools/pickaxe_wood/` … `pickaxe_crystal/`, `shovel_iron/`, `crafting_hammer/` | **Chill mining**: quiet soft swishes, mellow tok / clink / tink / chime taps. Low-passed (3.8 kHz) and levelled to ~-31 dB RMS, peaks under -6 dB, so mining stays relaxing |
 
 Generated with PixelLab `create_sound_effect` (prompts ask for natural, acoustic swings: no hum / lightsaber).

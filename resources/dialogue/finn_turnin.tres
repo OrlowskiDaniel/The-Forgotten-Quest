@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_finn_satchel.tres" id="4_completes"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Peddler Finn"
+Lines = PackedStringArray("My satchel! Everything's still in it. You're a hero!", "A deal's a deal: here's a leather backpack, plus a few apples for the road.", "Press {inventory} to see your new backpack slots.")
+CompletesQuest = ExtResource("4_completes")

@@ -14,6 +14,8 @@ public partial class Hurtbox : Area2D
 
     [Export] public HealthComponent Health { get; set; }
     [Export] public float InvulnerabilityTime { get; set; } = 0.8f;
+    /// <summary>Spells fly through (e.g. trees: only axes may hit them, a fire bolt should not burst on a trunk).</summary>
+    [Export] public bool IgnoresProjectiles { get; set; }
 
     public bool IsInvulnerable => _invulnerableLeft > 0;
 
