@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c8a70584syvto"
-path="res://.godot/imported/rat-attack-outline.png-6af9d54e200cea9426cbc56e4b0e065e.ctex"
+uid="uid://dksf4h4411npl"
+path="res://.godot/imported/death_east.png-aab26c9a1cfe1cb58f0d4f8e6c38dc25.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/characters/enemies/grasslands_enemy/Small Dograt/rat-attack-outline.png"
-dest_files=["res://.godot/imported/rat-attack-outline.png-6af9d54e200cea9426cbc56e4b0e065e.ctex"]
+source_file="res://assets/art/characters/enemies/grasslands_enemy/dograt/death_east.png"
+dest_files=["res://.godot/imported/death_east.png-aab26c9a1cfe1cb58f0d4f8e6c38dc25.ctex"]
 
 [params]
 

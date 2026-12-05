@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bksi5gssf61ms"
-path="res://.godot/imported/rat-hurt-outline.png-ce69f59fcf89e932bebcd5217875a499.ctex"
+uid="uid://qa2fjvyavb1c"
+path="res://.godot/imported/idle_east.png-49ef90d342bfcd063ea5e3083bf2c8d8.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/characters/enemies/grasslands_enemy/Small Dograt/rat-hurt-outline.png"
-dest_files=["res://.godot/imported/rat-hurt-outline.png-ce69f59fcf89e932bebcd5217875a499.ctex"]
+source_file="res://assets/art/characters/enemies/grasslands_enemy/dograt/idle_east.png"
+dest_files=["res://.godot/imported/idle_east.png-49ef90d342bfcd063ea5e3083bf2c8d8.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhaoiyxjlurf3"
-path="res://.godot/imported/rat-death-outline.png-22a01fe0b760170ca7afd40eabc4e74b.ctex"
+uid="uid://bwx0g856b33cd"
+path="res://.godot/imported/run_east.png-e82998b6f9bf474c90d46a8c50088332.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/art/characters/enemies/grasslands_enemy/Small Dograt/rat-death-outline.png"
-dest_files=["res://.godot/imported/rat-death-outline.png-22a01fe0b760170ca7afd40eabc4e74b.ctex"]
+source_file="res://assets/art/characters/enemies/grasslands_enemy/dograt/run_east.png"
+dest_files=["res://.godot/imported/run_east.png-e82998b6f9bf474c90d46a8c50088332.ctex"]
 
 [params]
 
