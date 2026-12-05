@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_tobias_house.tres" id="3_gives"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Old Tobias"
+Lines = PackedStringArray("Y-you there! Are you brave? You look brave.", "My house... that one, with the broken roof. Monsters moved in while I was visiting my sister.", "I hear them inside, thumping and squeaking. Five of them at least! Could you clear them out?", "Do that, and my old staff is yours. I was a bit of a wizard once, you know.")
+GivesQuest = ExtResource("3_gives")

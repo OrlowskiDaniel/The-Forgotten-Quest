@@ -36,12 +36,13 @@ public partial class OneShotEffect : AnimatedSprite2D
         return effect;
     }
 
-    private static SpriteFrames FramesFor(Texture2D strip, float fps, int frameCount)
+    /// <summary>One animation called "play" from a strip of frames (square unless frameCount is given).</summary>
+    public static SpriteFrames FramesFor(Texture2D strip, float fps, int frameCount, bool loop = false)
     {
         var frames = new SpriteFrames();
         frames.RemoveAnimation("default");
         frames.AddAnimation(Anim);
-        frames.SetAnimationLoop(Anim, false);
+        frames.SetAnimationLoop(Anim, loop);
         frames.SetAnimationSpeed(Anim, fps);
         int height = strip.GetHeight();
         int count = frameCount > 0 ? frameCount : Mathf.Max(1, strip.GetWidth() / height);
