@@ -109,20 +109,22 @@ public partial class Hud : Control
 
     private void OnQuestChanged(StringName _)
     {
-        QuestData shown = null;
-        foreach (QuestData quest in QuestManager.Instance.ActiveQuests)
-        {
-            shown = quest;
-            break;
-        }
+        QuestManager quests = QuestManager.Instance;
+        QuestData shown = quests.TrackedQuest;
         _questPanel.Visible = shown != null;
         if (shown == null)
             return;
         _questTitle.Text = shown.Title;
+        if (quests.IsObjectiveDone(shown.Id) && !string.IsNullOrEmpty(shown.TurnInHint))
+        {
+            _questProgress.Visible = true;
+            _questProgress.Text = shown.TurnInHint;
+            return;
+        }
         bool counted = shown.RequiredAmount > 1;
         _questProgress.Visible = counted;
         if (counted)
-            _questProgress.Text = $"{QuestManager.Instance.GetProgress(shown.Id)} / {shown.RequiredAmount}";
+            _questProgress.Text = $"{quests.GetProgress(shown.Id)} / {shown.RequiredAmount}";
     }
 
     private void ShowNotification(string text)
