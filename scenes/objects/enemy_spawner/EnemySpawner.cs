@@ -7,7 +7,7 @@ namespace TheForgottenQuest.Objects;
 /// <summary>
 /// Spawns EnemyScene around itself every Interval seconds while the player is within ActiveRange,
 /// keeping at most MaxAlive alive. At night it spawns DayNight.SpawnRateMultiplier times as often
-/// and allows that many more enemies. NightOnly spawners rest during the day.
+/// and allows that many more enemies. NightOnly spawners rest during the day. Never spawns inside a SafeZone.
 /// </summary>
 public partial class EnemySpawner : Marker2D
 {
@@ -47,8 +47,11 @@ public partial class EnemySpawner : Marker2D
         if (GetChildCount() >= max)
             return;
 
+        Vector2 at = GlobalPosition + new Vector2((float)GD.RandRange(-SpreadX, SpreadX), 0);
+        if (SafeZone.IsSafe(at))
+            return;
         var enemy = EnemyScene.Instantiate<Node2D>();
+        enemy.Position = at - GlobalPosition; // before AddChild, so the enemy's _Ready sees where it stands
         AddChild(enemy);
-        enemy.GlobalPosition = GlobalPosition + new Vector2((float)GD.RandRange(-SpreadX, SpreadX), 0);
     }
 }

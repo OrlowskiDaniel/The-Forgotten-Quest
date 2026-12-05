@@ -1,0 +1,27 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.cs" id="1_script"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactPunch_medium_000.ogg" id="2_hurt"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-06-enemy-defeated.wav" id="3_death"]
+[ext_resource type="Resource" path="res://resources/items/rat_hide.tres" id="4_drop"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"dograt"
+DisplayName = "Dog-rat"
+MaxHealth = 2
+ContactDamage = 1
+AttackDamage = 1
+MoveSpeed = 85.0
+PatrolSpeedFactor = 0.4
+DetectRange = 120.0
+AttackRange = 22.0
+AttackCooldown = 1.1
+AttackHitFrames = Vector2i(3, 5)
+KnockbackTaken = 1.3
+XpReward = 4
+HurtSound = ExtResource("2_hurt")
+DeathSound = ExtResource("3_death")
+Drop = ExtResource("4_drop")
+DropChance = 0.5
+DropAmount = Vector2i(1, 1)

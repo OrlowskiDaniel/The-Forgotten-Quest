@@ -6,6 +6,7 @@ using TheForgottenQuest.Levels;
 using TheForgottenQuest.StateMachines;
 using TheForgottenQuest.Utils;
 using TheForgottenQuest.Vfx;
+using TheForgottenQuest.Weapons;
 
 namespace TheForgottenQuest.Actors;
 
@@ -145,6 +146,7 @@ public partial class Player : CharacterBody2D
 
         HandPoses = HandPoses.Load(HandPosesPath);
         HeldItem = GetNode<HeldItem>("HeldItem");
+        AddChild(new AimGuide { Name = "AimGuide" });
         HeldItem.SetPoses(HandPoses);
         _camera = GetNodeOrNull<Camera2D>("Camera2D");
         AttackHitbox.HitLanded += OnHitLanded;
@@ -379,6 +381,9 @@ public partial class Player : CharacterBody2D
         AttackHitbox.ApplyWeapon(weapon);
         AttackHitbox.Damage += GameState.Instance.DamageBonus;
 
+        // Staffs cast their spell (PlayerAttack fires it on the staff's ReleaseFrame).
+        if (weapon is StaffData)
+            return AnimCast;
         if (!IsOnFloor())
             return AnimAirAttack;
         switch (weapon?.Style ?? AttackStyle.Swing)
@@ -406,6 +411,8 @@ public partial class Player : CharacterBody2D
     public void PlaySwingSound()
     {
         WeaponData weapon = GameState.Instance.CurrentWeapon;
+        if (weapon is StaffData)
+            return; // the cast sound plays when the spell leaves the hand
         AudioStream sound = weapon?.SwingSound ?? (weapon?.Style switch
         {
             null => SwingFistSound,
@@ -414,6 +421,36 @@ public partial class Player : CharacterBody2D
             _ => SwingSwordSound,
         });
         AudioManager.Instance.PlaySfx(sound);
+    }
+
+    /// <summary>Fires the staff's spell from the player's hand towards the mouse cursor.</summary>
+    public void CastSpell(StaffData staff)
+    {
+        FaceAim();
+        Vector2 direction = GetAimDirection();
+        Projectile.Fire(this, staff, GetSpellOrigin(direction), direction, staff.Damage + GameState.Instance.DamageBonus);
+        AudioManager.Instance.PlaySfx(staff.CastSound);
+    }
+
+    /// <summary>Chest height: spells are aimed from here.</summary>
+    public Vector2 AimPivot => GlobalPosition + new Vector2(0, -30);
+
+    /// <summary>Unit vector from the chest to the mouse cursor (straight ahead if the cursor is on top of him).</summary>
+    public Vector2 GetAimDirection()
+    {
+        Vector2 toMouse = GetGlobalMousePosition() - AimPivot;
+        return toMouse.LengthSquared() < 36f ? new Vector2(Facing, 0) : toMouse.Normalized();
+    }
+
+    /// <summary>Where a spell aimed along direction leaves the hand.</summary>
+    public Vector2 GetSpellOrigin(Vector2 direction) => AimPivot + direction * 18f;
+
+    /// <summary>Turn towards the mouse cursor (used when casting).</summary>
+    public void FaceAim()
+    {
+        float dx = GetGlobalMousePosition().X - GlobalPosition.X;
+        if (Mathf.Abs(dx) > 2f)
+            SetFacing(dx > 0 ? 1 : -1);
     }
 
     /// <summary>Called when a swing ends: the next attack within ComboWindow continues the combo.</summary>

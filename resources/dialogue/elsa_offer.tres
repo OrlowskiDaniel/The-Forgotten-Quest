@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_elsa_necklace.tres" id="3_gives"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Widow Elsa"
+Lines = PackedStringArray("Oh dear, oh dear... Have you seen a silver necklace, young one?", "My Harald gave it to me on our wedding day. I lost it picking berries in the wild fields, past the village square.", "Those nasty dog-rats chased me off before I could look for it. Would you find it for me?")
+GivesQuest = ExtResource("3_gives")

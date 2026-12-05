@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ArmorData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/armor/boots_leather.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"leather_boots"
+DisplayName = "Leather Boots"
+Description = "Soft boots for quiet steps."
+Icon = ExtResource("2_icon")
+Slot = 0
+Defense = 1

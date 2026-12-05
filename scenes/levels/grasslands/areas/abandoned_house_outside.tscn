@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/grasslands/village/abandoned_cottage.png" id="1_abandoned_cott"]
+[ext_resource type="Texture2D" path="res://assets/art/props/grasslands/bush.png" id="2_bush"]
+[ext_resource type="Script" path="res://scenes/objects/night_light/NightLight.cs" id="3_NightLight"]
+[ext_resource type="Resource" path="res://resources/quests/sq_tobias_house.tres" id="4_sq_tobias_hous"]
+[ext_resource type="Resource" path="res://resources/dialogue/house_door_locked.tres" id="5_house_door_loc"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-10a-door-open.wav" id="6_sfx-10a-door-o"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-10b-door-locked.wav" id="7_sfx-10b-door-l"]
+[ext_resource type="Script" path="res://scenes/objects/door/LevelDoor.cs" id="8_LevelDoor"]
+[ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="9_InteractPrompt"]
+[ext_resource type="PackedScene" path="res://scenes/actors/npcs/old_tobias.tscn" id="10_old_tobias"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(24, 36)
+
+[node name="AbandonedHouse" type="Node2D"]
+
+[node name="Back" type="Node2D" parent="."]
+z_index = -5
+
+[node name="House" type="Sprite2D" parent="Back"]
+position = Vector2(0, 0)
+texture = ExtResource("1_abandoned_cott")
+centered = false
+offset = Vector2(-64, -113)
+
+[node name="DeadBush" type="Sprite2D" parent="Back"]
+position = Vector2(52, 0)
+texture = ExtResource("2_bush")
+centered = false
+offset = Vector2(-16, -29)
+modulate = Color(0.55, 0.5, 0.45, 1)
+
+[node name="DoorGloom" type="PointLight2D" parent="Back"]
+position = Vector2(2, -16)
+script = ExtResource("3_NightLight")
+MaxEnergy = 0.5
+Radius = 30
+DayEnergy = 0.2
+color = Color(0.6, 0.4, 1, 1)
+
+[node name="Door" type="Node2D" parent="."]
+position = Vector2(2, 0)
+
+[node name="Trigger" type="Area2D" parent="Door" node_paths=PackedStringArray("Prompt")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("8_LevelDoor")
+Prompt = NodePath("../Prompt")
+TargetLevel = "res://scenes/levels/grasslands/abandoned_house_inside.tscn"
+SpawnPoint = "FromOutside"
+RequiredQuest = ExtResource("4_sq_tobias_hous")
+LockedDialogue = ExtResource("5_house_door_loc")
+OpenSound = ExtResource("6_sfx-10a-door-o")
+LockedSound = ExtResource("7_sfx-10b-door-l")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Door/Trigger"]
+position = Vector2(0, -18)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Prompt" type="Label" parent="Door"]
+visible = false
+z_index = 5
+offset_left = -14.0
+offset_top = -52.0
+offset_right = 14.0
+offset_bottom = -40.0
+theme_type_variation = &"PromptLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("9_InteractPrompt")
+
+[node name="HouseDoor" type="Marker2D" parent="." groups=["spawn_points"]]
+position = Vector2(24, 0)
+
+[node name="OldTobias" parent="." instance=ExtResource("10_old_tobias")]
+position = Vector2(-96, 0)

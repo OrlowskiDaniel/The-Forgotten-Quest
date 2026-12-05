@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="DialogueData" format=3]
 
-[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
 
 [resource]
-script = ExtResource("1_DialogueData")
+script = ExtResource("1_script")
 SpeakerName = "Sister Mira"
-Lines = PackedStringArray("May the light guide your path.")
+Lines = PackedStringArray("May the light guide your path. Come to me whenever you are hurt.")

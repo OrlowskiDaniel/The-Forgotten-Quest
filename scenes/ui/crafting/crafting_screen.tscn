@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/crafting/CraftingScreen.cs" id="1_CraftingScreen"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-craft-complete.wav" id="2_craft"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-10b-door-locked.wav" id="3_cannot"]
+
+[node name="CraftingScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_CraftingScreen")
+CraftSound = ExtResource("2_craft")
+CannotSound = ExtResource("3_cannot")

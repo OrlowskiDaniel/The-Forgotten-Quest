@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_tobias_house.tres" id="4_completes"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Old Tobias"
+Lines = PackedStringArray("Quiet! It's finally quiet! You did it!", "Here, my Ember Staff. It only knows one spell, Fire Bolt, but it never misses its mark... mostly.", "Point where you want it to go with the mouse and attack. The bolt drops a little as it flies, so aim a bit high for far targets.")
+CompletesQuest = ExtResource("4_completes")

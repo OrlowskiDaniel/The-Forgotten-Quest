@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="RecipeData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/RecipeData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/armor/iron_armor.tres" id="2_result"]
+[ext_resource type="Resource" path="res://resources/items/iron_ingot.tres" id="3_in"]
+[ext_resource type="Resource" path="res://resources/items/rat_hide.tres" id="4_in"]
+
+[resource]
+script = ExtResource("1_script")
+Result = ExtResource("2_result")
+ResultCount = 1
+Ingredients = Array[Object]([ExtResource("3_in"), ExtResource("4_in")])
+IngredientCounts = Array[int]([4, 2])

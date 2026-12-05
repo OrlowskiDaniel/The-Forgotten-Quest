@@ -14,6 +14,7 @@ namespace TheForgottenQuest.UI;
 /// when opened from a chest. Below: the backpack (3 rows) and the hotbar.
 ///   Left click        pick up / put down / swap / merge a stack
 ///   Right click       pick up half a stack, or put down one item
+///                     (chest open: move the whole stack between chest and inventory)
 ///   Shift + click     move the stack to the other part (hotbar ↔ backpack, inventory ↔ chest, wear armour)
 ///   1-9 over a slot   swap it with that hotbar slot
 ///   Click outside     drop the held stack on the ground
@@ -35,6 +36,7 @@ public partial class InventoryScreen : MenuScreen
     [Export] public Color SelectedBorderColor { get; set; } = new("f9c22b");
     [Export] public Color ArmorSlotColor { get; set; } = new("3e3546d9");
     [Export] public Color DimColor { get; set; } = new(0, 0, 0, 0.55f);
+    [Export] public Color LockedSlotColor { get; set; } = new("1a141cd9");
 
     protected override StringName ToggleAction => InputActions.Inventory;
 
@@ -56,6 +58,8 @@ public partial class InventoryScreen : MenuScreen
     private StyleBoxFlat _hoverStyle;
     private StyleBoxFlat _selectedStyle;
     private StyleBoxFlat _armorStyle;
+    private StyleBoxFlat _lockedStyle;
+    private Label _backpackLabel;
 
     private Label _title;
     private Control _equipmentSection;
@@ -71,6 +75,9 @@ public partial class InventoryScreen : MenuScreen
     private ItemStack _held;
     private SlotView _hovered;
     private Chest _chest;
+    private Label _hint;
+    private const string InventoryHint = "Click: take / put    Right click: half / one\nShift+click: move    1-9: swap with hotbar";
+    private const string ChestHint = "Click: take / put    Right click: move to chest / inventory\nShift+click: move    1-9: swap with hotbar";
 
     private PlayerInventory Inventory => GameState.Instance.Inventory;
 
@@ -81,6 +88,7 @@ public partial class InventoryScreen : MenuScreen
         _hoverStyle = MakeSlotStyle(SlotColor, HoverBorderColor);
         _selectedStyle = MakeSlotStyle(SlotColor, SelectedBorderColor);
         _armorStyle = MakeSlotStyle(ArmorSlotColor, BorderColor);
+        _lockedStyle = MakeSlotStyle(LockedSlotColor, new Color(BorderColor, 0.4f));
         Build();
 
         EventBus.Instance.InventoryChanged += RefreshIfOpen;
@@ -147,6 +155,7 @@ public partial class InventoryScreen : MenuScreen
         _title.Text = chestMode ? "Chest" : "Inventory";
         _equipmentSection.Visible = !chestMode;
         _chestSection.Visible = chestMode;
+        _hint.Text = chestMode ? ChestHint : InventoryHint;
         foreach (SlotView view in _chestViews)
             view.Container = _chest?.Storage;
         _tooltip.Hide();
@@ -170,10 +179,18 @@ public partial class InventoryScreen : MenuScreen
         if (mouse.ButtonIndex is not (MouseButton.Left or MouseButton.Right))
             return;
         AcceptEvent();
+        if (IsLocked(view))
+        {
+            EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "You need a backpack to use these slots");
+            return;
+        }
 
         if (view.Armor is { } armorSlot)
             ClickArmor(armorSlot, mouse.ShiftPressed);
         else if (mouse.ShiftPressed && _held == null)
+            QuickMove(view);
+        // With a chest open, right click sends the stack across: chest -> inventory, inventory -> chest.
+        else if (_chest != null && mouse.ButtonIndex == MouseButton.Right && _held == null)
             QuickMove(view);
         else if (mouse.ButtonIndex == MouseButton.Left)
             LeftClick(view);
@@ -315,7 +332,7 @@ public partial class InventoryScreen : MenuScreen
 
     private void SwapWithHotbar(SlotView view, int hotbarIndex)
     {
-        if (view.Container == Inventory && view.Index == hotbarIndex)
+        if (view.Container == Inventory && view.Index == hotbarIndex || IsLocked(view))
             return;
         ItemStack a = view.Container.GetSlot(view.Index);
         ItemStack b = Inventory.GetSlot(hotbarIndex);
@@ -384,6 +401,9 @@ public partial class InventoryScreen : MenuScreen
 
     private void OnEquipmentChanged(int slot) => RefreshIfOpen();
 
+    /// <summary>A backpack slot while the player has no backpack yet.</summary>
+    private bool IsLocked(SlotView view) => view.Container == Inventory && !Inventory.IsSlotUsable(view.Index);
+
     private void Refresh()
     {
         foreach (SlotView view in _views)
@@ -401,7 +421,8 @@ public partial class InventoryScreen : MenuScreen
             view.Icon.Texture = stack?.Item.Icon;
             view.Count.Text = stack is { Count: > 1 } ? stack.Count.ToString() : "";
             bool selected = view.Container == Inventory && view.Index == Inventory.SelectedSlot;
-            view.Panel.AddThemeStyleboxOverride("panel", view == _hovered ? _hoverStyle : selected ? _selectedStyle : _normalStyle);
+            view.Panel.AddThemeStyleboxOverride("panel", IsLocked(view) ? _lockedStyle
+                : view == _hovered ? _hoverStyle : selected ? _selectedStyle : _normalStyle);
         }
 
         _cursor.Visible = _held != null;
@@ -412,6 +433,7 @@ public partial class InventoryScreen : MenuScreen
         _stats.Text = $"Level {state.Level}\nXP {state.Xp} / {state.XpToNextLevel}\nHealth {state.Health} / {state.MaxHealth}\n"
             + $"Defence {state.Equipment.TotalDefense}\nAttack +{state.DamageBonus}";
         _takeChestButton.Disabled = _chest == null || !_chest.Storage.IsEmpty;
+        _backpackLabel.Text = Inventory.BackpackUnlocked ? "Backpack" : "Backpack (locked - you don't own a backpack yet)";
     }
 
     private void ShowTooltip(SlotView view)
@@ -513,7 +535,8 @@ public partial class InventoryScreen : MenuScreen
         chest.AddChild(_takeChestButton);
 
         // Backpack + hotbar.
-        column.AddChild(MakeLabel("Backpack", "HintLabel"));
+        _backpackLabel = MakeLabel("Backpack", "HintLabel");
+        column.AddChild(_backpackLabel);
         var backpack = MakeGrid();
         column.AddChild(backpack);
         for (int i = PlayerInventory.HotbarSize; i < PlayerInventory.Size; i++)
@@ -524,7 +547,8 @@ public partial class InventoryScreen : MenuScreen
         for (int i = 0; i < PlayerInventory.HotbarSize; i++)
             hotbar.AddChild(MakeSlot(new SlotView { Container = Inventory, Index = i }).Panel);
 
-        column.AddChild(MakeLabel("Click: take / put    Right click: half / one\nShift+click: move    1-9: swap with hotbar", "HintLabel"));
+        _hint = MakeLabel(InventoryHint, "HintLabel");
+        column.AddChild(_hint);
 
         // Tooltip and the stack on the mouse, above everything.
         _tooltip = new PanelContainer { MouseFilter = MouseFilterEnum.Ignore, Visible = false, ThemeTypeVariation = "QuestPanel", ZIndex = 10 };

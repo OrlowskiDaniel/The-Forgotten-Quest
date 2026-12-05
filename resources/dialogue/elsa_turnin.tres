@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/quests/sq_elsa_necklace.tres" id="4_completes"]
+
+[resource]
+script = ExtResource("1_script")
+SpeakerName = "Widow Elsa"
+Lines = PackedStringArray("My necklace! Oh, you found it! Harald would have liked you.", "Please, take his old axe. It's heavy, but it hits hard. He'd want it to protect someone.")
+CompletesQuest = ExtResource("4_completes")

@@ -19,6 +19,8 @@ public partial class Pickup : Area2D
     [Export(PropertyHint.Range, "1,999")] public int Count { get; set; } = 1;
     [Export] public StringName ItemId { get; set; } = "";
     [Export] public string DisplayName { get; set; } = "";
+    /// <summary>Sprite for a story item (ItemId) pickup; inventory items use Item.Icon.</summary>
+    [Export] public Texture2D Icon { get; set; }
     [Export] public AudioStream PickupSound { get; set; }
     [Export] public float BobHeight { get; set; } = 3f;
     [Export] public float BobSpeed { get; set; } = 3f;
@@ -63,8 +65,8 @@ public partial class Pickup : Area2D
         }
         _visual = GetNode<Node2D>("Sprite");
         // Generic pickup scene: the sprite shows the item's icon when none is set.
-        if (_visual is Sprite2D sprite && sprite.Texture == null && Item?.Icon != null)
-            sprite.Texture = Item.Icon;
+        if (_visual is Sprite2D sprite && sprite.Texture == null && (Item?.Icon ?? Icon) is { } icon)
+            sprite.Texture = icon;
         _delayLeft = PickupDelay;
         _time = GD.Randf() * 5f; // drops next to each other don't bob in sync
     }

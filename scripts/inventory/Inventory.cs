@@ -99,6 +99,8 @@ public sealed class ChestStorage : ISlotContainer
 
 /// <summary>
 /// The player's items. Slots 0-8 are the hotbar (keys 1-9), the rest is the backpack.
+/// The backpack slots only take items once the player owns a backpack (story flag BackpackFlag,
+/// a quest reward); until then everything goes into the hotbar.
 /// Owned by GameState so it survives level changes. Changes are announced on the EventBus
 /// (InventoryChanged, HotbarSelectionChanged).
 /// </summary>
@@ -108,7 +110,15 @@ public sealed class PlayerInventory : ISlotContainer
 	public const int BackpackSize = 27;
 	public const int Size = HotbarSize + BackpackSize;
 
+	/// <summary>Story flag that unlocks the 27 backpack slots.</summary>
+	public static readonly StringName BackpackFlag = "has_backpack";
+
 	private readonly ItemStack[] _slots = new ItemStack[Size];
+
+	public bool BackpackUnlocked => GameState.Instance?.StoryFlags.Contains(BackpackFlag) ?? true;
+	/// <summary>Slots [0, UsableSize) can hold items: the hotbar, plus the backpack once unlocked.</summary>
+	public int UsableSize => BackpackUnlocked ? Size : HotbarSize;
+	public bool IsSlotUsable(int index) => index >= 0 && index < UsableSize;
 
 	public int SelectedSlot { get; private set; }
 	public ItemStack Selected => _slots[SelectedSlot];
@@ -137,7 +147,7 @@ public sealed class PlayerInventory : ISlotContainer
 			return 0;
 		int left = hotbar
 			? SlotRules.AddInto(_slots, item, count, 0, HotbarSize)
-			: SlotRules.AddInto(_slots, item, count, HotbarSize, Size);
+			: SlotRules.AddInto(_slots, item, count, HotbarSize, UsableSize);
 		Changed();
 		SelectionChanged();
 		return left;
@@ -164,7 +174,7 @@ public sealed class PlayerInventory : ISlotContainer
 			return 0;
 		bool selectedWasEmpty = Selected == null;
 
-		count = SlotRules.AddInto(_slots, item, count, 0, Size);
+		count = SlotRules.AddInto(_slots, item, count, 0, UsableSize);
 
 		Changed();
 		// Picking up your first weapon while holding nothing puts it straight in your hand.

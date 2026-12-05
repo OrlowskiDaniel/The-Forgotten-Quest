@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/materials/ingot_iron.png" id="2_icon"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"iron_ingot"
+DisplayName = "Iron Ingot"
+Description = "A bar of iron. Bram can forge armour from it."
+Icon = ExtResource("2_icon")
+MaxStack = 64

@@ -1,0 +1,79 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/enemies/enemy_base/Enemy.cs" id="1_enemy"]
+[ext_resource type="Resource" path="res://resources/enemies/mushroom.tres" id="2_data"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/enemies/mushroom_frames.tres" id="3_frames"]
+[ext_resource type="Script" path="res://scenes/components/HealthComponent.cs" id="4_health"]
+[ext_resource type="Script" path="res://scenes/components/Hurtbox.cs" id="5_hurtbox"]
+[ext_resource type="Script" path="res://scenes/components/Hitbox.cs" id="6_hitbox"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/combat/death_poof.png" id="7_poof"]
+
+[sub_resource type="RectangleShape2D" id="Body"]
+size = Vector2(16, 26)
+
+[sub_resource type="RectangleShape2D" id="Hurt"]
+size = Vector2(22, 30)
+
+[sub_resource type="RectangleShape2D" id="Contact"]
+size = Vector2(14, 20)
+
+[sub_resource type="RectangleShape2D" id="Attack"]
+size = Vector2(28, 24)
+
+[node name="Mushroom" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+floor_snap_length = 4.0
+script = ExtResource("1_enemy")
+Data = ExtResource("2_data")
+DeathEffect = ExtResource("7_poof")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -32)
+scale = Vector2(1, 1)
+sprite_frames = ExtResource("3_frames")
+animation = &"idle"
+autoplay = "idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -13)
+shape = SubResource("Body")
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("4_health")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("Health")]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("5_hurtbox")
+Health = NodePath("../HealthComponent")
+InvulnerabilityTime = 0.2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -15)
+shape = SubResource("Hurt")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("6_hitbox")
+Knockback = 120.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(0, -10)
+shape = SubResource("Contact")
+
+[node name="AttackHitbox" type="Area2D" parent="."]
+position = Vector2(16, -12)
+collision_layer = 16
+collision_mask = 32
+monitoring = false
+monitorable = false
+script = ExtResource("6_hitbox")
+Knockback = 160.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="AttackHitbox"]
+shape = SubResource("Attack")

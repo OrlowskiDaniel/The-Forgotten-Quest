@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ConsumableData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ConsumableData.cs" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/art/items/pickups/health_potion.png" id="2_icon"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-spell-heal.wav" id="3_sound"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"health_potion"
+DisplayName = "Health Potion"
+Description = "Restores 6 health. Hold it and press right mouse to drink."
+Icon = ExtResource("2_icon")
+MaxStack = 8
+HealAmount = 6
+UseSound = ExtResource("3_sound")
+EffectColor = Color(1, 0.45, 0.5, 1)

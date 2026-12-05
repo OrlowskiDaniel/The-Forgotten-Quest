@@ -29,6 +29,8 @@ public partial class EventBus : Node
 	[Signal] public delegate void DialogueStartedEventHandler();
 	[Signal] public delegate void DialogueEndedEventHandler();
 	[Signal] public delegate void BossDefeatedEventHandler();
+	/// <summary>An enemy died. questTag is its Enemy.QuestTag (may be empty).</summary>
+	[Signal] public delegate void EnemyKilledEventHandler(StringName enemyId, StringName questTag);
 	/// <summary>Morning came (day = the new day number). Felled trees grow back.</summary>
 	[Signal] public delegate void DayStartedEventHandler(int day);
 	/// <summary>Evening ended: monsters spawn more until morning.</summary>

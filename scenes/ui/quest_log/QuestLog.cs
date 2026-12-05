@@ -122,16 +122,21 @@ public partial class QuestLog : MenuScreen
             QuestType.Collect => "Collect",
             _ => "Talk to",
         };
-        string target = Humanize(quest.TargetId);
+        string target = !string.IsNullOrEmpty(quest.TargetName) ? quest.TargetName : Humanize(quest.TargetId);
+        progress = Mathf.Min(progress, quest.RequiredAmount);
         _objective.Text = quest.RequiredAmount > 1
             ? $"Objective: {verb} {quest.RequiredAmount} {target}  ({progress} / {quest.RequiredAmount})"
             : $"Objective: {verb} {target}" + (completed ? "  (done)" : "");
+        if (!completed && quests.IsObjectiveDone(quest.Id) && !string.IsNullOrEmpty(quest.TurnInHint))
+            _objective.Text += "\n" + quest.TurnInHint;
 
         var rewards = new List<string>();
         if (quest.XpReward > 0)
             rewards.Add($"{quest.XpReward} XP");
         if (quest.ItemReward != null)
-            rewards.Add(quest.ItemReward.DisplayName);
+            rewards.Add(quest.ItemRewardCount > 1 ? $"{quest.ItemRewardCount}x {quest.ItemReward.DisplayName}" : quest.ItemReward.DisplayName);
+        if (!string.IsNullOrEmpty(quest.RewardFlagText))
+            rewards.Add(quest.RewardFlagText);
         _rewards.Text = rewards.Count > 0 ? "Reward: " + string.Join(", ", rewards) : "";
     }
 

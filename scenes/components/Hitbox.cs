@@ -26,9 +26,12 @@ public partial class Hitbox : Area2D
         Knockback = weapon.Knockback;
     }
 
+    /// <summary>Lets a kind of hitbox skip some hurtboxes (Projectile skips IgnoresProjectiles).</summary>
+    protected virtual bool CanHit(Hurtbox hurtbox) => true;
+
     private void OnAreaEntered(Area2D area)
     {
-        if (area is Hurtbox hurtbox && hurtbox.ReceiveHit(this))
+        if (area is Hurtbox hurtbox && CanHit(hurtbox) && hurtbox.ReceiveHit(this))
             EmitSignal(SignalName.HitLanded, hurtbox);
     }
 }
