@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/items/apple.tres" id="2_reward"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"sq_finn_satchel"
+Title = "The Peddler's Satchel"
+Description = "Finn the peddler dropped his satchel on the hill in the wild fields when dog-rats chased him. Bring it back to him in the village square."
+Type = 1
+TargetId = &"finn_satchel"
+TargetName = "Finn's satchel"
+RequiredAmount = 1
+TurnInNpc = &"peddler_finn"
+TurnInHint = "Bring the satchel to Finn"
+XpReward = 20
+ItemReward = ExtResource("2_reward")
+ItemRewardCount = 3
+RewardFlag = &"has_backpack"
+RewardFlagText = "Leather backpack (27 more inventory slots)"

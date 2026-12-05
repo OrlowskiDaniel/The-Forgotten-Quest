@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/weapons/heavy_axe.tres" id="2_reward"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"sq_elsa_necklace"
+Title = "The Lost Necklace"
+Description = "Old Elsa lost her late husband's gift, a silver necklace, while picking berries in the wild fields past the village square. Dog-rats roam there."
+Type = 1
+TargetId = &"elsa_necklace"
+TargetName = "Elsa's necklace"
+RequiredAmount = 1
+TurnInNpc = &"widow_elsa"
+TurnInHint = "Bring the necklace to Elsa"
+XpReward = 25
+ItemReward = ExtResource("2_reward")

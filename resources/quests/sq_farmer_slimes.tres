@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/weapons/iron_sword.tres" id="2_reward"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"sq_farmer_slimes"
+Title = "Slime Trouble"
+Description = "Slimes are eating Farmer Hugo's cabbages. Clear out five of them in the meadow east of his farm, then tell him."
+Type = 0
+TargetId = &"slime"
+TargetName = "slimes"
+RequiredAmount = 5
+TurnInNpc = &"farmer_hugo"
+TurnInHint = "Return to Farmer Hugo"
+XpReward = 25
+ItemReward = ExtResource("2_reward")

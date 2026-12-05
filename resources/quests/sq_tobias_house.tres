@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_script"]
+[ext_resource type="Resource" path="res://resources/weapons/fire_staff.tres" id="2_reward"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"sq_tobias_house"
+Title = "The Empty House"
+Description = "Monsters moved into old Tobias' house at the edge of the wild fields. Go inside and clear all five of them."
+Type = 0
+TargetId = &"haunted_house"
+TargetName = "monsters in the house"
+RequiredAmount = 5
+TurnInNpc = &"old_tobias"
+TurnInHint = "Return to old Tobias"
+XpReward = 40
+ItemReward = ExtResource("2_reward")
