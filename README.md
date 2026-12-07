@@ -49,13 +49,14 @@ Full explanation per folder lives in the design docs (Obsidian vault, `04 - Fold
 
 ## What is playable
 
-**Main menu** (New Game, Options, Controls, Quit) → **Grasslands**: wake-up monologue, tutorial signs, wooden stick pickup,
+**Main menu** (Continue, New Game, Options, Controls, Quit) → **Grasslands**: wake-up monologue, tutorial signs, wooden stick pickup,
 the Mysterious Guide (gives the main quest *Rescue the Princess*), Blacksmith Bram, Sister Mira, a locked cottage,
 well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, the lantern-lit village square with the inn (safe at night), the wild fields and old Tobias' abandoned house (walk inside), and the Dark Forest sign at the end. Four side quests: Farmer Hugo (slimes → Iron Sword), Widow Elsa (necklace → Heavy Axe), Peddler Finn (satchel → backpack), Old Tobias (clear the house → Ember Staff).
 
 | Piece | Where |
 |---|---|
 | Menus | `scenes/ui/menus/` (main, options, controls with key rebinding), `scenes/ui/pause_menu/` |
+| Save game / Continue | `scripts/autoload/SaveManager.cs` → `user://savegame.json`. Autosaves every 60 s, on level change, checkpoint, sleeping, quest completion, returning to the menu and closing the window. Items and quests are saved by resource path |
 | Settings (volume, fullscreen, keys) | `scripts/autoload/Settings.cs` → saved to `user://settings.cfg` |
 | Player + states | `scenes/actors/player/` (Idle, Run, Jump, Fall, Attack, Dash, Hurt, Dead; coyote time, jump buffer, variable jump, 3-hit sword combo, air attack). 64 px PixelLab hero, 15 animations |
 | Held items | `scenes/actors/player/visuals/`: `HeldItem` draws the selected weapon/tool in the fist from `resources/player/hand_poses.json`; `ArmorLayers` draws worn armour |
@@ -66,6 +67,7 @@ well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, 
 | Level | `scenes/levels/grasslands/grasslands.tscn` (`Level.cs`: music, camera bounds, intro dialogue, day/night tint, placed chests). Paint ground with the **Grass Ground** terrain in the TileMap panel |
 | Tools | Hold **right mouse** with a tool: `PlayerToolUse` loops the chop swing (speed from `ToolData.UseSpeed`). Woodcutter's Axe: `resources/tools/axe_wood.tres` |
 | Trees | `scenes/objects/tree/` (`ChoppableTree`): chop with an axe, drops planks (apple trees also apples), leaves a stump, grows back next morning |
+| Pickups | `scenes/objects/pickup/Pickup.cs`: stackable materials (bars, planks, hides, food) are taken by walking over them; weapons, tools, armour and quest items need **interact** (E). Override with `Pickup.Mode` |
 | Items | `resources/items/`: planks, apple (`ConsumableData`: right mouse eats, heals 3), chest (`PlaceableData`: right mouse places it) |
 | Chests | `scenes/objects/chest/`: 27 slots, contents saved in `GameState.Chests`, can be picked up again when empty. With a chest open, **right click** moves a whole stack between chest and inventory |
 | Inventory screen | `scenes/ui/inventory/` (Tab / I): Minecraft-style click / right-click / shift-click, armour slots, stats, drop by clicking outside |

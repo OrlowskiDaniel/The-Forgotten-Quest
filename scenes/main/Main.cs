@@ -5,7 +5,7 @@ using TheForgottenQuest.UI;
 namespace TheForgottenQuest;
 
 /// <summary>
-/// Entry scene. Shows the main menu, starts a new run in FirstLevel, and owns the UI layer
+/// Entry scene. Shows the main menu, starts a new run in FirstLevel (or continues the saved one), and owns the UI layer
 /// (HUD, dialogue box, pause menu). SceneManager swaps levels inside LevelContainer.
 /// </summary>
 public partial class Main : Node
@@ -37,6 +37,7 @@ public partial class Main : Node
         _choiceMenu = GetNode<ChoiceMenu>("UI/ChoiceMenu");
 
         _mainMenu.NewGameRequested += StartNewGame;
+        _mainMenu.ContinueRequested += ContinueGame;
         _pauseMenu.MainMenuRequested += ReturnToMainMenu;
         ShowMainMenu();
     }
@@ -48,20 +49,49 @@ public partial class Main : Node
         GameState.Instance.ResetRun();
         QuestManager.Instance.Reset();
         DayNight.Instance.Refresh();
-        SceneManager.Instance.ChangeLevel(FirstLevel, FirstSpawnPoint, () =>
+        SceneManager.Instance.ChangeLevel(FirstLevel, FirstSpawnPoint, () => EnterPlay(null));
+    }
+
+    private void ContinueGame()
+    {
+        if (SceneManager.Instance.IsChanging)
+            return;
+        SaveData save = SaveManager.Instance.ReadSave();
+        if (save == null)
         {
-            _mainMenu.Hide();
-            _hud.Show();
-            _hud.Refresh();
-            _pauseMenu.CanPause = true;
-            _inventory.CanOpen = true;
-            _questLog.CanOpen = true;
-            _crafting.CanOpen = true;
-        });
+            _mainMenu.MarkSaveUnreadable();
+            return;
+        }
+        GameState.Instance.ResetRun();
+        QuestManager.Instance.Reset();
+        SaveManager.Apply(save);
+        DayNight.Instance.Refresh();
+        SceneManager.Instance.ChangeLevel(save.LevelScene, "", () => EnterPlay(save));
+    }
+
+    /// <summary>Runs on the black screen once the level is loaded: puts the player in place and shows the HUD.</summary>
+    private void EnterPlay(SaveData save)
+    {
+        if (save?.Position != null && GetTree().GetFirstNodeInGroup(Utils.Groups.Player) is Node2D player)
+        {
+            player.GlobalPosition = save.Position.ToVector();
+            player.GetNodeOrNull<Camera2D>("Camera2D")?.ResetSmoothing();
+        }
+        _mainMenu.Hide();
+        _hud.Show();
+        _hud.Refresh();
+        _pauseMenu.CanPause = true;
+        _inventory.CanOpen = true;
+        _questLog.CanOpen = true;
+        _crafting.CanOpen = true;
+        SaveManager.Instance.AutosaveEnabled = true;
+        SaveManager.Instance.RequestSave();
     }
 
     private void ReturnToMainMenu()
     {
+        SaveManager.Instance.Save();
+        SaveManager.Instance.AutosaveEnabled = false;
         _inventory.CanOpen = false;
         _questLog.CanOpen = false;
         _crafting.CanOpen = false;

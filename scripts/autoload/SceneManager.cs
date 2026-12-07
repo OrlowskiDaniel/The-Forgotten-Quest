@@ -62,6 +62,7 @@ public partial class SceneManager : Node
 		await Fade(0f);
 
 		IsChanging = false;
+		SaveManager.Instance?.RequestSave();
 	}
 
 	/// <summary>
@@ -123,6 +124,7 @@ public partial class SceneManager : Node
 		await Fade(0f);
 
 		IsChanging = false;
+		SaveManager.Instance?.RequestSave();
 	}
 
 	/// <summary>Fade to black, run onBlack (e.g. skip the night), fade back in. The level stays.</summary>

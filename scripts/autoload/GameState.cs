@@ -80,6 +80,18 @@ public partial class GameState : Node
 		EventBus.Instance?.EmitSignal(EventBus.SignalName.XpChanged, Xp, XpToNextLevel);
 	}
 
+	/// <summary>Puts back health, XP and level from a save file (SaveManager). Announces the new values.</summary>
+	public void RestoreStats(int maxHealth, int health, int xp, int level)
+	{
+		Level = Mathf.Max(1, level);
+		MaxHealth = Mathf.Max(1, maxHealth);
+		// A save is never written while dead, but never load straight into a death either.
+		Health = Mathf.Clamp(health, 1, MaxHealth);
+		Xp = Mathf.Max(0, xp);
+		EventBus.Instance?.EmitSignal(EventBus.SignalName.XpChanged, Xp, XpToNextLevel);
+		EventBus.Instance?.EmitSignal(EventBus.SignalName.PlayerHealthChanged, Health, MaxHealth);
+	}
+
 	public ChestStorage GetChest(string id)
 	{
 		if (!Chests.TryGetValue(id, out ChestStorage chest))

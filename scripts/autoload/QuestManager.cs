@@ -135,6 +135,57 @@ public partial class QuestManager : Node
 		_recent.Clear();
 	}
 
+	// ---------- Save / load (SaveManager) ----------
+
+	public QuestSave Snapshot()
+	{
+		var save = new QuestSave();
+		// _recent holds every active quest in "last touched" order; keep that order for the HUD.
+		foreach (QuestData quest in _recent)
+			if (_active.ContainsKey(quest.Id) && !string.IsNullOrEmpty(quest.ResourcePath))
+				save.Active.Add(quest.ResourcePath);
+		foreach (QuestData quest in _active.Values)
+			if (!_recent.Contains(quest) && !string.IsNullOrEmpty(quest.ResourcePath))
+				save.Active.Insert(0, quest.ResourcePath);
+		foreach (var (id, progress) in _progress)
+			save.Progress[id] = progress;
+		foreach (QuestData quest in _completedList)
+			if (!string.IsNullOrEmpty(quest.ResourcePath))
+				save.Completed.Add(quest.ResourcePath);
+		foreach (StringName id in _readyAnnounced)
+			save.ReadyAnnounced.Add(id);
+		return save;
+	}
+
+	/// <summary>Replaces all quest state with a saved one. No rewards, sounds or notifications.</summary>
+	public void Restore(QuestSave save)
+	{
+		Reset();
+		if (save == null)
+			return;
+		foreach (string path in save.Completed)
+		{
+			if (LoadQuest(path) is not { } quest || !_completed.Add(quest.Id))
+				continue;
+			_completedList.Add(quest);
+		}
+		foreach (string path in save.Active)
+		{
+			if (LoadQuest(path) is not { } quest || _completed.Contains(quest.Id) || _active.ContainsKey(quest.Id))
+				continue;
+			_active[quest.Id] = quest;
+			_progress[quest.Id] = save.Progress.GetValueOrDefault(quest.Id, 0);
+			_recent.Add(quest);
+		}
+		foreach (string id in save.ReadyAnnounced)
+			if (_active.ContainsKey(id))
+				_readyAnnounced.Add(id);
+		EventBus.Instance.EmitSignal(EventBus.SignalName.QuestUpdated, "");
+	}
+
+	private static QuestData LoadQuest(string path) =>
+		!string.IsNullOrEmpty(path) && ResourceLoader.Exists(path) ? GD.Load<QuestData>(path) : null;
+
 	// ---------- Internals ----------
 
 	private static int CountCarried(StringName itemId)

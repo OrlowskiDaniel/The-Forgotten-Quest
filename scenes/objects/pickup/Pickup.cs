@@ -1,7 +1,10 @@
 using Godot;
 using TheForgottenQuest.Actors;
 using TheForgottenQuest.Autoload;
+using TheForgottenQuest.Components;
 using TheForgottenQuest.Data;
+using TheForgottenQuest.UI;
+using TheForgottenQuest.Utils;
 
 namespace TheForgottenQuest.Objects;
 
@@ -10,9 +13,19 @@ namespace TheForgottenQuest.Objects;
 /// item (ItemId set: castle key, clues; these don't take a slot). Placed pickups stay collected after
 /// a level reload thanks to a story flag; dropped ones (trees, enemies) use Spawn and aren't saved.
 /// When the inventory is full the pickup stays (with whatever didn't fit). Layer: none, mask: player.
+/// Materials that stack (planks, bars, hides, food) are taken by walking over them; single items
+/// (weapons, tools, armour) and story items wait for the interact key, see Mode.
 /// </summary>
 public partial class Pickup : Area2D
 {
+    public enum PickupMode
+    {
+        /// <summary>Stackable items: walk over. Everything else: press interact.</summary>
+        Default,
+        WalkOver,
+        PressInteract,
+    }
+
     private const string ScenePath = "res://scenes/objects/pickup/item_pickup.tscn";
 
     [Export] public ItemData Item { get; set; }
@@ -28,12 +41,22 @@ public partial class Pickup : Area2D
     [Export] public bool Persistent { get; set; } = true;
     /// <summary>Can't be picked up for this long after appearing (so drops can be seen flying out).</summary>
     [Export] public float PickupDelay { get; set; }
+    [Export] public PickupMode Mode { get; set; } = PickupMode.Default;
+
+    /// <summary>True when the player has to press interact to take this.</summary>
+    public bool NeedsInteract => Mode switch
+    {
+        PickupMode.WalkOver => false,
+        PickupMode.PressInteract => true,
+        _ => Item == null || Item.MaxStack <= 1,
+    };
 
     private Node2D _visual;
     private double _time;
     private double _delayLeft;
     private double _fullCooldown;
     private bool _collected;
+    private Interactable _interactable;
 
     private StringName CollectedFlag => $"picked_{GetPath()}";
 
@@ -69,6 +92,46 @@ public partial class Pickup : Area2D
             sprite.Texture = icon;
         _delayLeft = PickupDelay;
         _time = GD.Randf() * 5f; // drops next to each other don't bob in sync
+        if (NeedsInteract)
+            AddInteractable();
+    }
+
+    /// <summary>An "E" prompt + Interactable area (interactables layer) so the player can take it with interact.</summary>
+    private void AddInteractable()
+    {
+        var prompt = new InteractPrompt
+        {
+            ThemeTypeVariation = "PromptLabel",
+            HorizontalAlignment = HorizontalAlignment.Center,
+            VerticalAlignment = VerticalAlignment.Center,
+            ZIndex = 5,
+            OffsetLeft = -14,
+            OffsetTop = -44,
+            OffsetRight = 14,
+            OffsetBottom = -32,
+        };
+        AddChild(prompt);
+
+        _interactable = new Interactable
+        {
+            Name = "Interactable",
+            CollisionLayer = CollisionLayers.Interactables,
+            CollisionMask = 0,
+            Monitoring = false,
+            Prompt = prompt,
+            Enabled = _delayLeft <= 0,
+        };
+        _interactable.AddChild(new CollisionShape2D
+        {
+            Position = new Vector2(0, -10),
+            Shape = new RectangleShape2D { Size = new Vector2(24, 24) },
+        });
+        _interactable.Interacted += () =>
+        {
+            if (!_collected && _delayLeft <= 0)
+                TryCollect();
+        };
+        AddChild(_interactable);
     }
 
     public override void _Process(double delta)
@@ -86,8 +149,12 @@ public partial class Pickup : Area2D
         if (_delayLeft > 0)
         {
             _delayLeft -= delta;
+            if (_delayLeft <= 0 && _interactable != null)
+                _interactable.Enabled = true;
             return;
         }
+        if (_interactable != null)
+            return; // waits for the interact key
         if (_fullCooldown > 0)
         {
             _fullCooldown -= delta;
@@ -134,6 +201,11 @@ public partial class Pickup : Area2D
         }
 
         _collected = true;
+        if (_interactable != null)
+        {
+            _interactable.Enabled = false;
+            _interactable.SetFocused(false);
+        }
         if (Persistent)
             state.StoryFlags.Add(CollectedFlag);
         if (!string.IsNullOrEmpty(ItemId))

@@ -31,6 +31,12 @@ public partial class OptionsMenu : Control
         _music.ValueChanged += v => { Settings.Instance.SetMusicVolume((float)v); UpdateLabels(); };
         _sfx.ValueChanged += v => { Settings.Instance.SetSfxVolume((float)v); UpdateLabels(); UiAudio.PlayMove(); };
         _fullscreen.Toggled += on => Settings.Instance.SetFullscreen(on);
+        if (Engine.IsEmbeddedInEditor())
+        {
+            // The editor's Game tab can't switch to fullscreen; turn off "Embed Game on Next Play" to test it.
+            _fullscreen.Disabled = true;
+            _fullscreen.TooltipText = "Unavailable while the game runs embedded in the editor.";
+        }
         GetNode<Button>("%BackButton").Pressed += Close;
 
         UiAudio.Wire(this);

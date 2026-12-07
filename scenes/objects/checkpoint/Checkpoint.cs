@@ -41,6 +41,7 @@ public partial class Checkpoint : Area2D
         state.CheckpointPosition = GlobalPosition;
         _sprite.Play("lit");
         AudioManager.Instance.PlaySfx(ActivateSound, false);
-        EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "Checkpoint reached");
+        EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "Checkpoint reached - game saved");
+        SaveManager.Instance.RequestSave();
     }
 }

@@ -65,6 +65,7 @@ public partial class RestSpot : Interactable
                 GameState.Instance.CheckpointPosition = player.GlobalPosition;
             }
             EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, $"Day {DayNight.Instance.Day}: you wake up rested");
+            SaveManager.Instance.RequestSave();
         }, 1.2f);
     }
 }
