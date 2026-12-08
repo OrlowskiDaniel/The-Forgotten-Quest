@@ -51,7 +51,9 @@ Full explanation per folder lives in the design docs (Obsidian vault, `04 - Fold
 
 **Main menu** (Continue, New Game, Options, Controls, Quit) → **Grasslands**: wake-up monologue, tutorial signs, wooden stick pickup,
 the Mysterious Guide (gives the main quest *Rescue the Princess*), Blacksmith Bram, Sister Mira, a locked cottage,
-well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, the lantern-lit village square with the inn (safe at night), the wild fields and old Tobias' abandoned house (walk inside), and the Dark Forest sign at the end. Four side quests: Farmer Hugo (slimes → Iron Sword), Widow Elsa (necklace → Heavy Axe), Peddler Finn (satchel → backpack), Old Tobias (clear the house → Ember Staff).
+well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, the lantern-lit village square with the inn (safe at night), the wild fields and old Tobias' abandoned house (walk inside), and the path into the Dark Forest at the end. Four side quests: Farmer Hugo (slimes → Iron Sword), Widow Elsa (necklace → Heavy Axe), Peddler Finn (satchel → backpack), Old Tobias (clear the house → Ember Staff).
+
+**Dark Forest** (second biome, `scenes/levels/dark_forest/dark_forest.tscn`, 7296 px): Forest Entrance → Forgotten Path (ravine with falling platforms, archer ledge, barricade, a chest hidden behind a tree) → Abandoned Camp (Ranger Ida, campfire) → Spider Cavern (pitch dark, torches, a secret pocket behind a cracked wall you dash through, Hunter Bran) → Ancient Ruins (rune vault + locked key vault, high rune on a moving platform) → Cursed Swamp (poison pools, moving and falling platforms) → Boss Arena (the **Forest Guardian**, 3 phases) → castle gate with Merchant Orrin. New enemies: Dark Slime, Forest Spider (leaps, poisons), Shadow Wolf, Corrupted Archer (shoots), Corrupted Treant; all stronger at night. Five side quests: The Missing Hunter (→ Hunter's Bow), Into the Web (→ Shadow Dagger), The Forgotten Ruins (→ rune vault), A Light in the Darkness (→ Poison Staff), The Corrupted Guardian (boss → Guardian Blade).
 
 | Piece | Where |
 |---|---|
@@ -79,10 +81,14 @@ well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, 
 | Side quests | `resources/quests/sq_*.tres` + `resources/dialogue/<npc>_offer/active/turnin/done.tres`. An `Npc` with a `Quest` shows a ! / ? marker; quests with a `TurnInNpc` are handed in by talking to that NPC |
 | Armour crafting | Bram's Forge: 12 armour recipes (leather set from dog-rat hide, bark/planked armour, iron set from iron ingots found in Tobias' house). Recipes in `resources/recipes/`, armour in `resources/armor/` |
 | NPC services | `Npc.OffersHealing` (Sister Mira: Talk / Ask for healing / Leave) and `Npc.OffersCrafting` + `Recipes` (Blacksmith Bram → `scenes/ui/crafting/`, recipes in `resources/recipes/`) via `scenes/ui/choice_menu/` |
-| Ranged weapon | `StaffData` (`resources/weapons/fire_staff.tres`): attacking casts one spell towards the **mouse cursor**; the bolt arcs down (`ProjectileGravity`). `scenes/weapons/projectile/Projectile.cs`; the dotted aim line is `scenes/actors/player/visuals/AimGuide.cs`. Hurtboxes with `IgnoresProjectiles` (trees) let bolts fly through |
+| Ranged weapon | `StaffData` (`resources/weapons/fire_staff.tres`): attacking casts one spell towards the **mouse cursor**; the bolt arcs down (`ProjectileGravity`). `scenes/weapons/projectile/Projectile.cs`; the dotted aim line (`scenes/actors/player/visuals/AimGuide.cs`) is off unless the staff sets `ShowAimGuide`. Hurtboxes with `IgnoresProjectiles` (trees) let bolts fly through |
 | Backpack | Only the 9 hotbar slots work until the story flag `has_backpack` is set (Finn's quest); nothing is drawn on the character |
 | Doors / rest | `scenes/objects/door/LevelDoor.cs` (level change, can require a quest), `scenes/objects/rest_spot/RestSpot.cs` (inn: sleep until morning at night), `scenes/objects/safe_zone/` |
 | Music | `scenes/levels/music/MusicDirector.cs`: random day playlist, night track, fight track (`MusicDirector.ReportCombatIfAny()`), `MusicZone` areas (house, campfire) |
+| Dark Forest objects | `scenes/objects/`: `dark_zone` (limited visibility), `light_switch` (torches / spirit lanterns, `Activate` quests), `poison_water` (shader, damage + poison), `platforms` (moving / falling), `breakable` (barricades, dash-only cracked walls), `fade_foliage` (hidden spots behind trees), `loot_chest`, `locked_gate` (key or story flag) |
+| Boss | `scenes/actors/boss/forest_guardian/`: `ForestGuardian` (branch sweep, root spikes, summons, armoured phase 3 with a weak spot), `BossArena` (thorn walls, health bar, boss music) |
+| Merchant | `Npc.OffersShop` (buy with Gold Coins: shop recipes in `resources/recipes/shop/`) and `Npc.OffersSelling` (sells every item with a `SellValue`) |
+| Poison | `Player.ApplyPoison` / `CurePoison`; Antidote (`ConsumableData.CuresPoison`); enemies, arrows and the Poison Staff can poison |
 
 ## Conventions
 
