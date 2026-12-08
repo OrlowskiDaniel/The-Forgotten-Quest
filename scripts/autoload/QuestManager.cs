@@ -91,6 +91,8 @@ public partial class QuestManager : Node
 			if (removed < quest.RequiredAmount)
 				state.Items.Remove(quest.TargetId);
 		}
+		if (quest.HasSecondObjective && quest.ConsumeItems)
+			state.Inventory.Remove(quest.AlsoCollectId, quest.AlsoCollectAmount);
 
 		_completed.Add(quest.Id);
 		_completedList.Add(quest);
@@ -123,7 +125,20 @@ public partial class QuestManager : Node
 
 	/// <summary>Active and its objective is done (waiting to be handed in).</summary>
 	public bool IsObjectiveDone(StringName questId) =>
-		_active.TryGetValue(questId, out QuestData quest) && GetProgress(questId) >= quest.RequiredAmount;
+		_active.TryGetValue(questId, out QuestData quest) && ObjectiveMet(quest);
+
+	/// <summary>How many of the quest's AlsoCollect item the player carries (capped at the amount asked for).</summary>
+	public int GetSecondProgress(QuestData quest)
+	{
+		if (quest == null || !quest.HasSecondObjective)
+			return 0;
+		if (_completed.Contains(quest.Id))
+			return quest.AlsoCollectAmount;
+		return Mathf.Min(CountCarried(quest.AlsoCollectId), quest.AlsoCollectAmount);
+	}
+
+	private bool ObjectiveMet(QuestData quest) => GetProgress(quest.Id) >= quest.RequiredAmount
+		&& (!quest.HasSecondObjective || GetSecondProgress(quest) >= quest.AlsoCollectAmount);
 
 	public void Reset()
 	{
@@ -200,6 +215,11 @@ public partial class QuestManager : Node
 	{
 		foreach (QuestData quest in new List<QuestData>(_active.Values))
 		{
+			if (quest.HasSecondObjective)
+			{
+				EventBus.Instance.EmitSignal(EventBus.SignalName.QuestUpdated, quest.Id);
+				CheckObjective(quest);
+			}
 			if (quest.Type != QuestType.Collect)
 				continue;
 			int now = GetProgress(quest.Id);
@@ -218,7 +238,7 @@ public partial class QuestManager : Node
 	{
 		if (!_active.ContainsKey(quest.Id))
 			return;
-		if (GetProgress(quest.Id) < quest.RequiredAmount)
+		if (!ObjectiveMet(quest))
 		{
 			_readyAnnounced.Remove(quest.Id); // e.g. the collected item was dropped again
 			return;

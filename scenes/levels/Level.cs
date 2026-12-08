@@ -29,25 +29,53 @@ public partial class Level : Node2D
     /// <summary>Indoor levels (houses, caves) don't get darker at night.</summary>
     [Export] public bool UseDayNight { get; set; } = true;
 
+    [ExportGroup("Darkness")]
+    /// <summary>Multiplied into the day/night tint: a gloomy forest is never fully bright.</summary>
+    [Export] public Color AmbientTint { get; set; } = Colors.White;
+    /// <summary>Tint inside a DarkZone at full strength (multiplied in too).</summary>
+    [Export] public Color DarkZoneTint { get; set; } = new(0.12f, 0.12f, 0.2f);
+    /// <summary>Give the player a soft light of their own (dark levels).</summary>
+    [Export] public bool PlayerLight { get; set; }
+    [Export] public Color PlayerLightColor { get; set; } = new(1f, 0.85f, 0.6f);
+    [Export] public int PlayerLightRadius { get; set; } = 110;
+    /// <summary>Player light energy: base, plus this much more at night or deep in a DarkZone.</summary>
+    [Export] public Vector2 PlayerLightEnergy { get; set; } = new(0.35f, 0.75f);
+
     public static readonly StringName PlacedGroup = "placed_objects";
 
     private CanvasModulate _tint;
     private Node2D _placedRoot;
+    private PointLight2D _playerLight;
+    private float _darkness;
 
     public override void _Ready()
     {
         if (FindChild(nameof(MusicDirector), true, false) is not MusicDirector)
             AudioManager.Instance.PlayMusic(Music);
 
-        if (UseDayNight)
+        if (UseDayNight || AmbientTint != Colors.White || PlayerLight)
         {
-            _tint = new CanvasModulate { Name = "DayNightTint", Color = DayNight.Instance.Tint };
+            _tint = new CanvasModulate { Name = "DayNightTint", Color = CurrentTint() };
             AddChild(_tint);
         }
         RestorePlacedObjects();
 
         if (GetTree().GetFirstNodeInGroup(Groups.Player) is not Node2D player)
             return;
+
+        if (PlayerLight)
+        {
+            _playerLight = new PointLight2D
+            {
+                Name = "PlayerLight",
+                Texture = MakeLightTexture(PlayerLightRadius),
+                Color = PlayerLightColor,
+                Position = new Vector2(0, -26),
+                BlendMode = Light2D.BlendModeEnum.Add,
+                Energy = PlayerLightEnergy.X,
+            };
+            player.AddChild(_playerLight);
+        }
 
         if (player.GetNodeOrNull<Camera2D>("Camera2D") is { } camera)
         {
@@ -79,8 +107,39 @@ public partial class Level : Node2D
 
     public override void _Process(double delta)
     {
+        // Ease in and out of dark zones instead of snapping.
+        _darkness = Mathf.MoveToward(_darkness, DarkZone.CurrentDarkness, (float)delta * 1.5f);
         if (_tint != null)
-            _tint.Color = DayNight.Instance.Tint;
+            _tint.Color = CurrentTint();
+        if (_playerLight != null && IsInstanceValid(_playerLight))
+        {
+            float night = UseDayNight ? DayNight.Instance.NightAmount : 0f;
+            _playerLight.Energy = PlayerLightEnergy.X + PlayerLightEnergy.Y * Mathf.Max(night, _darkness);
+        }
+    }
+
+    private Color CurrentTint()
+    {
+        Color tint = UseDayNight ? DayNight.Instance.Tint : Colors.White;
+        tint *= AmbientTint;
+        return tint * Colors.White.Lerp(DarkZoneTint, _darkness);
+    }
+
+    public static GradientTexture2D MakeLightTexture(int radius)
+    {
+        var gradient = new Gradient();
+        gradient.SetColor(0, Colors.White);
+        gradient.SetColor(1, new Color(1, 1, 1, 0));
+        gradient.AddPoint(0.45f, new Color(1, 1, 1, 0.5f));
+        return new GradientTexture2D
+        {
+            Gradient = gradient,
+            Fill = GradientTexture2D.FillEnum.Radial,
+            FillFrom = new Vector2(0.5f, 0.5f),
+            FillTo = new Vector2(1f, 0.5f),
+            Width = radius * 2,
+            Height = radius * 2,
+        };
     }
 
     // ---------- Placing objects (chests) ----------

@@ -15,6 +15,8 @@ public partial class StaffData : WeaponData
 	/// <summary>Looping strip of square frames for the flying projectile.</summary>
 	[Export] public Texture2D ProjectileTexture { get; set; }
 	[Export] public float ProjectileScale { get; set; } = 0.5f;
+	/// <summary>Angle (degrees) the projectile art points to. 0 = right (orbs); -45 = up-right (arrows drawn like weapons).</summary>
+	[Export] public float ProjectileTextureAngle { get; set; }
 	[Export] public float ProjectileSpeed { get; set; } = 220f;
 	/// <summary>Seconds before the projectile fizzles out on its own.</summary>
 	[Export] public float ProjectileLifetime { get; set; } = 1.2f;
@@ -32,4 +34,6 @@ public partial class StaffData : WeaponData
 	[Export] public int SparkCount { get; set; } = 9;
 	/// <summary>Draw the dotted predicted arc while held. Off by default: the player aims by feel.</summary>
 	[Export] public bool ShowAimGuide { get; set; }
+	/// <summary>Poisons the enemy hit for this many seconds (1 damage per second). 0 = no poison.</summary>
+	[Export] public float PoisonSeconds { get; set; }
 }

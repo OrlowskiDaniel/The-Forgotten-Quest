@@ -55,7 +55,7 @@ public partial class Projectile : Hitbox
                 SpriteFrames = OneShotEffect.FramesFor(_staff.ProjectileTexture, 16f, 0, true),
                 TextureFilter = TextureFilterEnum.Nearest,
                 Scale = Vector2.One * _staff.ProjectileScale,
-                Rotation = _velocity.Angle(),
+                Rotation = _velocity.Angle() - Mathf.DegToRad(_staff.ProjectileTextureAngle),
             };
             AddChild(_sprite);
             _sprite.Play("play");
@@ -68,7 +68,12 @@ public partial class Projectile : Hitbox
             TextureScale = 0.75f,
             BlendMode = Light2D.BlendModeEnum.Add,
         });
-        HitLanded += _ => Explode();
+        HitLanded += hurtbox =>
+        {
+            if (_staff.PoisonSeconds > 0 && hurtbox.GetParent() is Actors.Enemy enemy)
+                enemy.ApplyPoison(_staff.PoisonSeconds);
+            Explode();
+        };
         BodyEntered += _ => Explode();
     }
 
@@ -93,7 +98,7 @@ public partial class Projectile : Hitbox
         }
         GlobalPosition = to;
         if (_sprite != null)
-            _sprite.Rotation = _velocity.Angle(); // nose follows the arc
+            _sprite.Rotation = _velocity.Angle() - Mathf.DegToRad(_staff.ProjectileTextureAngle); // nose follows the arc
         _lifeLeft -= delta;
         if (_lifeLeft <= 0)
             Explode(0.5f);

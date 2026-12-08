@@ -78,6 +78,11 @@ public partial class Player : CharacterBody2D
     /// <summary>Seconds between two uses of food (so holding the key doesn't eat the whole stack).</summary>
     [Export] public float UseItemCooldown { get; set; } = 0.4f;
 
+    [ExportGroup("Poison")]
+    /// <summary>Seconds between two poison ticks (1 damage each). Poison never takes the last health point.</summary>
+    [Export] public float PoisonTickTime { get; set; } = 1.5f;
+    [Export] public Color PoisonTint { get; set; } = new(0.6f, 1f, 0.45f);
+
     public static readonly StringName AnimIdle = "idle";
     public static readonly StringName AnimRun = "run";
     public static readonly StringName AnimJump = "jump";
@@ -101,6 +106,9 @@ public partial class Player : CharacterBody2D
     public bool InputLocked { get; set; }
     public bool CanAttack => GameState.Instance.CurrentWeapon != null && _attackCooldownLeft <= 0;
     public bool CanDash => _dashCooldownLeft <= 0;
+    /// <summary>True while the Dash state runs (dash-only walls break).</summary>
+    public bool IsDashing => StateMachine?.Current?.Name == (StringName)"Dash";
+    public bool IsPoisoned => _poisonLeft > 0;
     /// <summary>Set by Fall when touching the ground; Idle plays the landing animation once.</summary>
     public bool JustLanded { get; set; }
     public HandPoses HandPoses { get; private set; }
@@ -131,6 +139,8 @@ public partial class Player : CharacterBody2D
     private double _shakeLeft;
     private double _shakeTime;
     private static bool _hitStopRunning;
+    private double _poisonLeft;
+    private double _poisonTick;
 
     public override void _Ready()
     {
@@ -199,6 +209,7 @@ public partial class Player : CharacterBody2D
         _useCooldownLeft -= delta;
 
         UpdateShake(delta);
+        UpdatePoison(delta);
         UpdateInteractFocus();
         if (!InputLocked && Input.IsActionJustPressed(InputActions.Interact) && _focused != null && IsOnFloor())
             _focused.Interact();
@@ -330,7 +341,17 @@ public partial class Player : CharacterBody2D
 
     private void Eat(ConsumableData food)
     {
-        if (food.HealAmount > 0 && Health.Current >= Health.MaxHealth)
+        bool cures = food.CuresPoison && IsPoisoned;
+        if (food.CuresPoison && !IsPoisoned && food.HealAmount <= 0)
+        {
+            if (Input.IsActionJustPressed(InputActions.Use))
+            {
+                AudioManager.Instance.PlaySfx(CannotSound);
+                EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "You're not poisoned");
+            }
+            return;
+        }
+        if (!cures && food.HealAmount > 0 && Health.Current >= Health.MaxHealth)
         {
             if (Input.IsActionJustPressed(InputActions.Use))
             {
@@ -340,6 +361,8 @@ public partial class Player : CharacterBody2D
             return;
         }
         GameState.Instance.Inventory.ConsumeSelected();
+        if (cures)
+            CurePoison();
         Health.Heal(food.HealAmount);
         AudioManager.Instance.PlaySfx(food.UseSound ?? EatSound);
         OneShotEffect heal = OneShotEffect.Spawn(this, UseItemEffect, GlobalPosition + new Vector2(0, -28), 24f, false, 0.5f,
@@ -369,6 +392,44 @@ public partial class Player : CharacterBody2D
     }
 
     public void StartDashCooldown() => _dashCooldownLeft = DashCooldown;
+
+    // ---------- Poison ----------
+
+    /// <summary>Poisons the player for at least this many seconds (poisonous water, spider bites).</summary>
+    public void ApplyPoison(float seconds)
+    {
+        if (seconds <= 0 || Health.IsDead)
+            return;
+        if (!IsPoisoned)
+        {
+            _poisonTick = PoisonTickTime;
+            EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "You are poisoned! An antidote cures it");
+        }
+        _poisonLeft = Mathf.Max(_poisonLeft, seconds);
+    }
+
+    public void CurePoison()
+    {
+        _poisonLeft = 0;
+        Sprite.SelfModulate = Colors.White;
+        EventBus.Instance.EmitSignal(EventBus.SignalName.NotificationRequested, "The poison is gone");
+    }
+
+    private void UpdatePoison(double delta)
+    {
+        if (_poisonLeft <= 0)
+            return;
+        _poisonLeft -= delta;
+        _poisonTick -= delta;
+        // Pulse green while poisoned.
+        float pulse = 0.5f + 0.5f * Mathf.Sin((float)Time.GetTicksMsec() / 180f);
+        Sprite.SelfModulate = _poisonLeft > 0 ? Colors.White.Lerp(PoisonTint, 0.4f + 0.4f * pulse) : Colors.White;
+        if (_poisonTick > 0 || Health.IsDead)
+            return;
+        _poisonTick = PoisonTickTime;
+        if (Health.Current > 1)
+            Health.TakeDamage(1);
+    }
 
     /// <summary>
     /// Picks the attack animation for the held item: in the air a spin slash; swords chain a 3-hit

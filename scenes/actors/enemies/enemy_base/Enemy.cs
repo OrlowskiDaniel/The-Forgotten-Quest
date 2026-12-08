@@ -6,6 +6,7 @@ using TheForgottenQuest.Levels;
 using TheForgottenQuest.Objects;
 using TheForgottenQuest.Utils;
 using TheForgottenQuest.Vfx;
+using TheForgottenQuest.Weapons;
 
 namespace TheForgottenQuest.Actors;
 
@@ -16,6 +17,10 @@ namespace TheForgottenQuest.Actors;
 /// Data.AttackHitFrames. It never walks off ledges and never follows the player into a SafeZone.
 /// Death gives XP, counts for Kill quests (Data.Id and QuestTag) and may drop Data.Drop.
 /// Animations: idle, move, attack, hurt, death. Origin = feet.
+///
+/// Dark Forest extras (all from EnemyData): stronger at night (Night*), a leap at the player when
+/// attacking (LeapVelocity, spiders), poisonous bites (PoisonSeconds), and ranged attacks
+/// (ProjectileTexture: shoots on AttackHitFrames.X and backs off to KeepDistance, archers).
 /// </summary>
 public partial class Enemy : CharacterBody2D
 {
@@ -57,6 +62,14 @@ public partial class Enemy : CharacterBody2D
     private double _pauseLeft;
     private Node2D _player;
     private Tween _flash;
+    private float _speed;
+    private bool _leaping;
+    private double _poisonLeft;
+    private double _poisonTick;
+
+    private bool IsRanged => Data.ProjectileTexture != null;
+    /// <summary>Spawned by a boss: not counted for drops.</summary>
+    public bool NoDrops { get; set; }
 
     private StringName KilledFlag => $"killed_{GetPath()}";
 
@@ -77,15 +90,22 @@ public partial class Enemy : CharacterBody2D
         _body = GetNode<CollisionShape2D>("CollisionShape2D");
 
         Data ??= new EnemyData();
-        _health.Reset(Data.MaxHealth);
+        // Enemies that appear at night are tougher (and look it: a faint red glow).
+        bool night = DayNight.Instance?.IsNight ?? false;
+        int damageBonus = night ? Data.NightDamageBonus : 0;
+        _speed = Data.MoveSpeed * (night ? Data.NightSpeedMultiplier : 1f);
+        _health.Reset(Mathf.Max(1, Mathf.RoundToInt(Data.MaxHealth * (night ? Data.NightHealthMultiplier : 1f))));
+        if (night && (Data.NightHealthMultiplier > 1f || Data.NightDamageBonus > 0))
+            _sprite.SelfModulate = new Color(1f, 0.8f, 0.85f);
         _health.Died += OnDied;
         _hurtbox.Hurt += OnHurt;
-        _contact.Damage = Data.ContactDamage;
+        _contact.Damage = Data.ContactDamage + damageBonus;
         if (_attack != null)
         {
-            _attack.Damage = Data.AttackDamage;
+            _attack.Damage = Data.AttackDamage + damageBonus;
             _attack.Monitoring = false;
             _attackOffsetX = _attack.Position.X;
+            _attack.HitLanded += PoisonTarget;
         }
         _sprite.AnimationFinished += OnAnimationFinished;
         _sprite.FrameChanged += OnFrameChanged;
@@ -108,6 +128,9 @@ public partial class Enemy : CharacterBody2D
 
         _modeTime += delta;
         _attackCooldown -= delta;
+        UpdatePoison(delta);
+        if (_mode == Mode.Dead)
+            return; // the poison finished it
         _player ??= GetTree().GetFirstNodeInGroup(Groups.Player) as Node2D;
         DealContactDamage();
         ApplyGravity(delta);
@@ -121,6 +144,9 @@ public partial class Enemy : CharacterBody2D
                 Chase();
                 break;
             case Mode.Attack:
+                if (_leaping && !IsOnFloor())
+                    break; // keep flying at the player
+                _leaping = false;
                 Velocity = new Vector2(Mathf.MoveToward(Velocity.X, 0, 600 * (float)delta), Velocity.Y);
                 break;
             case Mode.Hurt:
@@ -155,7 +181,7 @@ public partial class Enemy : CharacterBody2D
             _pauseLeft = GD.RandRange(0.6, 1.8);
             return;
         }
-        Velocity = new Vector2(_facing * Data.MoveSpeed * Data.PatrolSpeedFactor, Velocity.Y);
+        Velocity = new Vector2(_facing * _speed * Data.PatrolSpeedFactor, Velocity.Y);
         Play(AnimMove);
     }
 
@@ -172,10 +198,24 @@ public partial class Enemy : CharacterBody2D
         int dir = dx >= 0 ? 1 : -1;
         SetFacing(dir);
 
-        bool inRange = Mathf.Abs(dx) <= Data.AttackRange && Mathf.Abs(_player.GlobalPosition.Y - GlobalPosition.Y) < 32;
-        if (inRange && _attack != null && _attackCooldown <= 0 && _sprite.SpriteFrames.HasAnimation(AnimAttack))
+        float dy = Mathf.Abs(_player.GlobalPosition.Y - GlobalPosition.Y);
+        bool inRange = Mathf.Abs(dx) <= Data.AttackRange && dy < (IsRanged ? 96 : 32);
+        if (inRange && (_attack != null || IsRanged) && _attackCooldown <= 0 && _sprite.SpriteFrames.HasAnimation(AnimAttack))
         {
             SetMode(Mode.Attack);
+            return;
+        }
+        // Archers keep their distance: step back when the player gets close.
+        if (IsRanged && Mathf.Abs(dx) < Data.KeepDistance && !Blocked(-dir))
+        {
+            Velocity = new Vector2(-dir * _speed * 0.8f, Velocity.Y);
+            Play(AnimMove);
+            return;
+        }
+        if (IsRanged && inRange)
+        {
+            Velocity = new Vector2(0, Velocity.Y);
+            Play(AnimIdle);
             return;
         }
         // Stand still close to the player, at a ledge, or at the edge of a safe zone.
@@ -185,7 +225,7 @@ public partial class Enemy : CharacterBody2D
             Play(AnimIdle);
             return;
         }
-        Velocity = new Vector2(dir * Data.MoveSpeed, Velocity.Y);
+        Velocity = new Vector2(dir * _speed, Velocity.Y);
         Play(AnimMove);
     }
 
@@ -217,8 +257,39 @@ public partial class Enemy : CharacterBody2D
     private void DealContactDamage()
     {
         foreach (Area2D area in _contact.GetOverlappingAreas())
-            if (area is Hurtbox hurtbox && !hurtbox.IsInvulnerable)
-                hurtbox.ReceiveHit(_contact);
+            if (area is Hurtbox hurtbox && !hurtbox.IsInvulnerable && hurtbox.ReceiveHit(_contact))
+                PoisonTarget(hurtbox);
+    }
+
+    private void PoisonTarget(Hurtbox hurtbox)
+    {
+        if (Data.PoisonSeconds > 0 && hurtbox.GetParent() is Actors.Player player)
+            player.ApplyPoison(Data.PoisonSeconds);
+    }
+
+    // ---------- Poison (Poison Staff) ----------
+
+    /// <summary>Takes 1 damage every second for this long, tinted green.</summary>
+    public void ApplyPoison(float seconds)
+    {
+        if (_mode == Mode.Dead || seconds <= 0)
+            return;
+        if (_poisonLeft <= 0)
+            _poisonTick = 1.0;
+        _poisonLeft = Mathf.Max(_poisonLeft, seconds);
+    }
+
+    private void UpdatePoison(double delta)
+    {
+        if (_poisonLeft <= 0)
+            return;
+        _poisonLeft -= delta;
+        _poisonTick -= delta;
+        _sprite.Modulate = _poisonLeft > 0 ? new Color(0.65f, 1f, 0.5f) : Colors.White;
+        if (_poisonTick > 0)
+            return;
+        _poisonTick = 1.0;
+        _health.TakeDamage(1);
     }
 
     private void SetMode(Mode mode)
@@ -232,8 +303,14 @@ public partial class Enemy : CharacterBody2D
             case Mode.Attack:
                 Velocity = new Vector2(0, Velocity.Y);
                 _attackCooldown = Data.AttackCooldown;
+                if (Data.LeapVelocity != Vector2.Zero && IsOnFloor())
+                {
+                    _leaping = true;
+                    Velocity = new Vector2(_facing * Data.LeapVelocity.X, -Data.LeapVelocity.Y);
+                }
                 Play(AnimAttack, true);
-                AudioManager.Instance.PlaySfx(Data.AttackSound);
+                if (!IsRanged)
+                    AudioManager.Instance.PlaySfx(Data.AttackSound);
                 break;
             case Mode.Hurt:
                 Play(_sprite.SpriteFrames.HasAnimation(AnimHurt) ? AnimHurt : AnimIdle, true);
@@ -266,8 +343,11 @@ public partial class Enemy : CharacterBody2D
         _hurtbox.SetDeferred(Area2D.PropertyName.Monitorable, false);
         _attack?.SetDeferred(Area2D.PropertyName.Monitoring, false);
         RemoveFromGroup(Groups.Enemies);
-        Play(_sprite.SpriteFrames.HasAnimation(AnimDeath) ? AnimDeath : AnimHurt, true);
         AudioManager.Instance.PlaySfx(Data.DeathSound);
+        if (_sprite.SpriteFrames.HasAnimation(AnimDeath))
+            Play(AnimDeath, true);
+        else
+            Callable.From(Vanish).CallDeferred(); // no death animation: just poof
 
         GameState state = GameState.Instance;
         if (Persistent)
@@ -281,11 +361,19 @@ public partial class Enemy : CharacterBody2D
 
     private void DropLoot()
     {
-        if (Data.Drop == null || GD.Randf() > Data.DropChance || GetParent() == null)
+        if (NoDrops || GetParent() == null)
             return;
-        int count = GD.RandRange(Data.DropAmount.X, Mathf.Max(Data.DropAmount.X, Data.DropAmount.Y));
+        DropOne(Data.Drop, Data.DropChance, Data.DropAmount);
+        DropOne(Data.ExtraDrop, Data.ExtraDropChance, Data.ExtraDropAmount);
+    }
+
+    private void DropOne(ItemData item, float chance, Vector2I amount)
+    {
+        if (item == null || GD.Randf() > chance)
+            return;
+        int count = GD.RandRange(amount.X, Mathf.Max(amount.X, amount.Y));
         Node parent = SceneManager.Instance.CurrentLevel ?? GetParent();
-        Pickup.Spawn(parent, Data.Drop, count, GlobalPosition + new Vector2((float)GD.RandRange(-14, 14), 0),
+        Pickup.Spawn(parent, item, count, GlobalPosition + new Vector2((float)GD.RandRange(-14, 14), 0),
             GlobalPosition + new Vector2(0, -16));
     }
 
@@ -309,10 +397,26 @@ public partial class Enemy : CharacterBody2D
 
     private void OnFrameChanged()
     {
-        if (_mode != Mode.Attack || _attack == null || _sprite.Animation != AnimAttack)
+        if (_mode != Mode.Attack || _sprite.Animation != AnimAttack)
             return;
         int frame = _sprite.Frame;
+        if (IsRanged && frame == Data.AttackHitFrames.X)
+            Shoot();
+        if (_attack == null)
+            return;
         _attack.SetDeferred(Area2D.PropertyName.Monitoring, frame >= Data.AttackHitFrames.X && frame <= Data.AttackHitFrames.Y);
+    }
+
+    private void Shoot()
+    {
+        if (_player == null)
+            return;
+        bool night = DayNight.Instance?.IsNight ?? false;
+        Vector2 from = GlobalPosition + new Vector2(_facing * 14, -30);
+        EnemyProjectile.Fire(this, Data.ProjectileTexture, Data.ProjectileTextureAngle, from,
+            _player.GlobalPosition + new Vector2(0, -24), Data.ProjectileSpeed, Data.ProjectileGravity,
+            Data.AttackDamage + (night ? Data.NightDamageBonus : 0), Data.PoisonSeconds);
+        AudioManager.Instance.PlaySfx(Data.AttackSound);
     }
 
     private void OnAnimationFinished()

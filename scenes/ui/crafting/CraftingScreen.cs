@@ -39,6 +39,9 @@ public partial class CraftingScreen : MenuScreen
     private VBoxContainer _list;
     private IReadOnlyList<RecipeData> _recipes = System.Array.Empty<RecipeData>();
 
+    private string _verb = "Craft";
+    private string _pastVerb = "Crafted";
+
     public override void _EnterTree() => Instance = this;
 
     public override void _Ready()
@@ -64,10 +67,13 @@ public partial class CraftingScreen : MenuScreen
     }
 
     /// <summary>Opens the window with these recipes, e.g. from Npc when "Craft" is chosen.</summary>
-    public void OpenWith(string title, IReadOnlyList<RecipeData> recipes)
+    /// <param name="verb">Button text: "Craft" at a forge, "Buy" at a merchant (recipes that cost coins).</param>
+    public void OpenWith(string title, IReadOnlyList<RecipeData> recipes, string verb = "Craft", string pastVerb = "Crafted")
     {
         if (Visible || !CanOpenNow())
             return;
+        _verb = verb;
+        _pastVerb = pastVerb;
         _recipes = recipes;
         _title.Text = title;
         Open();
@@ -84,7 +90,7 @@ public partial class CraftingScreen : MenuScreen
         foreach (RecipeData recipe in _recipes)
             if (recipe?.Result != null)
                 _list.AddChild(MakeRow(recipe));
-        _info.Text = "Pick something to craft.";
+        _info.Text = $"Pick something to {_verb.ToLower()}.";
         Refresh();
         if (_rows.Count > 0)
             _rows[0].Craft.CallDeferred(Control.MethodName.GrabFocus);
@@ -144,10 +150,10 @@ public partial class CraftingScreen : MenuScreen
         {
             Pickup.Spawn(SceneManager.Instance.CurrentLevel, recipe.Result, left, player.GlobalPosition + new Vector2(18, 0),
                 player.GlobalPosition + new Vector2(0, -20), 1f);
-            _info.Text = $"Crafted {recipe.Result.DisplayName}! (Inventory full: it's on the ground.)";
+            _info.Text = $"{_pastVerb} {recipe.Result.DisplayName}! (Inventory full: it's on the ground.)";
         }
         else
-            _info.Text = count > 1 ? $"Crafted {count}x {recipe.Result.DisplayName}!" : $"Crafted {recipe.Result.DisplayName}!";
+            _info.Text = count > 1 ? $"{_pastVerb} {count}x {recipe.Result.DisplayName}!" : $"{_pastVerb} {recipe.Result.DisplayName}!";
         AudioManager.Instance.PlaySfx(CraftSound, false);
         Refresh();
     }
@@ -179,7 +185,7 @@ public partial class CraftingScreen : MenuScreen
         text.AddChild(row.Ingredients);
         box.AddChild(text);
 
-        row.Craft = new Button { Text = "Craft", SizeFlagsVertical = SizeFlags.ShrinkCenter };
+        row.Craft = new Button { Text = _verb, SizeFlagsVertical = SizeFlags.ShrinkCenter };
         row.Craft.Pressed += () => Craft(row);
         row.Craft.FocusEntered += () => ShowInfo(recipe);
         row.Craft.MouseEntered += () => ShowInfo(recipe);

@@ -120,6 +120,7 @@ public partial class QuestLog : MenuScreen
         {
             QuestType.Kill => "Defeat",
             QuestType.Collect => "Collect",
+            QuestType.Activate => "Light",
             _ => "Talk to",
         };
         string target = !string.IsNullOrEmpty(quest.TargetName) ? quest.TargetName : Humanize(quest.TargetId);
@@ -127,6 +128,8 @@ public partial class QuestLog : MenuScreen
         _objective.Text = quest.RequiredAmount > 1
             ? $"Objective: {verb} {quest.RequiredAmount} {target}  ({progress} / {quest.RequiredAmount})"
             : $"Objective: {verb} {target}" + (completed ? "  (done)" : "");
+        if (quest.HasSecondObjective)
+            _objective.Text += $"\nAlso collect {quest.AlsoCollectAmount} {quest.AlsoCollectName}  ({quests.GetSecondProgress(quest)} / {quest.AlsoCollectAmount})";
         if (!completed && quests.IsObjectiveDone(quest.Id) && !string.IsNullOrEmpty(quest.TurnInHint))
             _objective.Text += "\n" + quest.TurnInHint;
 

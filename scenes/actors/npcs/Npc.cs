@@ -64,6 +64,16 @@ public partial class Npc : Node2D
     [Export] public string CraftOption { get; set; } = "Craft";
     [Export] public string CraftingTitle { get; set; } = "Crafting";
     [Export] public Array<RecipeData> Recipes { get; set; } = new();
+    /// <summary>Merchant: "Buy" opens the CraftingScreen with ShopItems (recipes whose ingredients are coins).</summary>
+    [Export] public bool OffersShop { get; set; }
+    [Export] public string ShopOption { get; set; } = "Buy";
+    [Export] public string ShopTitle { get; set; } = "Shop";
+    [Export] public Array<RecipeData> ShopItems { get; set; } = new();
+    /// <summary>Merchant: "Sell valuables" turns every carried item with a SellValue into CoinItem.</summary>
+    [Export] public bool OffersSelling { get; set; }
+    [Export] public string SellOption { get; set; } = "Sell valuables";
+    [Export] public ItemData CoinItem { get; set; }
+    [Export] public AudioStream SellSound { get; set; }
 
     private AnimatedSprite2D _sprite;
     private Interactable _interactable;
@@ -103,7 +113,7 @@ public partial class Npc : Node2D
     private void OnInteracted()
     {
         FacePlayer();
-        if (!OffersHealing && !OffersCrafting)
+        if (!OffersHealing && !OffersCrafting && !OffersShop && !OffersSelling)
         {
             Talk();
             return;
@@ -120,6 +130,16 @@ public partial class Npc : Node2D
         {
             options.Add(CraftOption);
             actions.Add(OpenCrafting);
+        }
+        if (OffersShop)
+        {
+            options.Add(ShopOption);
+            actions.Add(() => CraftingScreen.Instance?.OpenWith(ShopTitle, ShopItems, "Buy", "Bought"));
+        }
+        if (OffersSelling)
+        {
+            options.Add(SellOption);
+            actions.Add(SellValuables);
         }
         options.Add("Leave");
         actions.Add(null);
@@ -175,6 +195,38 @@ public partial class Npc : Node2D
                 _sprite.Play(HealAnimation);
         }
         Say(hurt ? HealLine : AlreadyHealthyLine);
+    }
+
+    private void SellValuables()
+    {
+        if (CoinItem == null)
+            return;
+        var inventory = GameState.Instance.Inventory;
+        int coins = 0;
+        int sold = 0;
+        var names = new List<string>();
+        for (int i = 0; i < inventory.UsableSize; i++)
+        {
+            if (inventory.GetSlot(i) is not { } stack || stack.Item.SellValue <= 0 || stack.Item.Key == CoinItem.Key)
+                continue;
+            coins += stack.Item.SellValue * stack.Count;
+            sold += stack.Count;
+            if (!names.Contains(stack.Item.DisplayName))
+                names.Add(stack.Item.DisplayName);
+            inventory.SetSlot(i, null);
+        }
+        if (sold == 0)
+        {
+            Say("You've nothing I'd buy, friend. Bring me relics, gems, that sort of thing.");
+            return;
+        }
+        int left = inventory.Add(CoinItem, coins);
+        if (left > 0 && GetTree().GetFirstNodeInGroup(Groups.Player) is Node2D player && SceneManager.Instance.CurrentLevel != null)
+            Objects.Pickup.Spawn(SceneManager.Instance.CurrentLevel, CoinItem, left, player.GlobalPosition + new Vector2(16, 0),
+                player.GlobalPosition + new Vector2(0, -20), 1f);
+        EventBus.Instance.EmitSignal(EventBus.SignalName.InventoryChanged);
+        AudioManager.Instance.PlaySfx(SellSound, false);
+        Say($"{string.Join(", ", names)}... Fine pieces! Here: {coins} coins.");
     }
 
     private void OpenCrafting() => CraftingScreen.Instance?.OpenWith(CraftingTitle, Recipes);
