@@ -1,4 +1,4 @@
-[gd_resource type="Theme" load_steps=20 format=3 uid="uid://bat21un2cuggv"]
+[gd_resource type="Theme" format=3 uid="uid://bat21un2cuggv"]
 
 [ext_resource type="FontFile" uid="uid://c0kdki226mxqm" path="res://assets/fonts/pixellab/forgotten_quest_body.ttf" id="1_forgotten_qu"]
 [ext_resource type="FontFile" uid="uid://dmqqsorv68c03" path="res://assets/fonts/pixellab/forgotten_quest_title.ttf" id="2_forgotten_qu"]
