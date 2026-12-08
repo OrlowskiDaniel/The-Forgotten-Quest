@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_DialogueData")
 SpeakerName = "Signpost"
-Lines = PackedStringArray("East: the Dark Forest.", "The path is overgrown. You will need to come back later. (End of this demo area.)")
+Lines = PackedStringArray("East: the Dark Forest.", "Someone has scratched underneath: \"Spiders, wolves, and worse. Bring potions.\"", "(Walk to the edge of the meadow and press E to enter the forest.)")
