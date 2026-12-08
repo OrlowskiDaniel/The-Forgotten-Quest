@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_corrupted_guardian"
+Title = "The Corrupted Guardian"
+Description = "The Forest Guardian has turned on the forest it protected. Defeat it at the east end of the forest and find out what corrupted it."
+Type = 0
+TargetId = &"forest_guardian"
+TargetName = "Forest Guardian"
+RequiredAmount = 1
+XpReward = 120

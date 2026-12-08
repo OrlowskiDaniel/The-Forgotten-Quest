@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/mysterious_amulet.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"mysterious_amulet"
+DisplayName = "Mysterious Amulet"
+Description = "A tarnished pendant with a glowing tree carved into its gem. It feels warm... and it hums whenever you face the castle."
+Icon = ExtResource("2_r")
+MaxStack = 1
+Rarity = 4

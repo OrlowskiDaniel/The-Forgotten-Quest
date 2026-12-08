@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/props/common/checkpoint_statue_inactive.png" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/props/common/checkpoint_statue_active.png" id="2_r"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_r")
+}],
+"loop": true,
+"name": &"lit",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_r")
+}],
+"loop": true,
+"name": &"unlit",
+"speed": 5.0
+}]

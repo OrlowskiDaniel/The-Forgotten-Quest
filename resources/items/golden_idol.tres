@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/golden_idol.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"golden_idol"
+DisplayName = "Golden Idol"
+Description = "A small statue of a forest spirit. Worth a lot to the right merchant."
+Icon = ExtResource("2_r")
+MaxStack = 8
+Rarity = 2
+SellValue = 40

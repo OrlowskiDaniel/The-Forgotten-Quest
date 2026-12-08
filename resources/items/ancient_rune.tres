@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/magic/rune_stone.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"ancient_rune"
+DisplayName = "Ancient Rune"
+Description = "A rune stone humming with purple light. The ruins' door has three empty sockets..."
+Icon = ExtResource("2_r")
+MaxStack = 3
+Rarity = 4

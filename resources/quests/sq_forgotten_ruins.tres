@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_forgotten_ruins"
+Title = "The Forgotten Ruins"
+Description = "A sealed door in the Ancient Ruins has three empty rune sockets. Find the three Ancient Runes hidden around the forest."
+Type = 1
+TargetId = &"ancient_rune"
+TargetName = "Ancient Runes"
+RequiredAmount = 3
+XpReward = 50
+RewardFlag = &"ruins_door_open"
+RewardFlagText = "The runes fly from your bag... the rune door in the ruins grinds open!"

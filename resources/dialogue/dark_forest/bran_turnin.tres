@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Hunter Bran"
+Lines = PackedStringArray("Five down and the fangs to prove it! You're a natural.", "Take this dagger. I found it on a corrupted archer: it's fast as a shadow.")

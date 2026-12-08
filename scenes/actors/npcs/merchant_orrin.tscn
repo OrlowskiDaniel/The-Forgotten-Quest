@@ -1,0 +1,60 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/npcs/Npc.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/orrin_first.tres" id="2_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/orrin_repeat.tres" id="3_r"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_health_potion.tres" id="4_r"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_antidote.tres" id="5_r"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_steel_sword.tres" id="6_r"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_iron_armor.tres" id="7_r"]
+[ext_resource type="Resource" path="res://resources/items/gold_coin.tres" id="8_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-07-item-pickup.wav" id="9_r"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/npcs/merchant_orrin_frames.tres" id="10_r"]
+[ext_resource type="Script" path="res://scenes/components/Interactable.cs" id="11_r"]
+[ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="12_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(30, 44)
+
+[node name="MerchantOrrin" type="Node2D"]
+script = ExtResource("1_r")
+NpcId = &"merchant_orrin"
+DisplayName = "Merchant Orrin"
+FirstDialogue = ExtResource("2_r")
+RepeatDialogue = ExtResource("3_r")
+OffersShop = true
+ShopTitle = "Orrin's Wares"
+ShopItems = Array[Object]([ExtResource("4_r"), ExtResource("5_r"), ExtResource("6_r"), ExtResource("7_r")])
+OffersSelling = true
+CoinItem = ExtResource("8_r")
+SellSound = ExtResource("9_r")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -30)
+sprite_frames = ExtResource("10_r")
+autoplay = "default"
+
+[node name="Interactable" type="Area2D" parent="." node_paths=PackedStringArray("Prompt")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("11_r")
+Prompt = NodePath("../Prompt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 5
+offset_left = -14
+offset_top = -62
+offset_right = 14
+offset_bottom = -50
+theme_type_variation = &"PromptLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("12_r")

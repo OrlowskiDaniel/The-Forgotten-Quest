@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_into_the_web.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Hunter Bran"
+Lines = PackedStringArray("These caves are crawling. If we don't thin them out, the camp is next.", "Kill five Forest Spiders and bring me three of their fangs. I'll make it worth your while.")
+GivesQuest = ExtResource("2_r")

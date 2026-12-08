@@ -1,0 +1,58 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/npcs/Npc.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/bran_first.tres" id="2_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_into_the_web.tres" id="3_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/bran_offer.tres" id="4_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/bran_active.tres" id="5_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/bran_turnin.tres" id="6_r"]
+[ext_resource type="Resource" path="res://resources/dialogue/dark_forest/bran_done.tres" id="7_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_missing_hunter.tres" id="8_r"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/npcs/hunter_bran_frames.tres" id="9_r"]
+[ext_resource type="Script" path="res://scenes/components/Interactable.cs" id="10_r"]
+[ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="11_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(30, 44)
+
+[node name="HunterBran" type="Node2D"]
+script = ExtResource("1_r")
+NpcId = &"hunter_bran"
+DisplayName = "Hunter Bran"
+FirstDialogue = ExtResource("2_r")
+Quest = ExtResource("3_r")
+QuestOffer = ExtResource("4_r")
+QuestActive = ExtResource("5_r")
+QuestTurnIn = ExtResource("6_r")
+QuestDone = ExtResource("7_r")
+RequiresQuest = ExtResource("8_r")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -30)
+sprite_frames = ExtResource("9_r")
+autoplay = "default"
+
+[node name="Interactable" type="Area2D" parent="." node_paths=PackedStringArray("Prompt")]
+collision_layer = 128
+collision_mask = 0
+monitoring = false
+script = ExtResource("10_r")
+Prompt = NodePath("../Prompt")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Interactable"]
+position = Vector2(0, -22)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Prompt" type="Label" parent="."]
+visible = false
+z_index = 5
+offset_left = -14
+offset_top = -62
+offset_right = 14
+offset_bottom = -50
+theme_type_variation = &"PromptLabel"
+text = "E"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("11_r")

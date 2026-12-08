@@ -1,0 +1,80 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/actors/boss/forest_guardian/ForestGuardian.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/weapons/guardian_blade.tres" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/art/props/dark_forest/root_spike.png" id="3_r"]
+[ext_resource type="PackedScene" path="res://scenes/actors/enemies/forest_enemy/dark_slime/dark_slime.tscn" id="4_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-11a-boss-roar.wav" id="5_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-11b-boss-telegraph.wav" id="6_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-golem-smash.wav" id="7_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactWood_heavy_001.ogg" id="8_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactMetal_heavy_000.ogg" id="9_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-06-enemy-defeated.wav" id="10_r"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/enemies/forest_guardian_frames.tres" id="11_r"]
+[ext_resource type="Script" path="res://scenes/components/HealthComponent.cs" id="12_r"]
+[ext_resource type="Script" path="res://scenes/components/Hurtbox.cs" id="13_r"]
+[ext_resource type="Script" path="res://scenes/components/Hitbox.cs" id="14_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(60, 150)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2"]
+size = Vector2(44, 140)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
+size = Vector2(40, 160)
+
+[node name="ForestGuardian" type="Node2D"]
+script = ExtResource("1_r")
+Reward = ExtResource("2_r")
+RootTexture = ExtResource("3_r")
+SummonScene = ExtResource("4_r")
+HeartOffset = Vector2(-14, -81)
+RoarSound = ExtResource("5_r")
+TelegraphSound = ExtResource("6_r")
+SlamSound = ExtResource("7_r")
+HurtSound = ExtResource("8_r")
+ArmorSound = ExtResource("9_r")
+DeathSound = ExtResource("10_r")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -81)
+scale = Vector2(1.5, 1.5)
+sprite_frames = ExtResource("11_r")
+animation = &"idle"
+flip_h = true
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("12_r")
+
+[node name="Hurtbox" type="Area2D" parent="." node_paths=PackedStringArray("Health")]
+collision_layer = 64
+collision_mask = 0
+monitoring = false
+script = ExtResource("13_r")
+Health = NodePath("../HealthComponent")
+InvulnerabilityTime = 0.25
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurtbox"]
+position = Vector2(0, -75)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="ContactHitbox" type="Area2D" parent="."]
+collision_layer = 16
+collision_mask = 32
+monitorable = false
+script = ExtResource("14_r")
+Knockback = 200
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactHitbox"]
+position = Vector2(0, -70)
+shape = SubResource("RectangleShape2D_2")
+
+[node name="Body" type="StaticBody2D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Body"]
+position = Vector2(0, -80)
+shape = SubResource("RectangleShape2D_3")

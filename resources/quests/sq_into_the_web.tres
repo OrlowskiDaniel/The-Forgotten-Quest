@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/weapons/shadow_dagger.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_into_the_web"
+Title = "Into the Web"
+Description = "Hunter Bran wants the spider nest thinned out: defeat five Forest Spiders and bring him three Spider Fangs."
+Type = 0
+TargetId = &"forest_spider"
+TargetName = "Forest Spiders"
+RequiredAmount = 5
+AlsoCollectId = &"spider_fang"
+AlsoCollectName = "Spider Fangs"
+AlsoCollectAmount = 3
+TurnInNpc = &"hunter_bran"
+TurnInHint = "Return to Hunter Bran"
+XpReward = 60
+ItemReward = ExtResource("2_r")
+ItemRewardCount = 1

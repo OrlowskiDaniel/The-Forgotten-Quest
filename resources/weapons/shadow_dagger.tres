@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/shadow_dagger.png" id="2_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/combat/swing_thrust.wav" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/hit.wav" id="4_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"shadow_dagger"
+DisplayName = "Shadow Dagger"
+Description = "A blade of black smoke. Weak hits, but very fast."
+Icon = ExtResource("2_r")
+Rarity = 2
+Damage = 2
+Cooldown = 0.17
+Range = 15
+Knockback = 70
+Quirk = 0
+Style = 2
+SwingSound = ExtResource("3_r")
+HitSound = ExtResource("4_r")
+TrailColor = Color(0.56, 0.38, 0.87, 0.8)

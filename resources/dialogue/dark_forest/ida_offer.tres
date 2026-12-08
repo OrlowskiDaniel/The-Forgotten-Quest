@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_missing_hunter.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Ranger Ida"
+Lines = PackedStringArray("My partner Bran went after the spiders in the caves east of here. Two days ago.", "He's stubborn, not stupid. If anyone can survive in there, it's him.", "Please, find him. And take this advice: the caves are pitch black. Light the torches.")
+GivesQuest = ExtResource("2_r")

@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Castle Gate"
+Lines = PackedStringArray("The portcullis is down, but the bars are bent wide enough to squeeze through...", "Your amulet hums louder here. Whatever corrupted the Guardian came from inside.", "(The castle is the next chapter. To be continued!)")

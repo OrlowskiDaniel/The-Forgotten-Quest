@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Castle Gate"
+Lines = PackedStringArray("Thorny roots from the Guardian's arena wrap the gate. Something has to break their hold first.")
