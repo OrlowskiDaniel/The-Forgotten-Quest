@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ArmorData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/shop/wardens_aegis.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"wardens_aegis"
+DisplayName = "Warden's Aegis"
+Description = "A breastplate with a sleeping ward rune. The ward blocks the first hit completely, then needs 20 s to recharge. Cyan glints around you mean it's ready."
+Icon = ExtResource("2_r")
+Rarity = 3
+Slot = 2
+Defense = 2
+BlockCooldown = 20.0
