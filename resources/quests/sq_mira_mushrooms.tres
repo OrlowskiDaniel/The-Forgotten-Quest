@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/items/health_potion.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_mira_mushrooms"
+Title = "Light for the Sick"
+Description = "Sister Mira brews her healing draughts from glowing mushrooms. The mushroom creatures in the fields carry them: bring her five Glow Mushrooms."
+Type = 1
+TargetId = &"glow_mushroom"
+TargetName = "Glow Mushrooms"
+RequiredAmount = 5
+TurnInNpc = &"sister_mira"
+TurnInHint = "Bring the mushrooms to Sister Mira"
+XpReward = 40
+ItemReward = ExtResource("2_r")
+ItemRewardCount = 3

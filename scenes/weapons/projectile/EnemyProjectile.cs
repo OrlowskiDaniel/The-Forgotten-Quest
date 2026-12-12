@@ -103,7 +103,7 @@ public partial class EnemyProjectile : Hitbox
 
     private void OnHitLanded(Hurtbox hurtbox)
     {
-        if (_poisonSeconds > 0 && hurtbox.GetParent() is Player player)
+        if (_poisonSeconds > 0 && !hurtbox.LastHitBlocked && hurtbox.GetParent() is Player player)
             player.ApplyPoison(_poisonSeconds);
         Break();
     }

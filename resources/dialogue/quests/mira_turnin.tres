@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_mira_mushrooms.tres" id="3_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Sister Mira"
+Lines = PackedStringArray("They still glow! The light has not left them.", "Take three of my draughts. Press {use} with one in hand when you are hurt, far from my chapel.")
+CompletesQuest = ExtResource("3_r")

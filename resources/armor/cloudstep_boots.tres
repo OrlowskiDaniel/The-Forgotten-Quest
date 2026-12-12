@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ArmorData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/shop/cloudstep_boots.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"cloudstep_boots"
+DisplayName = "Cloudstep Boots"
+Description = "Soles woven from a captured cloud. Press jump again in mid-air to jump off a puff of cloud."
+Icon = ExtResource("2_r")
+Rarity = 2
+Slot = 0
+Defense = 1
+ExtraJumps = 1

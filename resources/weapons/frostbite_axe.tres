@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/shop/frostbite_axe.png" id="2_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/frostbite_axe/swing.wav" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/frostbite_axe/hit.wav" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/frost_hit.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/frozen_status.png" id="6_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"frostbite_axe"
+DisplayName = "Frostbite Axe"
+Description = "Its edge never thaws. Chilled foes move and strike at less than half speed."
+Icon = ExtResource("2_r")
+Rarity = 2
+Damage = 4
+Cooldown = 0.6
+Range = 18.0
+Knockback = 150.0
+Quirk = 1
+Style = 1
+SwingSound = ExtResource("3_r")
+HitSound = ExtResource("4_r")
+TrailColor = Color(0.55, 0.85, 1, 0.85)
+Element = 2
+ElementPower = 0.4
+ElementDuration = 3.0
+ElementHitEffect = ExtResource("5_r")
+ElementStatusEffect = ExtResource("6_r")
+ElementStatusFrames = 12
+ElementHitFrames = 10

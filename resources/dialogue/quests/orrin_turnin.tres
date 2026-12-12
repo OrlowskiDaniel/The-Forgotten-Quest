@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_orrin_wolves.tres" id="3_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Merchant Orrin"
+Lines = PackedStringArray("The howling stopped! You're good for business.", "Here: twenty-five gold coins, as promised. Spend them here, of course.")
+CompletesQuest = ExtResource("3_r")

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/shop/ember_blade.png" id="2_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/ember_blade/swing.wav" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/ember_blade/hit.wav" id="4_r"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/ignite_burst.png" id="5_r"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/burn_status.png" id="6_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear/burn_tick.wav" id="7_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"ember_blade"
+DisplayName = "Ember Blade"
+Description = "Forged in dragonfire. Sets whatever it cuts ablaze: burning foes take damage over time."
+Icon = ExtResource("2_r")
+Rarity = 2
+Damage = 3
+Cooldown = 0.35
+Range = 20.0
+Knockback = 130.0
+Quirk = 0
+Style = 0
+SwingSound = ExtResource("3_r")
+HitSound = ExtResource("4_r")
+TrailColor = Color(1, 0.45, 0.1, 0.9)
+Element = 1
+ElementPower = 1.0
+ElementDuration = 3.6
+ElementHitEffect = ExtResource("5_r")
+ElementStatusEffect = ExtResource("6_r")
+ElementStatusFrames = 12
+ElementHitFrames = 12
+ElementSound = ExtResource("7_r")

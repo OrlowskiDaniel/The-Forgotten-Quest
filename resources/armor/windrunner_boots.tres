@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="ArmorData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ArmorData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/shop/windrunner_boots.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"windrunner_boots"
+DisplayName = "Windrunner Boots"
+Description = "Feather-light boots stitched with wind charms. You run 30% faster and leave a gust behind."
+Icon = ExtResource("2_r")
+Rarity = 2
+Slot = 0
+Defense = 1
+MoveSpeedMultiplier = 1.3

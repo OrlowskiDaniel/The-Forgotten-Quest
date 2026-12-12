@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/items/gold_coin.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_orrin_wolves"
+Title = "Bad for Business"
+Description = "Shadow Wolves keep scaring Merchant Orrin's customers away. Hunt down five of them in the Dark Forest, then tell him the road is safe."
+Type = 0
+TargetId = &"shadow_wolf"
+TargetName = "Shadow Wolves"
+RequiredAmount = 5
+TurnInNpc = &"merchant_orrin"
+TurnInHint = "Return to Merchant Orrin"
+XpReward = 70
+ItemReward = ExtResource("2_r")
+ItemRewardCount = 25

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_mira_mushrooms.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Sister Mira"
+Lines = PackedStringArray("Child, may I ask a kindness? My healing draughts are nearly gone, and the sick still come.", "They are brewed from Glow Mushrooms. The little mushroom creatures in the fields carry them. Could you bring me five?")
+GivesQuest = ExtResource("2_r")

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_bram_heartwood.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Blacksmith Bram"
+Lines = PackedStringArray("Travellers say the trees in the Dark Forest got up and walked. Walking trees! If that's true, no wall I build will hold.", "Prove they can be cut down. Fell two of those Corrupted Treants and come tell me. I'll pay you in forest gold.")
+GivesQuest = ExtResource("2_r")

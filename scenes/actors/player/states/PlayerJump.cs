@@ -6,7 +6,11 @@ namespace TheForgottenQuest.Actors.PlayerStates;
 /// <summary>Going up. Releasing jump early cuts the jump short (variable jump height).</summary>
 public partial class PlayerJump : PlayerState
 {
-    public override void Enter() => Player.Play(Player.AnimJump);
+    public override void Enter()
+    {
+        Player.Play(Player.AnimJump);
+        Player.Sprite.Frame = 0; // also restarts it for an air jump straight out of a jump
+    }
 
     public override void PhysicsUpdate(double delta)
     {
@@ -17,7 +21,9 @@ public partial class PlayerJump : PlayerState
         Player.ApplyHorizontalMovement(delta, Player.AirControl);
         Player.MoveAndSlide();
 
-        if (Player.WantsAttack())
+        if (Player.TryAirJump())
+            Enter(); // Cloudstep Boots: a fresh jump from mid-air
+        else if (Player.WantsAttack())
             Machine.TransitionTo("Attack");
         else if (Player.WantsDash())
             Machine.TransitionTo("Dash");

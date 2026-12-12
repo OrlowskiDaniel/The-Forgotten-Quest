@@ -78,6 +78,30 @@ public partial class Player : CharacterBody2D
     /// <summary>Seconds between two uses of food (so holding the key doesn't eat the whole stack).</summary>
     [Export] public float UseItemCooldown { get; set; } = 0.4f;
 
+    [ExportGroup("Gear effects")]
+    /// <summary>Windrunner Boots: dust + wind kicked up behind the feet while running fast.</summary>
+    [Export] public Texture2D WindStepEffect { get; set; }
+    [Export] public int WindStepFrames { get; set; } = 12;
+    [Export] public float WindStepInterval { get; set; } = 0.2f;
+    [Export] public AudioStream WindGustSound { get; set; }
+    /// <summary>Fading copies of the hero left behind while running fast.</summary>
+    [Export] public Color AfterimageColor { get; set; } = new(0.55f, 1f, 0.75f, 0.45f);
+    /// <summary>Cloudstep Boots: the cloud puff under the feet on an air jump.</summary>
+    [Export] public Texture2D AirJumpEffect { get; set; }
+    [Export] public int AirJumpFrames { get; set; } = 12;
+    [Export] public AudioStream AirJumpSound { get; set; }
+    /// <summary>Air jumps are a little weaker than the ground jump.</summary>
+    [Export] public float AirJumpMultiplier { get; set; } = 0.9f;
+    /// <summary>Warden's Aegis: shield bursting when it blocks, glints while ready, a pop when it is back.</summary>
+    [Export] public Texture2D WardBlockEffect { get; set; }
+    [Export] public int WardBlockFrames { get; set; } = 12;
+    [Export] public Texture2D WardReadyEffect { get; set; }
+    [Export] public int WardReadyFrames { get; set; } = 24;
+    [Export] public Texture2D WardRechargeEffect { get; set; }
+    [Export] public int WardRechargeFrames { get; set; } = 12;
+    [Export] public AudioStream WardBlockSound { get; set; }
+    [Export] public AudioStream WardRechargeSound { get; set; }
+
     [ExportGroup("Poison")]
     /// <summary>Seconds between two poison ticks (1 damage each). Poison never takes the last health point.</summary>
     [Export] public float PoisonTickTime { get; set; } = 1.5f;
@@ -141,6 +165,21 @@ public partial class Player : CharacterBody2D
     private static bool _hitStopRunning;
     private double _poisonLeft;
     private double _poisonTick;
+    // Gear (merchant boots and armour).
+    private int _airJumpsLeft;
+    private double _stepFxLeft;
+    private double _afterimageLeft;
+    private double _gustCooldown;
+    private bool _wasFast;
+    private bool _wardReady;
+    private bool _wardWorn;
+    private double _wardCooldownLeft;
+    private AnimatedSprite2D _wardFx;
+
+    /// <summary>Warden's Aegis: true while the next hit will be blocked.</summary>
+    public bool WardReady => _wardReady;
+    /// <summary>Seconds until the ward is back (0 when ready or not worn).</summary>
+    public double WardCooldownLeft => _wardReady ? 0 : Mathf.Max(0, _wardCooldownLeft);
 
     public override void _Ready()
     {
@@ -171,6 +210,7 @@ public partial class Player : CharacterBody2D
         Health.Died += OnDied;
         Hurtbox.Hurt += OnHurt;
         Hurtbox.DamageModifier = GameState.Instance.Equipment.Reduce;
+        Hurtbox.BlockHit = TryWardBlock;
 
         EventBus.Instance.DialogueStarted += OnDialogueStarted;
         EventBus.Instance.DialogueEnded += OnDialogueEnded;
@@ -210,6 +250,7 @@ public partial class Player : CharacterBody2D
 
         UpdateShake(delta);
         UpdatePoison(delta);
+        UpdateGear(delta);
         UpdateInteractFocus();
         if (!InputLocked && Input.IsActionJustPressed(InputActions.Interact) && _focused != null && IsOnFloor())
             _focused.Interact();
@@ -264,7 +305,8 @@ public partial class Player : CharacterBody2D
         Vector2 v = Velocity;
         if (direction != 0f)
         {
-            v.X = Mathf.MoveToward(v.X, direction * RunSpeed, Acceleration * controlMultiplier * (float)delta);
+            float speed = RunSpeed * GameState.Instance.Equipment.SpeedMultiplier;
+            v.X = Mathf.MoveToward(v.X, direction * speed, Acceleration * controlMultiplier * (float)delta);
             SetFacing(direction > 0 ? 1 : -1);
         }
         else
@@ -291,6 +333,19 @@ public partial class Player : CharacterBody2D
         _jumpBufferLeft = 0;
         _coyoteLeft = 0;
         Velocity = new Vector2(Velocity.X, JumpVelocity);
+        return true;
+    }
+
+    /// <summary>Jump pressed in the air with an air jump left (Cloudstep Boots): jumps again. Coyote time comes first.</summary>
+    public bool TryAirJump()
+    {
+        if (InputLocked || _airJumpsLeft <= 0 || IsOnFloor() || _coyoteLeft > 0
+            || !Input.IsActionJustPressed(InputActions.Jump))
+            return false;
+        _airJumpsLeft--;
+        _jumpBufferLeft = 0;
+        Velocity = new Vector2(Velocity.X, JumpVelocity * AirJumpMultiplier);
+        PlayAirJumpEffect();
         return true;
     }
 
@@ -579,7 +634,10 @@ public partial class Player : CharacterBody2D
     public override void _Notification(int what)
     {
         if (what == NotificationPredelete && Hurtbox != null)
+        {
             Hurtbox.DamageModifier = null;
+            Hurtbox.BlockHit = null;
+        }
     }
 
     private void OnLevelUp(int level)
@@ -630,6 +688,7 @@ public partial class Player : CharacterBody2D
         Color tint = weapon == null ? Colors.White : weapon.TrailColor with { A = 1f };
         OneShotEffect.Spawn(this, HitSparkTexture, at, 30f, Facing < 0, heavy ? 0.8f : tool ? 0.45f : 0.6f,
             Colors.White.Lerp(tint, 0.5f), (float)GD.RandRange(-0.3, 0.3));
+        ApplyWeaponElement(weapon, hurtbox, at);
 
         Shake(heavy ? HitShake * 2f : tool ? HitShake * 0.5f : HitShake, 0.15f);
         HitStop(heavy ? HitStopTime * 1.5f : tool ? HitStopTime * 0.5f : HitStopTime);

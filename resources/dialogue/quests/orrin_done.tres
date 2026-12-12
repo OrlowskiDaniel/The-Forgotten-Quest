@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Merchant Orrin"
+Lines = PackedStringArray("My best customer! Take a look: new boots, enchanted blades, a ward that turns a blow aside. All for coin.")

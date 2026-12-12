@@ -465,9 +465,13 @@ public partial class InventoryScreen : MenuScreen
                 break;
             case WeaponData weapon:
                 text.Append($"\nDamage {weapon.Damage}");
+                if (weapon.Element != WeaponElement.None)
+                    text.Append($" + {weapon.Element.ToString().ToLower()}");
                 break;
             case ArmorData armor:
                 text.Append($"\n{armor.Slot} - defence {armor.Defense}");
+                if (armor.SpecialText is { Length: > 0 } special)
+                    text.Append('\n').Append(special);
                 break;
             case ConsumableData food when food.HealAmount > 0:
                 text.Append($"\nHeals {food.HealAmount}");

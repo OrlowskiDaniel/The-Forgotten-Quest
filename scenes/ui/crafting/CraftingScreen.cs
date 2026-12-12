@@ -41,6 +41,7 @@ public partial class CraftingScreen : MenuScreen
 
     private string _verb = "Craft";
     private string _pastVerb = "Crafted";
+    private AudioStream _sound;
 
     public override void _EnterTree() => Instance = this;
 
@@ -68,10 +69,13 @@ public partial class CraftingScreen : MenuScreen
 
     /// <summary>Opens the window with these recipes, e.g. from Npc when "Craft" is chosen.</summary>
     /// <param name="verb">Button text: "Craft" at a forge, "Buy" at a merchant (recipes that cost coins).</param>
-    public void OpenWith(string title, IReadOnlyList<RecipeData> recipes, string verb = "Craft", string pastVerb = "Crafted")
+    /// <param name="sound">Played on a successful craft / purchase instead of CraftSound (a merchant's coin jingle).</param>
+    public void OpenWith(string title, IReadOnlyList<RecipeData> recipes, string verb = "Craft", string pastVerb = "Crafted",
+        AudioStream sound = null)
     {
         if (Visible || !CanOpenNow())
             return;
+        _sound = sound;
         _verb = verb;
         _pastVerb = pastVerb;
         _recipes = recipes;
@@ -154,7 +158,7 @@ public partial class CraftingScreen : MenuScreen
         }
         else
             _info.Text = count > 1 ? $"{_pastVerb} {count}x {recipe.Result.DisplayName}!" : $"{_pastVerb} {recipe.Result.DisplayName}!";
-        AudioManager.Instance.PlaySfx(CraftSound, false);
+        AudioManager.Instance.PlaySfx(_sound ?? CraftSound, false);
         Refresh();
     }
 

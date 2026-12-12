@@ -16,6 +16,7 @@ namespace TheForgottenQuest.Actors;
 /// Talking picks a dialogue:
 ///   - with a Quest: QuestOffer (its GivesQuest starts the quest) → QuestActive while working on it →
 ///     QuestTurnIn once the objective is done (its CompletesQuest hands it in) → QuestDone afterwards
+///     (meeting an NPC for the first time plays FirstDialogue and then the QuestOffer, as one dialogue)
 ///   - otherwise FirstDialogue the first time, RepeatDialogue afterwards
 /// Talking also counts for Talk quests (NpcId).
 ///
@@ -69,6 +70,8 @@ public partial class Npc : Node2D
     [Export] public string ShopOption { get; set; } = "Buy";
     [Export] public string ShopTitle { get; set; } = "Shop";
     [Export] public Array<RecipeData> ShopItems { get; set; } = new();
+    /// <summary>Coin jingle played on every purchase. Empty = the crafting sound.</summary>
+    [Export] public AudioStream BuySound { get; set; }
     /// <summary>Merchant: "Sell valuables" turns every carried item with a SellValue into CoinItem.</summary>
     [Export] public bool OffersSelling { get; set; }
     [Export] public string SellOption { get; set; } = "Sell valuables";
@@ -134,7 +137,7 @@ public partial class Npc : Node2D
         if (OffersShop)
         {
             options.Add(ShopOption);
-            actions.Add(() => CraftingScreen.Instance?.OpenWith(ShopTitle, ShopItems, "Buy", "Bought"));
+            actions.Add(() => CraftingScreen.Instance?.OpenWith(ShopTitle, ShopItems, "Buy", "Bought", BuySound));
         }
         if (OffersSelling)
         {
@@ -153,6 +156,18 @@ public partial class Npc : Node2D
     private void Talk()
     {
         DialogueData dialogue = PickDialogue();
+        // First meeting of an NPC with an introduction and a quest: introduce yourself, then ask, in one go.
+        if (dialogue != null && dialogue == QuestOffer && FirstDialogue != null
+            && !GameState.Instance.StoryFlags.Contains(TalkedFlag))
+        {
+            dialogue = new DialogueData
+            {
+                SpeakerName = QuestOffer.SpeakerName,
+                Portrait = QuestOffer.Portrait ?? FirstDialogue.Portrait,
+                Lines = System.Linq.Enumerable.ToArray(System.Linq.Enumerable.Concat(FirstDialogue.Lines, QuestOffer.Lines)),
+                GivesQuest = QuestOffer.GivesQuest,
+            };
+        }
         GameState.Instance.StoryFlags.Add(TalkedFlag);
         if (dialogue != null)
             EventBus.Instance.EmitSignal(EventBus.SignalName.DialogueRequested, dialogue);
