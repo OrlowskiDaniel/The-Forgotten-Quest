@@ -24,6 +24,43 @@ public sealed class PlayerEquipment
 		}
 	}
 
+	/// <summary>Run speed multiplier of everything worn (Windrunner Boots).</summary>
+	public float SpeedMultiplier
+	{
+		get
+		{
+			float total = 1f;
+			foreach (ArmorData armor in _worn.Values)
+				total *= armor.MoveSpeedMultiplier > 0 ? armor.MoveSpeedMultiplier : 1f;
+			return total;
+		}
+	}
+
+	/// <summary>Jumps allowed in the air (Cloudstep Boots: 1 = double jump).</summary>
+	public int ExtraJumps
+	{
+		get
+		{
+			int total = 0;
+			foreach (ArmorData armor in _worn.Values)
+				total += armor.ExtraJumps;
+			return total;
+		}
+	}
+
+	/// <summary>Recharge time of the hit-blocking ward (Warden's Aegis); 0 = no ward worn.</summary>
+	public float BlockCooldown
+	{
+		get
+		{
+			float best = 0f;
+			foreach (ArmorData armor in _worn.Values)
+				if (armor.BlockCooldown > 0 && (best <= 0 || armor.BlockCooldown < best))
+					best = armor.BlockCooldown;
+			return best;
+		}
+	}
+
 	/// <summary>Puts the armour on and returns the piece it replaced (or null).</summary>
 	public ArmorData Equip(ArmorData armor)
 	{

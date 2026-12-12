@@ -8,6 +8,11 @@
 [ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="7_InteractProm"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-spell-heal.wav" id="8_heal"]
 [ext_resource type="Texture2D" path="res://assets/art/vfx/spells/heal_pillar.png" id="9_pillar"]
+[ext_resource type="Resource" path="res://resources/quests/sq_mira_mushrooms.tres" id="20_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/mira_offer.tres" id="21_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/mira_active.tres" id="22_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/mira_turnin.tres" id="23_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/mira_done.tres" id="24_q"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6"]
 size = Vector2(28, 48)
@@ -17,6 +22,11 @@ script = ExtResource("1_Npc")
 NpcId = &"sister_mira"
 FirstDialogue = ExtResource("2_nun_intro")
 RepeatDialogue = ExtResource("3_nun_repeat")
+Quest = ExtResource("20_q")
+QuestOffer = ExtResource("21_q")
+QuestActive = ExtResource("22_q")
+QuestTurnIn = ExtResource("23_q")
+QuestDone = ExtResource("24_q")
 SpriteFacesRight = true
 TurnTowardsPlayer = true
 DisplayName = "Sister Mira"

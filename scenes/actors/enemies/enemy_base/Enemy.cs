@@ -66,6 +66,17 @@ public partial class Enemy : CharacterBody2D
     private bool _leaping;
     private double _poisonLeft;
     private double _poisonTick;
+    // Elements from the player's weapon: burning (fire) and chilled (frost).
+    private const double BurnTickTime = 0.6;
+    private double _burnLeft;
+    private double _burnTick;
+    private int _burnDamage;
+    private AudioStream _burnSound;
+    private AnimatedSprite2D _burnFx;
+    private double _freezeLeft;
+    private float _freezeFactor = 1f;
+    private AnimatedSprite2D _freezeFx;
+    private bool _tinted;
 
     private bool IsRanged => Data.ProjectileTexture != null;
     /// <summary>Spawned by a boss: not counted for drops.</summary>
@@ -127,10 +138,11 @@ public partial class Enemy : CharacterBody2D
         }
 
         _modeTime += delta;
-        _attackCooldown -= delta;
+        _attackCooldown -= delta * StatusSpeed;
         UpdatePoison(delta);
+        UpdateElements(delta);
         if (_mode == Mode.Dead)
-            return; // the poison finished it
+            return; // the poison or the flames finished it
         _player ??= GetTree().GetFirstNodeInGroup(Groups.Player) as Node2D;
         DealContactDamage();
         ApplyGravity(delta);
@@ -181,7 +193,7 @@ public partial class Enemy : CharacterBody2D
             _pauseLeft = GD.RandRange(0.6, 1.8);
             return;
         }
-        Velocity = new Vector2(_facing * _speed * Data.PatrolSpeedFactor, Velocity.Y);
+        Velocity = new Vector2(_facing * _speed * StatusSpeed * Data.PatrolSpeedFactor, Velocity.Y);
         Play(AnimMove);
     }
 
@@ -208,7 +220,7 @@ public partial class Enemy : CharacterBody2D
         // Archers keep their distance: step back when the player gets close.
         if (IsRanged && Mathf.Abs(dx) < Data.KeepDistance && !Blocked(-dir))
         {
-            Velocity = new Vector2(-dir * _speed * 0.8f, Velocity.Y);
+            Velocity = new Vector2(-dir * _speed * StatusSpeed * 0.8f, Velocity.Y);
             Play(AnimMove);
             return;
         }
@@ -225,7 +237,7 @@ public partial class Enemy : CharacterBody2D
             Play(AnimIdle);
             return;
         }
-        Velocity = new Vector2(dir * _speed, Velocity.Y);
+        Velocity = new Vector2(dir * _speed * StatusSpeed, Velocity.Y);
         Play(AnimMove);
     }
 
@@ -263,7 +275,7 @@ public partial class Enemy : CharacterBody2D
 
     private void PoisonTarget(Hurtbox hurtbox)
     {
-        if (Data.PoisonSeconds > 0 && hurtbox.GetParent() is Actors.Player player)
+        if (Data.PoisonSeconds > 0 && !hurtbox.LastHitBlocked && hurtbox.GetParent() is Actors.Player player)
             player.ApplyPoison(Data.PoisonSeconds);
     }
 
@@ -285,11 +297,135 @@ public partial class Enemy : CharacterBody2D
             return;
         _poisonLeft -= delta;
         _poisonTick -= delta;
-        _sprite.Modulate = _poisonLeft > 0 ? new Color(0.65f, 1f, 0.5f) : Colors.White;
         if (_poisonTick > 0)
             return;
         _poisonTick = 1.0;
         _health.TakeDamage(1);
+    }
+
+    // ---------- Elements (merchant weapons) ----------
+
+    /// <summary>Sets it on fire: damage every BurnTickTime for this long, flames drawn at its feet.</summary>
+    public void ApplyBurn(float seconds, int damagePerTick, Texture2D flames, int frames, AudioStream tickSound)
+    {
+        if (_mode == Mode.Dead || seconds <= 0)
+            return;
+        if (_burnLeft <= 0)
+            _burnTick = BurnTickTime;
+        _burnLeft = Mathf.Max(_burnLeft, seconds);
+        _burnDamage = Mathf.Max(1, damagePerTick);
+        _burnSound = tickSound;
+        // Fire melts ice.
+        _freezeLeft = 0;
+        _burnFx = ShowStatus(_burnFx, flames, frames, 0.7f, 0.7f);
+        HideStatus(ref _freezeFx);
+    }
+
+    /// <summary>Chills it: moves, attacks and animates at speedFactor (0.4 = 40 %) for this long.</summary>
+    public void ApplyFreeze(float seconds, float speedFactor, Texture2D crystals, int frames)
+    {
+        if (_mode == Mode.Dead || seconds <= 0)
+            return;
+        _freezeLeft = Mathf.Max(_freezeLeft, seconds);
+        _freezeFactor = Mathf.Clamp(speedFactor, 0.1f, 1f);
+        // Ice puts the fire out.
+        _burnLeft = 0;
+        HideStatus(ref _burnFx);
+        _freezeFx = ShowStatus(_freezeFx, crystals, frames, 1f, 1f);
+    }
+
+    /// <summary>Damage that comes from an effect, not a hitbox (chain lightning): flash + knock-free.</summary>
+    public void TakeElementDamage(int damage)
+    {
+        if (_mode == Mode.Dead || damage <= 0)
+            return;
+        Flash();
+        AudioManager.Instance.PlaySfx(Data.HurtSound);
+        _health.TakeDamage(damage);
+    }
+
+    /// <summary>Speed factor from statuses (chilled enemies are slow).</summary>
+    private float StatusSpeed => _freezeLeft > 0 ? _freezeFactor : 1f;
+
+    private void UpdateElements(double delta)
+    {
+        if (_freezeLeft > 0)
+        {
+            _freezeLeft -= delta;
+            if (_freezeLeft <= 0)
+                HideStatus(ref _freezeFx);
+        }
+        _sprite.SpeedScale = StatusSpeed;
+
+        if (_burnLeft > 0)
+        {
+            _burnLeft -= delta;
+            _burnTick -= delta;
+            if (_burnTick <= 0)
+            {
+                _burnTick = BurnTickTime;
+                AudioManager.Instance.PlaySfx(_burnSound);
+                _health.TakeDamage(_burnDamage);
+            }
+            if (_burnLeft <= 0)
+                HideStatus(ref _burnFx);
+        }
+        UpdateStatusTint();
+    }
+
+    /// <summary>One tint for every status: frozen blue, burning orange flicker, poisoned green.</summary>
+    private void UpdateStatusTint()
+    {
+        bool any = _freezeLeft > 0 || _burnLeft > 0 || _poisonLeft > 0;
+        if (!any && !_tinted || _flash != null && _flash.IsRunning())
+            return;
+        _tinted = any;
+        if (_freezeLeft > 0)
+            _sprite.Modulate = new Color(0.6f, 0.85f, 1.25f);
+        else if (_burnLeft > 0)
+        {
+            float flicker = 0.5f + 0.5f * Mathf.Sin((float)Time.GetTicksMsec() / 60f);
+            _sprite.Modulate = new Color(1.3f, 0.75f + 0.15f * flicker, 0.5f);
+        }
+        else if (_poisonLeft > 0)
+            _sprite.Modulate = new Color(0.65f, 1f, 0.5f);
+        else
+            _sprite.Modulate = Colors.White;
+    }
+
+    /// <summary>A looping status strip standing at the feet (reused if already shown).</summary>
+    private AnimatedSprite2D ShowStatus(AnimatedSprite2D current, Texture2D strip, int frames, float alpha, float scale)
+    {
+        if (strip == null)
+            return current;
+        if (IsInstanceValid(current))
+            return current;
+        var fx = new AnimatedSprite2D
+        {
+            SpriteFrames = OneShotEffect.FramesFor(strip, 12f, frames, true),
+            TextureFilter = TextureFilterEnum.Nearest,
+            Centered = false,
+            Modulate = new Color(1, 1, 1, alpha),
+            Scale = Vector2.One * scale,
+            ZIndex = 1,
+        };
+        // Feet-anchored: the strip's bottom ~20 % sits under the ground line, like the PixelLab pivot.
+        fx.Position = new Vector2(-strip.GetWidth() / (float)Mathf.Max(1, frames) / 2f, -strip.GetHeight() * 0.82f) * scale;
+        AddChild(fx);
+        fx.Play("play");
+        return fx;
+    }
+
+    private static void HideStatus(ref AnimatedSprite2D fx)
+    {
+        if (IsInstanceValid(fx))
+        {
+            AnimatedSprite2D dying = fx;
+            Tween fade = dying.CreateTween();
+            fade.TweenProperty(dying, "modulate:a", 0f, 0.25);
+            fade.TweenCallback(Callable.From(dying.QueueFree));
+        }
+        fx = null;
     }
 
     private void SetMode(Mode mode)
@@ -339,6 +475,11 @@ public partial class Enemy : CharacterBody2D
     private void OnDied()
     {
         _mode = Mode.Dead;
+        _burnLeft = _freezeLeft = _poisonLeft = 0;
+        HideStatus(ref _burnFx);
+        HideStatus(ref _freezeFx);
+        _sprite.SpeedScale = 1f;
+        _sprite.Modulate = Colors.White;
         _contact.SetDeferred(Area2D.PropertyName.Monitoring, false);
         _hurtbox.SetDeferred(Area2D.PropertyName.Monitorable, false);
         _attack?.SetDeferred(Area2D.PropertyName.Monitoring, false);

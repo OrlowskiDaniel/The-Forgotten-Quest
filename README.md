@@ -55,6 +55,8 @@ well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, 
 
 **Dark Forest** (second biome, `scenes/levels/dark_forest/dark_forest.tscn`, 7296 px): Forest Entrance → Forgotten Path (ravine with falling platforms, archer ledge, barricade, a chest hidden behind a tree) → Abandoned Camp (Ranger Ida, campfire) → Spider Cavern (pitch dark, torches, a secret pocket behind a cracked wall you dash through, Hunter Bran) → Ancient Ruins (rune vault + locked key vault, high rune on a moving platform) → Cursed Swamp (poison pools, moving and falling platforms) → Boss Arena (the **Forest Guardian**, 3 phases) → castle gate with Merchant Orrin. New enemies: Dark Slime, Forest Spider (leaps, poisons), Shadow Wolf, Corrupted Archer (shoots), Corrupted Treant; all stronger at night. Five side quests: The Missing Hunter (→ Hunter's Bow), Into the Web (→ Shadow Dagger), The Forgotten Ruins (→ rune vault), A Light in the Darkness (→ Poison Staff), The Corrupted Guardian (boss → Guardian Blade).
 
+**Merchant gear & extra quests**: Merchant Orrin also sells six special pieces for Gold Coins: **Ember Blade** (40, sets enemies on fire), **Frostbite Axe** (45, chills enemies to 40 % speed), **Stormcaller** (55, lightning jumps to two nearby enemies), **Windrunner Boots** (30, +30 % run speed), **Cloudstep Boots** (35, double jump) and **Warden's Aegis** (60, blocks the first hit, then recharges for 20 s). Three more side quests: Bad for Business (Orrin: 5 Shadow Wolves → 25 coins), Light for the Sick (Sister Mira: 5 Glow Mushrooms → 3 Health Potions), Corrupted Heartwood (Bram: 2 Corrupted Treants → 20 coins).
+
 | Piece | Where |
 |---|---|
 | Menus | `scenes/ui/menus/` (main, options, controls with key rebinding), `scenes/ui/pause_menu/` |
@@ -88,6 +90,8 @@ well/mailbox clues, stepping platforms, a campfire checkpoint, then the chapel, 
 | Dark Forest objects | `scenes/objects/`: `dark_zone` (limited visibility), `light_switch` (torches / spirit lanterns, `Activate` quests), `poison_water` (shader, damage + poison), `platforms` (moving / falling), `breakable` (barricades, dash-only cracked walls), `fade_foliage` (hidden spots behind trees), `loot_chest`, `locked_gate` (key or story flag) |
 | Boss | `scenes/actors/boss/forest_guardian/`: `ForestGuardian` (branch sweep, root spikes, summons, armoured phase 3 with a weak spot), `BossArena` (thorn walls, health bar, boss music) |
 | Merchant | `Npc.OffersShop` (buy with Gold Coins: shop recipes in `resources/recipes/shop/`) and `Npc.OffersSelling` (sells every item with a `SellValue`) |
+| Elemental weapons | `WeaponData.Element` (Fire / Frost / Lightning) + `ElementPower`, `ElementDuration`, `ChainCount/Range`, hit and status strips. Applied in `Player.Gear.cs` on a landed hit; `Enemy.ApplyBurn / ApplyFreeze / TakeElementDamage` |
+| Special armour | `ArmorData.MoveSpeedMultiplier`, `ExtraJumps`, `BlockCooldown` (summed by `PlayerEquipment`). `Player.Gear.cs`: wind steps + afterimages, air jump (`TryAirJump` from Jump / Fall), ward via `Hurtbox.BlockHit` |
 | Poison | `Player.ApplyPoison` / `CurePoison`; Antidote (`ConsumableData.CuresPoison`); enemies, arrows and the Poison Staff can poison |
 
 ## Conventions

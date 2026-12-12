@@ -12,6 +12,18 @@
 [ext_resource type="SpriteFrames" path="res://resources/sprite_frames/npcs/merchant_orrin_frames.tres" id="10_r"]
 [ext_resource type="Script" path="res://scenes/components/Interactable.cs" id="11_r"]
 [ext_resource type="Script" path="res://scenes/ui/interact_prompt/InteractPrompt.cs" id="12_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_orrin_wolves.tres" id="20_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/orrin_offer.tres" id="21_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/orrin_active.tres" id="22_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/orrin_turnin.tres" id="23_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/orrin_done.tres" id="24_q"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_ember_blade.tres" id="30_shop"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_frostbite_axe.tres" id="31_shop"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_stormcaller.tres" id="32_shop"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_windrunner_boots.tres" id="33_shop"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_cloudstep_boots.tres" id="34_shop"]
+[ext_resource type="Resource" path="res://resources/recipes/shop/buy_wardens_aegis.tres" id="35_shop"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear/shop_buy.wav" id="40_buy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
 size = Vector2(30, 44)
@@ -22,9 +34,15 @@ NpcId = &"merchant_orrin"
 DisplayName = "Merchant Orrin"
 FirstDialogue = ExtResource("2_r")
 RepeatDialogue = ExtResource("3_r")
+Quest = ExtResource("20_q")
+QuestOffer = ExtResource("21_q")
+QuestActive = ExtResource("22_q")
+QuestTurnIn = ExtResource("23_q")
+QuestDone = ExtResource("24_q")
 OffersShop = true
 ShopTitle = "Orrin's Wares"
-ShopItems = Array[Object]([ExtResource("4_r"), ExtResource("5_r"), ExtResource("6_r"), ExtResource("7_r")])
+ShopItems = Array[Object]([ExtResource("4_r"), ExtResource("5_r"), ExtResource("6_r"), ExtResource("7_r"), ExtResource("30_shop"), ExtResource("31_shop"), ExtResource("32_shop"), ExtResource("33_shop"), ExtResource("34_shop"), ExtResource("35_shop")])
+BuySound = ExtResource("40_buy")
 OffersSelling = true
 CoinItem = ExtResource("8_r")
 SellSound = ExtResource("9_r")

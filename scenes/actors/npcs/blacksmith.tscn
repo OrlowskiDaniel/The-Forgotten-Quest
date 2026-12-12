@@ -1,6 +1,11 @@
 [gd_scene format=3]
 
 [ext_resource type="Script" path="res://scenes/actors/npcs/Npc.cs" id="1_Npc"]
+[ext_resource type="Resource" path="res://resources/quests/sq_bram_heartwood.tres" id="90_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/bram_offer.tres" id="91_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/bram_active.tres" id="92_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/bram_turnin.tres" id="93_q"]
+[ext_resource type="Resource" path="res://resources/dialogue/quests/bram_done.tres" id="94_q"]
 [ext_resource type="Resource" path="res://resources/dialogue/blacksmith_intro.tres" id="2_blacksmith_i"]
 [ext_resource type="Resource" path="res://resources/dialogue/blacksmith_repeat.tres" id="3_blacksmith_r"]
 [ext_resource type="SpriteFrames" path="res://resources/sprite_frames/blacksmith_frames.tres" id="4_blacksmith_f"]
@@ -30,6 +35,11 @@ script = ExtResource("1_Npc")
 NpcId = &"blacksmith"
 FirstDialogue = ExtResource("2_blacksmith_i")
 RepeatDialogue = ExtResource("3_blacksmith_r")
+Quest = ExtResource("90_q")
+QuestOffer = ExtResource("91_q")
+QuestActive = ExtResource("92_q")
+QuestTurnIn = ExtResource("93_q")
+QuestDone = ExtResource("94_q")
 SpriteFacesRight = false
 TurnTowardsPlayer = false
 DisplayName = "Blacksmith Bram"

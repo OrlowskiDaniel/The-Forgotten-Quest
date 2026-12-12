@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_orrin_wolves.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Merchant Orrin"
+Lines = PackedStringArray("Business is terrible, friend. Terrible! Every time a customer comes up the path, the Shadow Wolves chase them off.", "You've got a blade. Thin the pack out: five wolves should do it. I'll pay in good gold, and gold buys my finest wares.")
+GivesQuest = ExtResource("2_r")

@@ -34,6 +34,15 @@
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-10b-door-locked.wav" id="33_cannot"]
 [ext_resource type="Texture2D" path="res://assets/art/vfx/combat/level_up_aura.png" id="34_level_up"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-08b-level-up.wav" id="35_level_up_sfx"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/windrunner_step.png" id="40_wind_step"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear/windrunner_gust.wav" id="41_wind_gust"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/cloudstep_puff.png" id="42_cloud_puff"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear/cloudstep_jump.wav" id="43_cloud_jump"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/aegis_block.png" id="44_ward_block"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/aegis_ready.png" id="45_ward_ready"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/gear/aegis_recharge.png" id="46_ward_recharge"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear/aegis_block.wav" id="47_ward_block_sfx"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/gear/aegis_recharge.wav" id="48_ward_recharge_sfx"]
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3"]
 size = Vector2(14, 44)
 
@@ -63,6 +72,15 @@ UseItemEffect = ExtResource("32_sparkle")
 CannotSound = ExtResource("33_cannot")
 LevelUpEffect = ExtResource("34_level_up")
 LevelUpSound = ExtResource("35_level_up_sfx")
+WindStepEffect = ExtResource("40_wind_step")
+WindGustSound = ExtResource("41_wind_gust")
+AirJumpEffect = ExtResource("42_cloud_puff")
+AirJumpSound = ExtResource("43_cloud_jump")
+WardBlockEffect = ExtResource("44_ward_block")
+WardReadyEffect = ExtResource("45_ward_ready")
+WardRechargeEffect = ExtResource("46_ward_recharge")
+WardBlockSound = ExtResource("47_ward_block_sfx")
+WardRechargeSound = ExtResource("48_ward_recharge_sfx")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="."]
 texture_filter = 1

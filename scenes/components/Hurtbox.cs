@@ -22,6 +22,16 @@ public partial class Hurtbox : Area2D
     /// <summary>Optional: changes incoming damage (the player's armour sets this to reduce hits).</summary>
     public System.Func<int, int> DamageModifier { get; set; }
 
+    /// <summary>Optional: return true to block this hit completely (the player's Warden's Aegis).
+    /// A blocked hit does no damage and no Hurt, but still counts as landed (projectiles break on it).</summary>
+    public System.Func<Hitbox, bool> BlockHit { get; set; }
+
+    /// <summary>True when the last landed hit was blocked: attackers skip their on-hit extras (poison).</summary>
+    public bool LastHitBlocked { get; private set; }
+
+    /// <summary>Invulnerability after a blocked hit, so touching the enemy doesn't burn the ward again at once.</summary>
+    [Export] public float BlockInvulnerabilityTime { get; set; } = 0.6f;
+
     private double _invulnerableLeft;
 
     public override void _PhysicsProcess(double delta)
@@ -35,6 +45,12 @@ public partial class Hurtbox : Area2D
     {
         if (IsInvulnerable || Health == null || Health.IsDead)
             return false;
+        LastHitBlocked = BlockHit?.Invoke(hitbox) ?? false;
+        if (LastHitBlocked)
+        {
+            _invulnerableLeft = BlockInvulnerabilityTime;
+            return true;
+        }
         Health.TakeDamage(DamageModifier?.Invoke(hitbox.Damage) ?? hitbox.Damage);
         _invulnerableLeft = InvulnerabilityTime;
         EmitSignal(SignalName.Hurt, hitbox);
