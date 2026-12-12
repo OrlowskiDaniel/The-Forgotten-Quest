@@ -25,11 +25,35 @@ public partial class EnemyData : Resource
 	[Export] public float KnockbackTaken { get; set; } = 1f;
 	[Export] public int XpReward { get; set; } = 5;
 
+	[ExportGroup("Night")]
+	/// <summary>At night the enemy is tougher: health × this, speed × NightSpeedMultiplier, + NightDamageBonus.</summary>
+	[Export] public float NightHealthMultiplier { get; set; } = 1f;
+	[Export] public float NightSpeedMultiplier { get; set; } = 1f;
+	[Export] public int NightDamageBonus { get; set; }
+
+	[ExportGroup("Special attacks")]
+	/// <summary>Jumps at the player when the attack starts (spiders). Speed (x towards the player, y up).</summary>
+	[Export] public Vector2 LeapVelocity { get; set; } = Vector2.Zero;
+	/// <summary>Seconds of poison the attack and contact hits put on the player. 0 = none.</summary>
+	[Export] public float PoisonSeconds { get; set; }
+	/// <summary>Ranged enemies (archers): this projectile is shot at the player on AttackHitFrames.X.</summary>
+	[Export] public Texture2D ProjectileTexture { get; set; }
+	/// <summary>Angle (degrees) the projectile art points to (-45 = up-right like the item icons).</summary>
+	[Export] public float ProjectileTextureAngle { get; set; } = -45f;
+	[Export] public float ProjectileSpeed { get; set; } = 200f;
+	[Export] public float ProjectileGravity { get; set; } = 60f;
+	/// <summary>Ranged enemies back off when the player comes closer than this.</summary>
+	[Export] public float KeepDistance { get; set; }
+
 	[ExportGroup("Drops")]
 	/// <summary>Optional item dropped on death.</summary>
 	[Export] public ItemData Drop { get; set; }
 	[Export(PropertyHint.Range, "0,1")] public float DropChance { get; set; } = 0.5f;
 	[Export] public Vector2I DropAmount { get; set; } = new(1, 1);
+	/// <summary>Optional second drop (coins), with its own chance.</summary>
+	[Export] public ItemData ExtraDrop { get; set; }
+	[Export(PropertyHint.Range, "0,1")] public float ExtraDropChance { get; set; } = 0.5f;
+	[Export] public Vector2I ExtraDropAmount { get; set; } = new(1, 1);
 
 	[ExportGroup("Sounds")]
 	[Export] public AudioStream HurtSound { get; set; }

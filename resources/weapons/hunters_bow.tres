@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="StaffData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/StaffData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/ranged/bow_recurve.png" id="2_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/ranged/arrow.png" id="3_r"]
+[ext_resource type="Texture2D" path="res://assets/art/vfx/combat/hit_spark.png" id="4_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-bow-release.wav" id="5_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-arrow-hit.wav" id="6_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"hunters_bow"
+DisplayName = "Hunter's Bow"
+Description = "Bran's spare bow. Aim with the mouse and attack to loose an arrow: long range, it drops a little as it flies."
+Icon = ExtResource("2_r")
+Rarity = 1
+Damage = 3
+Cooldown = 0.55
+Range = 220
+Knockback = 120
+Style = 0
+SpellName = "Arrow"
+ProjectileTexture = ExtResource("3_r")
+ProjectileScale = 0.8
+ProjectileTextureAngle = -45
+ProjectileSpeed = 420
+ProjectileLifetime = 1.4
+ProjectileGravity = 110
+ImpactTexture = ExtResource("4_r")
+ImpactScale = 0.35
+CastSound = ExtResource("5_r")
+ImpactSound = ExtResource("6_r")
+ReleaseFrame = 3
+LightColor = Color(1, 0.9, 0.7, 0)

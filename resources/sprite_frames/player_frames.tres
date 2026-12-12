@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=104 format=3 uid="uid://c7wjgsajdhdwo"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://c7wjgsajdhdwo"]
 
 [ext_resource type="Texture2D" uid="uid://cyjws7iqwctl5" path="res://assets/art/characters/player/hero_idle.png" id="1_idle"]
 [ext_resource type="Texture2D" uid="uid://bj7r67wy7xrpu" path="res://assets/art/characters/player/hero_run.png" id="2_run"]
@@ -389,7 +389,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_air_attack_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"air_attack",
 "speed": 16.0
 }, {
@@ -412,7 +412,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_attack_1_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_1",
 "speed": 14.0
 }, {
@@ -435,7 +435,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_attack_2_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_2",
 "speed": 14.0
 }, {
@@ -464,7 +464,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_attack_3_7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_3",
 "speed": 14.0
 }, {
@@ -487,7 +487,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_attack_thrust_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"attack_thrust",
 "speed": 14.0
 }, {
@@ -510,7 +510,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_cast_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"cast",
 "speed": 12.0
 }, {
@@ -536,7 +536,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_dash_6")
 }],
-"loop": false,
+"loop": 0,
 "name": &"dash",
 "speed": 16.0
 }, {
@@ -565,7 +565,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_death_7")
 }],
-"loop": false,
+"loop": 0,
 "name": &"death",
 "speed": 8.0
 }, {
@@ -582,7 +582,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_fall_3")
 }],
-"loop": true,
+"loop": 1,
 "name": &"fall",
 "speed": 8.0
 }, {
@@ -599,7 +599,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_hurt_3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"hurt",
 "speed": 10.0
 }, {
@@ -622,7 +622,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_idle_5")
 }],
-"loop": true,
+"loop": 1,
 "name": &"idle",
 "speed": 6.0
 }, {
@@ -645,7 +645,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_interact_5")
 }],
-"loop": false,
+"loop": 0,
 "name": &"interact",
 "speed": 12.0
 }, {
@@ -662,7 +662,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_jump_3")
 }],
-"loop": false,
+"loop": 0,
 "name": &"jump",
 "speed": 10.0
 }, {
@@ -676,7 +676,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_land_2")
 }],
-"loop": false,
+"loop": 0,
 "name": &"land",
 "speed": 16.0
 }, {
@@ -705,7 +705,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_run_7")
 }],
-"loop": true,
+"loop": 1,
 "name": &"run",
 "speed": 12.0
 }]

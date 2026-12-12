@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_light_darkness.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Lantern Keeper's Note"
+Lines = PackedStringArray("Three spirit lanterns guard this forest: one here at the edge, one in the spider caves, one out in the swamp.", "While they burn, the dark keeps its distance. Someone let them go out...", "(Walk up to a lantern and press E to light it.)")
+GivesQuest = ExtResource("2_r")

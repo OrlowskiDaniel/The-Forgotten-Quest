@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Merchant Orrin"
+Lines = PackedStringArray("Ho there! A customer, at the very gates of the cursed castle! Business is business.", "That big tree used to keep everyone out. Since it went bad, things have been crawling OUT of the castle instead.", "Buy, sell, or both. I pay fair for old treasures from the ruins.")

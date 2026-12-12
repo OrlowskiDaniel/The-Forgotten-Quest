@@ -1,7 +1,7 @@
-[gd_resource type="SpriteFrames" load_steps=23 format=3]
+[gd_resource type="SpriteFrames" format=3 uid="uid://dlp3c27b56tut"]
 
-[ext_resource type="Texture2D" path="res://assets/art/characters/npcs/Nun/NunNPC_Idle.png" id="1_tex"]
-[ext_resource type="Texture2D" path="res://assets/art/characters/npcs/Nun/NunNPC_Pray.png" id="2_tex"]
+[ext_resource type="Texture2D" uid="uid://bc4mxq87ryi7g" path="res://assets/art/characters/npcs/Nun/NunNPC_Idle.png" id="1_tex"]
+[ext_resource type="Texture2D" uid="uid://dyeifxikftxre" path="res://assets/art/characters/npcs/Nun/NunNPC_Pray.png" id="2_tex"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1"]
 atlas = ExtResource("1_tex")
@@ -148,7 +148,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_14")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 8.0
 }, {
@@ -171,7 +171,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_20")
 }],
-"loop": false,
+"loop": 0,
 "name": &"pray",
 "speed": 8.0
 }]

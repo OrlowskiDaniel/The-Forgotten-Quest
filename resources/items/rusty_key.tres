@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/rusty_key.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"rusty_key"
+DisplayName = "Rusty Key"
+Description = "An old iron key. It might fit a lock somewhere in the ruins."
+Icon = ExtResource("2_r")
+MaxStack = 1

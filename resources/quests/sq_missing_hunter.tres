@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/weapons/hunters_bow.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_missing_hunter"
+Title = "The Missing Hunter"
+Description = "Ranger Ida's partner Bran went hunting spiders and never came back. Find him somewhere deeper in the forest."
+Type = 2
+TargetId = &"hunter_bran"
+TargetName = "Find Hunter Bran"
+RequiredAmount = 1
+XpReward = 40
+ItemReward = ExtResource("2_r")
+ItemRewardCount = 1

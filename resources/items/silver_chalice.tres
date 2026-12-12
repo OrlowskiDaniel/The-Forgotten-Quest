@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ItemData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ItemData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/silver_chalice.png" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"silver_chalice"
+DisplayName = "Silver Chalice"
+Description = "An ornate goblet from the old ruins. A merchant would pay well."
+Icon = ExtResource("2_r")
+MaxStack = 8
+Rarity = 1
+SellValue = 25

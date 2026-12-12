@@ -1,4 +1,4 @@
-[gd_resource type="SpriteFrames" load_steps=7 format=3 uid="uid://bk8or8xaahx74"]
+[gd_resource type="SpriteFrames" format=3 uid="uid://bk8or8xaahx74"]
 
 [ext_resource type="Texture2D" uid="uid://2beiw4xxphjn" path="res://assets/art/characters/npcs/guide/idle_east.png" id="1_idle_east"]
 
@@ -40,7 +40,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_6")
 }],
-"loop": true,
+"loop": 1,
 "name": &"default",
 "speed": 6.0
 }]

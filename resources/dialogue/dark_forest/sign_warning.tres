@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Warning Sign"
+Lines = PackedStringArray("TURN BACK. The forest is sick.", "Below, scratched in a hurry: \"Spiders in the caves. Wolves at night. Don't touch the green water.\"")

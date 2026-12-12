@@ -1,4 +1,4 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://dnbunt6i5gshx"]
+[gd_resource type="TileSet" format=3 uid="uid://dnbunt6i5gshx"]
 
 [ext_resource type="Texture2D" uid="uid://d1mo8mxh64jfn" path="res://assets/art/tilesets/grasslands_ground/grasslands_ground.png" id="1_grasslands_g"]
 

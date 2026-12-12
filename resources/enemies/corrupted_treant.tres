@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/items/gold_coin.tres" id="2_r"]
+[ext_resource type="Resource" path="res://resources/items/wood_planks.tres" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactWood_medium_000.ogg" id="4_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-06-enemy-defeated.wav" id="5_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactWood_heavy_000.ogg" id="6_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"corrupted_treant"
+DisplayName = "Corrupted Treant"
+MaxHealth = 18
+ContactDamage = 2
+AttackDamage = 3
+MoveSpeed = 22
+DetectRange = 120
+AttackRange = 42
+AttackCooldown = 2
+AttackHitFrames = Vector2i(5, 7)
+KnockbackTaken = 0.15
+XpReward = 30
+NightHealthMultiplier = 1.3
+NightSpeedMultiplier = 1.3
+NightDamageBonus = 1
+Drop = ExtResource("2_r")
+DropChance = 0.85
+DropAmount = Vector2i(3, 6)
+ExtraDrop = ExtResource("3_r")
+ExtraDropChance = 0.5
+ExtraDropAmount = Vector2i(1, 2)
+HurtSound = ExtResource("4_r")
+DeathSound = ExtResource("5_r")
+AttackSound = ExtResource("6_r")

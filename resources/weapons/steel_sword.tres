@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/steel_sword.png" id="2_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/swing.wav" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/hit.wav" id="4_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"steel_sword"
+DisplayName = "Steel Sword"
+Description = "Forged steel: sharper and heavier than iron."
+Icon = ExtResource("2_r")
+Damage = 3
+Cooldown = 0.33
+Range = 20
+Knockback = 140
+Quirk = 0
+Style = 0
+SwingSound = ExtResource("3_r")
+HitSound = ExtResource("4_r")

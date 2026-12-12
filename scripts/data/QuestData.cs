@@ -7,6 +7,8 @@ public enum QuestType
 	Kill,
 	Collect,
 	Talk,
+	/// <summary>Light torches / lanterns, press switches: counted with ReportProgress(Activate, id).</summary>
+	Activate,
 }
 
 /// <summary>Definition of one quest. Create one .tres per quest in resources/quests/.</summary>
@@ -23,6 +25,13 @@ public partial class QuestData : Resource
 	/// <summary>Shown in the journal instead of the raw TargetId ("slimes", "Elsa's necklace").</summary>
 	[Export] public string TargetName { get; set; } = "";
 	[Export] public int RequiredAmount { get; set; } = 1;
+
+	[ExportGroup("Also collect")]
+	/// <summary>Optional second objective: also carry this many of this inventory item ("3 spider fangs").</summary>
+	[Export] public StringName AlsoCollectId { get; set; } = "";
+	[Export] public string AlsoCollectName { get; set; } = "";
+	[Export] public int AlsoCollectAmount { get; set; }
+	public bool HasSecondObjective => !AlsoCollectId.IsEmpty && AlsoCollectAmount > 0;
 
 	[ExportGroup("Turn in")]
 	/// <summary>Npc.NpcId to return to when the objective is done. Empty = completes on its own.</summary>

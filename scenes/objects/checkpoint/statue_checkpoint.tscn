@@ -1,0 +1,32 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/objects/checkpoint/Checkpoint.cs" id="1_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-14-checkpoint.wav" id="2_r"]
+[ext_resource type="SpriteFrames" path="res://resources/sprite_frames/statue_checkpoint_frames.tres" id="3_r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(28, 32)
+
+[node name="StatueCheckpoint" type="Area2D"]
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("1_r")
+ActivateSound = ExtResource("2_r")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+texture_filter = 1
+position = Vector2(0, -32)
+sprite_frames = ExtResource("3_r")
+animation = &"unlit"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -16)
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Light" type="PointLight2D" parent="."]
+position = Vector2(0, -30)
+visible = false
+color = Color(0.5608, 0.3843, 0.8745, 1)
+energy = 1.1
+texture_scale = 1

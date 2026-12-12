@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/EnemyData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/ranged/arrow.png" id="2_r"]
+[ext_resource type="Resource" path="res://resources/items/gold_coin.tres" id="3_r"]
+[ext_resource type="Resource" path="res://resources/items/antidote.tres" id="4_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/impact_sounds/impactPunch_medium_000.ogg" id="5_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/sfx-06-enemy-defeated.wav" id="6_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-bow-release.wav" id="7_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"corrupted_archer"
+DisplayName = "Corrupted Archer"
+MaxHealth = 5
+ContactDamage = 1
+AttackDamage = 2
+MoveSpeed = 40
+DetectRange = 230
+AttackRange = 210
+AttackCooldown = 2.2
+AttackHitFrames = Vector2i(6, 6)
+KnockbackTaken = 1
+XpReward = 16
+NightHealthMultiplier = 1.3
+NightSpeedMultiplier = 1
+NightDamageBonus = 1
+ProjectileTexture = ExtResource("2_r")
+ProjectileTextureAngle = -45
+ProjectileSpeed = 230
+ProjectileGravity = 70
+KeepDistance = 90
+Drop = ExtResource("3_r")
+DropChance = 0.6
+DropAmount = Vector2i(2, 4)
+ExtraDrop = ExtResource("4_r")
+ExtraDropChance = 0.25
+ExtraDropAmount = Vector2i(1, 1)
+HurtSound = ExtResource("5_r")
+DeathSound = ExtResource("6_r")
+AttackSound = ExtResource("7_r")

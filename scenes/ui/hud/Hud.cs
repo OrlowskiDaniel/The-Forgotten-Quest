@@ -121,10 +121,13 @@ public partial class Hud : Control
             _questProgress.Text = shown.TurnInHint;
             return;
         }
-        bool counted = shown.RequiredAmount > 1;
+        bool counted = shown.RequiredAmount > 1 || shown.HasSecondObjective;
         _questProgress.Visible = counted;
-        if (counted)
-            _questProgress.Text = $"{quests.GetProgress(shown.Id)} / {shown.RequiredAmount}";
+        if (!counted)
+            return;
+        _questProgress.Text = $"{Mathf.Min(quests.GetProgress(shown.Id), shown.RequiredAmount)} / {shown.RequiredAmount}";
+        if (shown.HasSecondObjective)
+            _questProgress.Text += $"  +  {quests.GetSecondProgress(shown)} / {shown.AlsoCollectAmount} {shown.AlsoCollectName}";
     }
 
     private void ShowNotification(string text)

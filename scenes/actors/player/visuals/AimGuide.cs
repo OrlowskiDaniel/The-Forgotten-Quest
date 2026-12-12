@@ -6,7 +6,7 @@ using TheForgottenQuest.Utils;
 namespace TheForgottenQuest.Actors;
 
 /// <summary>
-/// While a staff is in hand: a faint dotted line showing the arc the spell will fly (from the hand
+/// While a staff with StaffData.ShowAimGuide is in hand: a faint dotted line showing the arc the spell will fly (from the hand
 /// towards the mouse cursor, falling under the staff's gravity), ending in a small ring where it would
 /// hit the ground. Added to the Player in code; draws in world space (TopLevel).
 /// </summary>
@@ -29,7 +29,7 @@ public partial class AimGuide : Node2D
 
     public override void _Process(double delta)
     {
-        bool show = GameState.Instance?.CurrentWeapon is StaffData
+        bool show = GameState.Instance?.CurrentWeapon is StaffData { ShowAimGuide: true }
                     && !_player.InputLocked
                     && !_player.Health.IsDead
                     && !GetTree().Paused;

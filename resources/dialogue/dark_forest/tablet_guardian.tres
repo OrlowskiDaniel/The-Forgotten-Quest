@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_corrupted_guardian.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Weathered Shrine"
+Lines = PackedStringArray("\"Here stands the Guardian, rooted at the castle's gate, keeper of the forest.\"", "Fresh purple veins crawl over the old carving, the same glow as the cursed swamp.", "Something from the castle poisoned the Guardian's roots. It no longer protects the forest: it devours it.")
+GivesQuest = ExtResource("2_r")

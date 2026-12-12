@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/WeaponData.cs" id="1_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/dark_forest/guardian_blade.png" id="2_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-heavy-slash.wav" id="3_r"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/weapons/iron_sword/hit.wav" id="4_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"guardian_blade"
+DisplayName = "Guardian Blade"
+Description = "Grown from the Forest Guardian's heartwood. Huge damage, and every swing hits all enemies in its arc."
+Icon = ExtResource("2_r")
+Rarity = 3
+Damage = 6
+Cooldown = 0.3
+Range = 26
+Knockback = 220
+Quirk = 1
+Style = 0
+SwingSound = ExtResource("3_r")
+HitSound = ExtResource("4_r")
+TrailColor = Color(0.56, 0.38, 0.87, 0.9)

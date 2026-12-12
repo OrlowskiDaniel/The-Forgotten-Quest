@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Ranger Ida"
+Lines = PackedStringArray("Easy there! You're not one of those shadow things. Good.", "This camp was full of rangers once. Now it's just me.")

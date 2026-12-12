@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/weapons/poison_staff.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+Id = &"sq_light_darkness"
+Title = "A Light in the Darkness"
+Description = "Three spirit lanterns once kept the forest safe. Light all of them again."
+Type = 3
+TargetId = &"magic_lantern"
+TargetName = "spirit lanterns"
+RequiredAmount = 3
+XpReward = 50
+ItemReward = ExtResource("2_r")
+ItemRewardCount = 1

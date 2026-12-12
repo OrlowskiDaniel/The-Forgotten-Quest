@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="DialogueData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_r"]
+[ext_resource type="Resource" path="res://resources/quests/sq_forgotten_ruins.tres" id="2_r"]
+
+[resource]
+script = ExtResource("1_r")
+SpeakerName = "Ancient Tablet"
+Lines = PackedStringArray("The carving shows a great tree guarding a castle, and three runes glowing around a door.", "\"Three runes open the vault of the keepers. One lies in darkness, one in the heights, one behind a lock of iron.\"")
+GivesQuest = ExtResource("2_r")

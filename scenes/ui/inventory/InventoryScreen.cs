@@ -475,6 +475,10 @@ public partial class InventoryScreen : MenuScreen
         }
         if (!string.IsNullOrEmpty(item.Description))
             text.Append('\n').Append(item.Description);
+        if (item.Rarity != ItemRarity.Common)
+            text.Append($"\n[{item.Rarity}]");
+        if (item.SellValue > 0)
+            text.Append($"\nSells for {item.SellValue} coins");
         return text.ToString();
     }
 
