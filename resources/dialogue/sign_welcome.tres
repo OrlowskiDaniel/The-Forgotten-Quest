@@ -2,7 +2,10 @@
 
 [ext_resource type="Script" path="res://scripts/data/DialogueData.cs" id="1_DialogueData"]
 
+[ext_resource type="Resource" path="res://resources/quests/sq_bedroom_memory.tres" id="2_memory"]
+
 [resource]
 script = ExtResource("1_DialogueData")
 SpeakerName = "Old Signpost"
-Lines = PackedStringArray("Welcome to Meadowbrook!", "Walk with {move_left} and {move_right}. Press {jump} to jump. Hold it to jump higher.", "Read signs and talk to people with {interact}.")
+Lines = PackedStringArray("Welcome to Meadowbrook!", "Walk with {move_left} and {move_right}. Press {jump} to jump. Hold it to jump higher.", "Read signs and talk to people with {interact}. Look for a familiar object near the path and press {interact} to collect it.")
+GivesQuest = ExtResource("2_memory")

@@ -91,6 +91,9 @@
 [ext_resource type="Texture2D" path="res://assets/art/props/dark_forest/glow_mushroom_small.png" id="314_glow_small"]
 [ext_resource type="Texture2D" path="res://assets/art/props/dark_forest/purple_crystals.png" id="315_crystals"]
 
+[ext_resource type="Texture2D" path="res://assets/art/items/clues/clue_alarm_clock_red.png" id="US10_clock"]
+[ext_resource type="Resource" path="res://resources/items/health_potion.tres" id="US13_potion"]
+
 [sub_resource type="Gradient" id="Gradient_forest_edge"]
 offsets = PackedFloat32Array(0, 1)
 colors = PackedColorArray(0.063, 0.094, 0.125, 0, 0.063, 0.094, 0.125, 0.75)
@@ -141,6 +144,9 @@ size = Vector2(176, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_house_zone"]
 size = Vector2(120, 100)
+
+[sub_resource type="RectangleShape2D" id="US10_tutorial_safe"]
+size = Vector2(820, 400)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_village_safe"]
 size = Vector2(760, 220)
@@ -722,6 +728,12 @@ position = Vector2(1436, 280)
 
 [node name="Pickups" type="Node2D" parent="."]
 
+[node name="BedroomClock" parent="Pickups" instance=ExtResource("90_item_pickup")]
+position = Vector2(272, 280)
+ItemId = &"ITM-06"
+DisplayName = "Familiar Alarm Clock"
+Icon = ExtResource("US10_clock")
+
 [node name="WoodenStick" parent="Pickups" instance=ExtResource("56_wooden_stick")]
 position = Vector2(344, 280)
 
@@ -745,6 +757,38 @@ Item = ExtResource("102_axe")
 position = Vector2(1558, 280)
 Item = ExtResource("103_chest")
 Count = 2
+
+[node name="MeadowSupplies" parent="Pickups" instance=ExtResource("90_item_pickup")]
+position = Vector2(1588, 280)
+Item = ExtResource("US13_potion")
+Count = 2
+
+[node name="ForestSupplies" parent="Pickups" instance=ExtResource("90_item_pickup")]
+position = Vector2(4690, 280)
+Item = ExtResource("US13_potion")
+Count = 1
+
+[node name="TutorialCampfire" parent="." instance=ExtResource("57_campfire_che")]
+position = Vector2(560, 280)
+
+[node name="CampfireLight" type="PointLight2D" parent="TutorialCampfire"]
+position = Vector2(0, -12)
+script = ExtResource("113_NightLight")
+MaxEnergy = 1.3
+Radius = 80
+Flicker = 0.15
+DayEnergy = 0.25
+
+[node name="ExitCampfire" parent="." instance=ExtResource("57_campfire_che")]
+position = Vector2(4740, 280)
+
+[node name="CampfireLight" type="PointLight2D" parent="ExitCampfire"]
+position = Vector2(0, -12)
+script = ExtResource("113_NightLight")
+MaxEnergy = 1.3
+Radius = 80
+Flicker = 0.15
+DayEnergy = 0.25
 
 [node name="Campfire" parent="." instance=ExtResource("57_campfire_che")]
 position = Vector2(2312, 280)
@@ -806,6 +850,18 @@ position = Vector2(1623, 280)
 position = Vector2(922, 280)
 
 [node name="SafeZones" type="Node2D" parent="."]
+
+[node name="Tutorial" type="Area2D" parent="SafeZones"]
+position = Vector2(410, 160)
+collision_layer = 0
+collision_mask = 2
+monitorable = false
+script = ExtResource("200_safezone")
+EnterMessage = "Tutorial area - safe from monsters"
+MessageOnlyAtNight = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="SafeZones/Tutorial"]
+shape = SubResource("US10_tutorial_safe")
 
 [node name="Village" type="Area2D" parent="SafeZones"]
 position = Vector2(1160, 190)
@@ -940,20 +996,32 @@ position = Vector2(1930, 232)
 [node name="MeadowSlime2" parent="Enemies" instance=ExtResource("200_slime")]
 position = Vector2(2180, 280)
 
+[node name="MeadowSlime3" parent="Enemies" instance=ExtResource("200_slime")]
+position = Vector2(1800, 232)
+
+[node name="MeadowSlime4" parent="Enemies" instance=ExtResource("200_slime")]
+position = Vector2(2016, 224)
+
+[node name="MeadowSlime5" parent="Enemies" instance=ExtResource("200_slime")]
+position = Vector2(2112, 240)
+
+[node name="MeadowSlime6" parent="Enemies" instance=ExtResource("200_slime")]
+position = Vector2(2260, 264)
+
 [node name="MeadowSlimes1" type="Marker2D" parent="Enemies"]
 position = Vector2(1960, 220)
 script = ExtResource("200_spawner")
 EnemyScene = ExtResource("200_slime")
-Interval = 9.0
-MaxAlive = 3
+Interval = 18.0
+MaxAlive = 1
 SpreadX = 60.0
 
 [node name="MeadowSlimes2" type="Marker2D" parent="Enemies"]
 position = Vector2(2210, 262)
 script = ExtResource("200_spawner")
 EnemyScene = ExtResource("200_slime")
-Interval = 12.0
-MaxAlive = 2
+Interval = 18.0
+MaxAlive = 1
 SpreadX = 40.0
 
 [node name="FieldRat1" parent="Enemies" instance=ExtResource("200_dograt")]

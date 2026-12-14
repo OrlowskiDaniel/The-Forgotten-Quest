@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_script")
 SpeakerName = ""
-Lines = PackedStringArray("WILD FIELDS AHEAD", "Beware of dog-rats. Stay near the village at night.")
+Lines = PackedStringArray("WILD FIELDS AHEAD", "Beware of dog-rats. Stay near the village at night.", "Find Old Tobias near the abandoned house. Clear the house and return to him to earn the Ember Staff.")

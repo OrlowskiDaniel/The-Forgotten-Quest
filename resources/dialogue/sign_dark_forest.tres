@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_DialogueData")
 SpeakerName = "Signpost"
-Lines = PackedStringArray("East: the Dark Forest.", "Someone has scratched underneath: \"Spiders, wolves, and worse. Bring potions.\"", "(Walk to the edge of the meadow and press E to enter the forest.)")
+Lines = PackedStringArray("East: the Dark Forest.", "Someone has scratched underneath: \"Spiders, wolves, and worse. Bring potions.\"", "Rest at the final campfire and collect the potion before entering. Press {interact} at the gateway.")

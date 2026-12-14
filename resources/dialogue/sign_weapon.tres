@@ -5,4 +5,4 @@
 [resource]
 script = ExtResource("1_DialogueData")
 SpeakerName = "Old Signpost"
-Lines = PackedStringArray("Dangerous creatures roam beyond the village.", "Press {interact} to pick up a weapon, then press {attack} to swing it.")
+Lines = PackedStringArray("Dangerous creatures roam beyond the village.", "Press {interact} to pick up the wooden stick, select its hotbar slot, then press {attack} to swing it. Speak to Farmer Hugo before fighting slimes. Return after defeating five to earn an Iron Sword.", "Campfires heal you and save your respawn point.")

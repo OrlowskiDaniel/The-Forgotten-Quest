@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="QuestData" format=3]
+
+[ext_resource type="Script" path="res://scripts/data/QuestData.cs" id="1_script"]
+
+[resource]
+script = ExtResource("1_script")
+Id = &"sq_bedroom_memory"
+Title = "A Familiar Sound"
+Description = "Find the alarm clock from your bedroom near the first path. It may explain why this world feels so strange."
+Type = 1
+TargetId = &"ITM-06"
+TargetName = "bedroom alarm clock"
+RequiredAmount = 1
+ConsumeItems = false
+XpReward = 10
