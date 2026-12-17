@@ -21,6 +21,10 @@ namespace TheForgottenQuest.Actors;
 /// Dark Forest extras (all from EnemyData): stronger at night (Night*), a leap at the player when
 /// attacking (LeapVelocity, spiders), poisonous bites (PoisonSeconds), and ranged attacks
 /// (ProjectileTexture: shoots on AttackHitFrames.X and backs off to KeepDistance, archers).
+///
+/// Jumping: a step or ledge up to Data.JumpHeight high in its way is jumped onto while chasing, and
+/// while patrolling when it ended up lower than where it appeared (knocked or chased into a dip), or
+/// now and then anyway, so no enemy stays trapped in a pit it could climb out of.
 /// </summary>
 public partial class Enemy : CharacterBody2D
 {
@@ -64,6 +68,11 @@ public partial class Enemy : CharacterBody2D
     private Tween _flash;
     private float _speed;
     private bool _leaping;
+    private bool _jumping;
+    private double _jumpCooldown;
+    private float _spawnY;
+    /// <summary>Time spent pushing forward without moving (stuck on a corner the wall check missed).</summary>
+    private double _stuckTime;
     private double _poisonLeft;
     private double _poisonTick;
     // Elements from the player's weapon: burning (fire) and chilled (frost).
@@ -122,6 +131,7 @@ public partial class Enemy : CharacterBody2D
         _sprite.FrameChanged += OnFrameChanged;
 
         _home = GlobalPosition;
+        _spawnY = GlobalPosition.Y;
         SetFacing(GD.Randf() < 0.5f ? -1 : 1);
         _attackCooldown = Data.AttackCooldown * GD.Randf();
         Play(AnimIdle);
@@ -146,6 +156,9 @@ public partial class Enemy : CharacterBody2D
         _player ??= GetTree().GetFirstNodeInGroup(Groups.Player) as Node2D;
         DealContactDamage();
         ApplyGravity(delta);
+        _jumpCooldown -= delta;
+        if (_jumping && IsOnFloor() && Velocity.Y >= 0)
+            _jumping = false;
 
         switch (_mode)
         {
@@ -167,7 +180,10 @@ public partial class Enemy : CharacterBody2D
                     SetMode(Mode.Chase);
                 break;
         }
+        float wantedX = Velocity.X;
+        Vector2 before = GlobalPosition;
         MoveAndSlide();
+        TrackStuck(delta, wantedX, before);
     }
 
     // ---------- Behaviour ----------
@@ -186,7 +202,15 @@ public partial class Enemy : CharacterBody2D
             Play(AnimIdle);
             return;
         }
+        if (_jumping)
+        {
+            Velocity = new Vector2(_facing * _speed * StatusSpeed * Data.PatrolSpeedFactor, Velocity.Y);
+            return; // mid-air: keep going over the step
+        }
         float offset = GlobalPosition.X - _home.X;
+        bool belowSpawn = GlobalPosition.Y > _spawnY + 8f;
+        if (Blocked(_facing) && (belowSpawn || GD.Randf() < 0.35f) && TryJumpUp(_facing, Data.PatrolSpeedFactor))
+            return;
         if (offset > PatrolDistance && _facing > 0 || offset < -PatrolDistance && _facing < 0 || Blocked(_facing))
         {
             SetFacing(-_facing);
@@ -230,6 +254,15 @@ public partial class Enemy : CharacterBody2D
             Play(AnimIdle);
             return;
         }
+        // Mid-jump: keep pushing forward so it lands on top of the step.
+        if (_jumping)
+        {
+            Velocity = new Vector2(dir * _speed * StatusSpeed, Velocity.Y);
+            return;
+        }
+        // A step or ledge in the way: jump onto it.
+        if (Mathf.Abs(dx) >= 6 && (Blocked(dir) || _stuckTime > 0.35) && TryJumpUp(dir))
+            return;
         // Stand still close to the player, at a ledge, or at the edge of a safe zone.
         if (Mathf.Abs(dx) < 6 || Blocked(dir))
         {
@@ -264,6 +297,60 @@ public partial class Enemy : CharacterBody2D
             return false;
         var query = PhysicsRayQueryParameters2D.Create(ahead + new Vector2(0, -4), ahead + new Vector2(0, 18), CollisionLayers.World);
         return GetWorld2D().DirectSpaceState.IntersectRay(query).Count == 0;
+    }
+
+    /// <summary>
+    /// Jumps onto the step ahead if there is one it can reach: something solid at its feet in this
+    /// direction, and free space above it within Data.JumpHeight. The jump is just high enough.
+    /// </summary>
+    private bool TryJumpUp(int dir, float speedFactor = 1f)
+    {
+        if (Data.JumpHeight <= 0 || !IsOnFloor() || _jumpCooldown > 0 || StatusSpeed < 0.5f)
+            return false;
+        float half = _body.Shape is RectangleShape2D rect ? rect.Size.X * 0.5f : 8f;
+        float reach = half + 8f;
+        Vector2 feet = GlobalPosition;
+        if (SafeZone.IsSafe(feet + new Vector2(dir * reach, -Data.JumpHeight * 0.5f)))
+            return false; // never hop into a safe zone
+        PhysicsDirectSpaceState2D space = GetWorld2D().DirectSpaceState;
+
+        // Is there a step at all? (Something solid just ahead, a little above the feet.)
+        var low = PhysicsRayQueryParameters2D.Create(feet + new Vector2(0, -3), feet + new Vector2(dir * reach, -3), CollisionLayers.World);
+        low.Exclude = new Godot.Collections.Array<Rid> { GetRid() };
+        if (space.IntersectRay(low).Count == 0)
+            return false;
+
+        // Too tall? (Still solid ahead at the highest point of the jump.)
+        float top = Data.JumpHeight;
+        var high = PhysicsRayQueryParameters2D.Create(feet + new Vector2(0, -top), feet + new Vector2(dir * reach, -top), CollisionLayers.World);
+        high.Exclude = low.Exclude;
+        if (space.IntersectRay(high).Count > 0)
+            return false;
+
+        // How high is it? (Look down onto the step from above.)
+        float stepX = feet.X + dir * reach;
+        var down = PhysicsRayQueryParameters2D.Create(new Vector2(stepX, feet.Y - top), new Vector2(stepX, feet.Y - 1), CollisionLayers.World);
+        down.Exclude = low.Exclude;
+        var hit = space.IntersectRay(down);
+        float height = hit.Count > 0 ? feet.Y - ((Vector2)hit["position"]).Y : top;
+
+        float jumpSpeed = Mathf.Sqrt(2f * _gravity * (height + 10f));
+        Velocity = new Vector2(dir * _speed * StatusSpeed * speedFactor, -jumpSpeed);
+        _jumping = true;
+        _jumpCooldown = 0.6;
+        _stuckTime = 0;
+        Play(AnimMove);
+        return true;
+    }
+
+    /// <summary>Counts how long it has been trying to walk without getting anywhere.</summary>
+    private void TrackStuck(double delta, float wantedX, Vector2 before)
+    {
+        bool trying = (_mode == Mode.Chase || _mode == Mode.Patrol) && Mathf.Abs(wantedX) > 1f && IsOnFloor();
+        if (trying && Mathf.Abs(GlobalPosition.X - before.X) < Mathf.Abs(wantedX) * (float)delta * 0.25f)
+            _stuckTime += delta;
+        else
+            _stuckTime = 0;
     }
 
     private void DealContactDamage()
