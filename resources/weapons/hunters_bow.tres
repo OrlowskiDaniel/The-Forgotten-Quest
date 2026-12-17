@@ -6,29 +6,41 @@
 [ext_resource type="Texture2D" path="res://assets/art/vfx/combat/hit_spark.png" id="4_r"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-bow-release.wav" id="5_r"]
 [ext_resource type="AudioStream" path="res://assets/audio/sfx/pixellab/extra/ext-arrow-hit.wav" id="6_r"]
+[ext_resource type="Texture2D" path="res://assets/art/items/ranged/bow_recurve_held.png" id="7_r"]
 
 [resource]
 script = ExtResource("1_r")
 Id = &"hunters_bow"
 DisplayName = "Hunter's Bow"
-Description = "Bran's spare bow. Aim with the mouse and attack to loose an arrow: long range, it drops a little as it flies."
+Description = "Bran's spare bow. Aim with the mouse and attack to draw and loose an arrow. Arrows only carry about half a screen and drop as they fly."
 Icon = ExtResource("2_r")
 Rarity = 1
-Damage = 3
-Cooldown = 0.55
-Range = 220
-Knockback = 120
+Damage = 2
+Cooldown = 0.75
+Range = 200
+Knockback = 90
 Style = 0
 SpellName = "Arrow"
 ProjectileTexture = ExtResource("3_r")
 ProjectileScale = 0.8
 ProjectileTextureAngle = -45
-ProjectileSpeed = 420
-ProjectileLifetime = 1.4
-ProjectileGravity = 110
+ProjectileSpeed = 330
+ProjectileLifetime = 0.6
+ProjectileGravity = 160
 ImpactTexture = ExtResource("4_r")
 ImpactScale = 0.35
 CastSound = ExtResource("5_r")
 ImpactSound = ExtResource("6_r")
-ReleaseFrame = 3
+ReleaseFrame = 4
 LightColor = Color(1, 0.9, 0.7, 0)
+HeldTexture = ExtResource("7_r")
+GripPoint = Vector2(12.5, 11.5)
+TextureAngle = -135.0
+HeldScale = 0.8
+SparkCount = 0
+IsBow = true
+StringTop = Vector2(26.5, 8.5)
+StringBottom = Vector2(9.5, 25.5)
+DrawLength = 7.0
+ArrowNock = Vector2(4.5, 28)
+CarryAngle = 12.0
