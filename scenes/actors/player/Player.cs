@@ -120,6 +120,8 @@ public partial class Player : CharacterBody2D
     public static readonly StringName AnimDash = "dash";
     public static readonly StringName AnimInteract = "interact";
     public static readonly StringName AnimCast = "cast";
+    /// <summary>Bows: arm held out still while the string is drawn (HeldItem animates the bow itself).</summary>
+    public static readonly StringName AnimShootBow = "shoot_bow";
     public static readonly StringName AnimHurt = "hurt";
     public static readonly StringName AnimDeath = "death";
 
@@ -299,15 +301,18 @@ public partial class Player : CharacterBody2D
     }
 
     /// <summary>Accelerate towards the input direction, or slow down with friction.</summary>
-    public void ApplyHorizontalMovement(double delta, float controlMultiplier = 1f)
+    /// <param name="speedMultiplier">Top speed as a fraction of RunSpeed (attacks only take small steps).</param>
+    /// <param name="turn">False keeps the current facing (mid-swing the blade must not flip sides).</param>
+    public void ApplyHorizontalMovement(double delta, float controlMultiplier = 1f, float speedMultiplier = 1f, bool turn = true)
     {
         float direction = GetMoveInput();
         Vector2 v = Velocity;
         if (direction != 0f)
         {
-            float speed = RunSpeed * GameState.Instance.Equipment.SpeedMultiplier;
+            float speed = RunSpeed * GameState.Instance.Equipment.SpeedMultiplier * speedMultiplier;
             v.X = Mathf.MoveToward(v.X, direction * speed, Acceleration * controlMultiplier * (float)delta);
-            SetFacing(direction > 0 ? 1 : -1);
+            if (turn)
+                SetFacing(direction > 0 ? 1 : -1);
         }
         else
         {
@@ -497,9 +502,9 @@ public partial class Player : CharacterBody2D
         AttackHitbox.ApplyWeapon(weapon);
         AttackHitbox.Damage += GameState.Instance.DamageBonus;
 
-        // Staffs cast their spell (PlayerAttack fires it on the staff's ReleaseFrame).
-        if (weapon is StaffData)
-            return AnimCast;
+        // Staffs cast their spell, bows loose an arrow (PlayerAttack fires it on the ReleaseFrame).
+        if (weapon is StaffData staff)
+            return staff.IsBow && Sprite.SpriteFrames.HasAnimation(AnimShootBow) ? AnimShootBow : AnimCast;
         if (!IsOnFloor())
             return AnimAirAttack;
         switch (weapon?.Style ?? AttackStyle.Swing)
@@ -544,7 +549,15 @@ public partial class Player : CharacterBody2D
     {
         FaceAim();
         Vector2 direction = GetAimDirection();
-        Projectile.Fire(this, staff, GetSpellOrigin(direction), direction, staff.Damage + GameState.Instance.DamageBonus);
+        Vector2 origin = GetSpellOrigin(direction);
+        if (staff.IsBow)
+        {
+            // Arrows leave from the bow in the hand, straight at the cursor.
+            origin = HeldItem.GripGlobalPosition;
+            Vector2 toMouse = GetGlobalMousePosition() - origin;
+            direction = toMouse.LengthSquared() < 36f ? new Vector2(Facing, 0) : toMouse.Normalized();
+        }
+        Projectile.Fire(this, staff, origin, direction, staff.Damage + GameState.Instance.DamageBonus);
         AudioManager.Instance.PlaySfx(staff.CastSound);
     }
 

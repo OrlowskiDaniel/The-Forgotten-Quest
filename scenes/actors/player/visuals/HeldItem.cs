@@ -9,6 +9,8 @@ namespace TheForgottenQuest.Actors;
 /// animation + frame, looks up the hand position in HandPoses, and puts the item's GripPoint there,
 /// rotated to the pose's angle. Mirrored when the player faces left.
 /// While Swinging is on it also feeds the WeaponTrail with the blade's position.
+/// Bows (StaffData.IsBow) are held upright instead, and while shooting they turn towards the cursor,
+/// with the string drawn back and an arrow nocked until the release frame.
 /// Place it as a sibling of the body sprite (same position).
 /// </summary>
 public partial class HeldItem : Node2D
@@ -37,6 +39,9 @@ public partial class HeldItem : Node2D
     private Sprite2D _sprite;
     private HandPoses _poses;
     private WeaponData _weapon;
+    private StaffData _bow;
+    private Line2D _bowString;
+    private Sprite2D _nockedArrow;
     private bool _swinging;
 
     // Blade in texture space, measured once per weapon: from the grip to the furthest opaque pixel.
@@ -51,6 +56,11 @@ public partial class HeldItem : Node2D
     {
         _sprite = new Sprite2D { Centered = false, TextureFilter = TextureFilterEnum.Nearest };
         AddChild(_sprite);
+        // Bow extras, drawn in the bow's own (texture) space so they turn with it.
+        _bowString = new Line2D { Width = 1.25f, Visible = false, TextureFilter = TextureFilterEnum.Nearest };
+        _nockedArrow = new Sprite2D { Centered = false, Visible = false, TextureFilter = TextureFilterEnum.Nearest };
+        _sprite.AddChild(_bowString);
+        _sprite.AddChild(_nockedArrow);
         EventBus.Instance.HotbarSelectionChanged += OnSelectionChanged;
         OnSelectionChanged(0);
     }
@@ -77,14 +87,75 @@ public partial class HeldItem : Node2D
 
         // Frame pixels → local: the body sprite is centred on its frame.
         Vector2 hand = pose.Hand - _poses.FrameSize / 2f + Body.Offset;
-        float rotation = Mathf.DegToRad(pose.BladeAngleDegrees - _weapon.TextureAngle);
+        float angle = pose.BladeAngleDegrees;
+        bool shooting = _bow != null && Body.Animation == Player.AnimShootBow;
+        if (_bow != null)
+            angle = shooting ? LocalAimDegrees(hand) : _bow.CarryAngle;
+        float rotation = Mathf.DegToRad(angle - _weapon.TextureAngle);
         _sprite.Position = hand;
         _sprite.Rotation = rotation;
         _sprite.Offset = -_weapon.GripPoint;
         _sprite.Scale = Vector2.One * _weapon.HeldScale;
+        if (_bow != null)
+            UpdateBowString(shooting);
 
         if (_swinging && Trail != null)
             FeedTrail(hand, rotation + _bladeAngle);
+    }
+
+    /// <summary>Where the bow is held, in world space (arrows leave from here).</summary>
+    public Vector2 GripGlobalPosition => _sprite.GlobalPosition;
+
+    /// <summary>The cursor's direction from the hand, in this node's (unflipped) space, kept in front of the body.</summary>
+    private float LocalAimDegrees(Vector2 hand)
+    {
+        Vector2 toMouse = GetGlobalMousePosition() - ToGlobal(hand);
+        toMouse.X *= Mathf.Sign(Scale.X);
+        if (toMouse.LengthSquared() < 4f)
+            return 0f;
+        return Mathf.Clamp(Mathf.RadToDeg(toMouse.Angle()), -80f, 80f);
+    }
+
+    /// <summary>
+    /// The string from tip to tip, pulled back through the nock while drawing. Before the release frame
+    /// it bends further each frame with the arrow on it; on release it snaps a little past straight.
+    /// </summary>
+    private void UpdateBowString(bool shooting)
+    {
+        float pull = 0f;
+        bool arrow = false;
+        if (shooting)
+        {
+            int release = Mathf.Max(1, _bow.ReleaseFrame);
+            int frame = Body.Frame;
+            if (frame < release)
+            {
+                pull = (frame + 1f) / release;
+                arrow = true;
+            }
+            else if (frame == release)
+                pull = -0.2f; // the string snaps forward
+        }
+
+        Vector2 grip = _weapon.GripPoint;
+        Vector2 middle = (_bow.StringTop + _bow.StringBottom) / 2f;
+        Vector2 back = (middle - grip).Normalized(); // away from the belly, towards the archer
+        Vector2 nock = middle + back * _bow.DrawLength * pull;
+
+        _bowString.Visible = true;
+        _bowString.DefaultColor = _bow.StringColor;
+        _bowString.Width = 1f / Mathf.Max(0.1f, _weapon.HeldScale); // one screen pixel
+        _bowString.Points = new[] { _bow.StringTop - grip, nock - grip, _bow.StringBottom - grip };
+
+        _nockedArrow.Visible = arrow && _bow.ProjectileTexture != null;
+        if (_nockedArrow.Visible)
+        {
+            _nockedArrow.Texture = _bow.ProjectileTexture;
+            _nockedArrow.Offset = -_bow.ArrowNock;
+            _nockedArrow.Position = nock - grip;
+            _nockedArrow.Rotation = Mathf.DegToRad(_weapon.TextureAngle - _bow.ProjectileTextureAngle);
+            _nockedArrow.Scale = Vector2.One * (_bow.ProjectileScale / Mathf.Max(0.1f, _weapon.HeldScale));
+        }
     }
 
     private void FeedTrail(Vector2 hand, float angle)
@@ -118,6 +189,9 @@ public partial class HeldItem : Node2D
     private void OnSelectionChanged(int slot)
     {
         _weapon = GameState.Instance.CurrentWeapon;
+        _bow = _weapon is StaffData { IsBow: true } bow ? bow : null;
+        _bowString.Visible = false;
+        _nockedArrow.Visible = false;
         _sprite.Texture = _weapon?.InHandTexture;
         _hasLastPose = false;
         Trail?.Clear();

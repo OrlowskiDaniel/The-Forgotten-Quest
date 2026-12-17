@@ -7,10 +7,13 @@ namespace TheForgottenQuest.Actors.PlayerStates;
 /// <summary>
 /// One sword swing (the hitbox is only on during the active frames of the animation), or with a
 /// staff in hand one spell cast: the projectile leaves the hand on the staff's ReleaseFrame.
+/// The swing direction is fixed when it starts (the held direction key, else the current facing):
+/// moving during the swing never flips the player, and on the ground he only takes small steps
+/// instead of sliding on at running speed. Staffs and bows keep facing the cursor instead.
 /// </summary>
 public partial class PlayerAttack : PlayerState
 {
-    /// <summary>Movement while swinging, so attacks feel committed but not frozen.</summary>
+    /// <summary>Top speed while swinging on the ground, as a fraction of RunSpeed: committed but not frozen.</summary>
     [Godot.Export] public float MoveMultiplier { get; set; } = 0.3f;
 
     private StringName _animation;
@@ -24,6 +27,12 @@ public partial class PlayerAttack : PlayerState
         _animation = Player.StartAttack();
         if (_staff != null)
             Player.FaceAim(); // cast towards the cursor
+        else
+        {
+            float input = Player.GetMoveInput(); // swing the way the player is pushing
+            if (input != 0f)
+                Player.SetFacing(input > 0 ? 1 : -1);
+        }
         Player.Sprite.Play(_animation);
         Player.Sprite.Frame = 0;
         Player.Sprite.FrameChanged += OnFrameChanged;
@@ -43,7 +52,12 @@ public partial class PlayerAttack : PlayerState
     public override void PhysicsUpdate(double delta)
     {
         Player.ApplyGravity(delta);
-        Player.ApplyHorizontalMovement(delta, MoveMultiplier);
+        if (Player.IsOnFloor())
+            Player.ApplyHorizontalMovement(delta, 1f, MoveMultiplier, turn: false);
+        else
+            Player.ApplyHorizontalMovement(delta, Player.AirControl, turn: false); // keep the jump's momentum
+        if (_staff != null && !_released)
+            Player.FaceAim(); // keep aiming while drawing / charging
         Player.MoveAndSlide();
     }
 

@@ -19,6 +19,7 @@ AttackCooldown = 1.8
 AttackHitFrames = Vector2i(4, 7)
 KnockbackTaken = 0.8
 XpReward = 8
+JumpHeight = 20.0
 HurtSound = ExtResource("2_hurt")
 DeathSound = ExtResource("3_death")
 Drop = ExtResource("4_drop")

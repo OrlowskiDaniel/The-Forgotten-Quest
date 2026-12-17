@@ -20,6 +20,7 @@ AttackCooldown = 1.1
 AttackHitFrames = Vector2i(4, 6)
 KnockbackTaken = 1
 XpReward = 14
+JumpHeight = 52.0
 NightHealthMultiplier = 1.5
 NightSpeedMultiplier = 1.25
 NightDamageBonus = 1
