@@ -24,6 +24,11 @@ public partial class EnemyData : Resource
 	/// <summary>Knockback taken is multiplied by this (heavy enemies barely move).</summary>
 	[Export] public float KnockbackTaken { get; set; } = 1f;
 	[Export] public int XpReward { get; set; } = 5;
+	/// <summary>
+	/// Highest step or ledge (pixels) it can jump up onto, so it doesn't get stuck in dips and pits
+	/// while chasing or patrolling. 0 = never jumps.
+	/// </summary>
+	[Export] public float JumpHeight { get; set; } = 40f;
 
 	[ExportGroup("Night")]
 	/// <summary>At night the enemy is tougher: health × this, speed × NightSpeedMultiplier, + NightDamageBonus.</summary>

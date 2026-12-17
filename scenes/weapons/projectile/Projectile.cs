@@ -122,16 +122,20 @@ public partial class Projectile : Hitbox
         QueueFree();
     }
 
-    /// <summary>A small handful of single-pixel embers that pop out of the burst and fall.</summary>
+    /// <summary>A small handful of single-pixel embers (or droplets) that pop out of the burst and fall.</summary>
     private void SpawnSparks(Vector2 at, Vector2 away, float size)
     {
         Node parent = GetParent();
         if (parent == null || _staff.SparkCount <= 0)
             return;
+        // Hot and light at first, then the staff's colour, then darker as they fade.
+        Color main = _staff.SparkColor;
+        Color end = main.Darkened(0.35f);
+        end.A = 0f;
         var ramp = new Gradient();
-        ramp.SetColor(0, new Color(1f, 0.95f, 0.6f));
-        ramp.SetColor(1, new Color(0.9f, 0.25f, 0.1f, 0f));
-        ramp.AddPoint(0.45f, new Color(1f, 0.6f, 0.15f));
+        ramp.SetColor(0, main.Lerp(new Color(1f, 1f, 0.75f), 0.6f));
+        ramp.SetColor(1, end);
+        ramp.AddPoint(0.45f, main);
         var sparks = new CpuParticles2D
         {
             Amount = Mathf.Max(1, Mathf.RoundToInt(_staff.SparkCount * size)),
