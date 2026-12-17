@@ -516,6 +516,34 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+},
+{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cast_0")
+}],
+"loop": false,
+"name": &"shoot_bow",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_dash_0")
 }, {
 "duration": 1.0,
